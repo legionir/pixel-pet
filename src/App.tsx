@@ -12,7 +12,7 @@ import { CodeModal } from './components/CodeModal';
 import { Guide } from './components/Guide';
 import { CharacterStudio } from './components/CharacterStudio';
 import { RoomPicker } from './components/RoomPicker';
-import { PetPlayground } from './components/PetPlayground';
+import { PetDragDemo } from './components/PetDragDemo';
 import zipPackRaw from '../examples/from-zips-pack.json';
 import { PixelHeart } from './components/uiBits';
 import { playSfx, setSoundMuted } from './utils/sound';
@@ -446,7 +446,7 @@ export default function App() {
               />
             </div>
             <div className="mt-6">
-              <PetPlayground pets={pets} roomIds={habitatIdSet} allActions={allActions} />
+              <PetDragDemo pets={pets} roomIds={habitatIdSet} allActions={allActions} />
             </div>
           </>
           )}
