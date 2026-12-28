@@ -49,11 +49,10 @@ Import a pack into the app with **Code / Export → Import .json Pack** or **pas
 
 ## Using it
 
-- **Habitat** – click a pet to boop it, click the floor to send the selected pet there, or steer with ← → / A D. *Snack* drops a treat, *Play* and *Nap* fix needs, *Party!* gets everyone dancing. Toggle *Personality AI* to let pets decide for themselves. Choose who lives here with the house button on each Gallery card (persisted; zip-pack pets start in the Gallery only).
-- **Gallery** – every pet side by side. Pick an action per pet or for everyone at once.
-- **Party** – your own team page: starts empty, click any character to add them to your party or click again to remove (persisted).
+- **Habitat** – the room. Click a pet to boop it, click the floor to send the selected pet there, or steer with ← → / A D. *Snack* drops a treat, *Play* and *Nap* fix needs, *Party!* gets everyone dancing. Toggle *Personality AI* to let pets decide for themselves. The room starts empty: use the room picker below the stage (or the house button on any pet/profile) to invite characters in or move them out (persisted).
+- **Pets** – every pet side by side. Click a pet to open its full profile: details, stats, palette, species art, every action with live preview, frame strip and PNG downloads (sprite sheet + portrait); from there jump into Customize, the Action Lab or the room.
 - **Studio** – paint a brand-new 24×24 character from scratch (body art + face paint over the auto face, eye position/spacing presets, limbs, mouth style, palette, stats) and save it straight into the roster.
-- **Customize** – 1‑click color themes, accessories, personality sliders and a pixel paint editor.
+- **Customize** – part of the pet profile flow (open it from a pet's profile): 1‑click color themes, accessories, personality sliders and a pixel paint editor.
 - **Action Lab** – remix or create actions frame by frame (eyes, mouth, arms, legs, props, emotes, hand‑painted pixels) and export PNG sprite sheets.
 - **Code / Export** – export/import JSON packs of pets and custom actions.
 

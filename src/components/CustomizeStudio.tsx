@@ -150,27 +150,19 @@ export function CustomizeStudio({
           <h2 className="font-pixel text-3xl font-bold leading-tight">Customize Studio</h2>
           <p className="text-sm text-ink-soft">Recolor, accessorize, tweak personalities and hand-paint pixels on each pet.</p>
         </div>
-        {/* Pet switcher */}
-        <div className="flex items-center gap-1.5 rounded-2xl border-2 border-ink bg-card p-1.5 shadow-[3px_3px_0_#2A2433]">
-          {pets.map((p) => {
-            const active = p.id === pet.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => {
-                  onSelectPet(p.id);
-                  playSfx('click');
-                }}
-                className={`rounded-xl px-2 py-1 transition-all flex flex-col items-center ${
-                  active ? 'bg-butter text-ink border border-ink shadow-[2px_2px_0_#2A2433]' : 'hover:bg-paper text-ink border border-transparent'
-                }`}
-              >
-                <PetSprite pet={p} action={allActions.find((a) => a.id === 'idle') ?? previewAction} size={40} showShadow={false} />
-                <span className="font-pixel text-xs font-bold leading-none mt-0.5">{p.name}</span>
-              </button>
-            );
-          })}
+        {/* Pet switcher — dropdown + current pet thumb (71 pets can't be a button strip) */}
+        <div className="flex items-center gap-2 rounded-2xl border-2 border-ink bg-card p-1.5 shadow-[3px_3px_0_#2A2433]">
+          <PetSprite pet={pet} action={allActions.find((a) => a.id === 'idle') ?? previewAction} size={44} showShadow={false} />
+          <select
+            aria-label="Pet to customize"
+            value={pet.id}
+            onChange={(e) => { onSelectPet(e.target.value); playSfx('click'); }}
+            className="max-w-[200px] rounded-lg border-2 border-ink bg-white px-2 py-1.5 font-pixel text-sm font-bold"
+          >
+            {pets.map((p) => (
+              <option key={p.id} value={p.id}>{p.name}</option>
+            ))}
+          </select>
         </div>
       </div>
 

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Cookie, Download, X, Zap } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Cookie, Download, Home, Wand2, X, Zap } from 'lucide-react';
 import type { ActionDef, PetSpec } from '../pets/types';
 import { PetSprite } from './PetSprite';
 import { ActionIconGlyph, PixelHeart, StatMeter } from './uiBits';
-import { exportSpriteSheetPNG } from '../utils/export';
+import { exportPortraitPNG, exportSpriteSheetPNG } from '../utils/export';
 import { getCustomSpecies } from '../pets/sprites';
 import { buildTokenMap, resolveColor } from '../pets/color';
 import { playSfx } from '../utils/sound';
@@ -15,6 +15,9 @@ interface PetDialogProps {
   onClose: () => void;
   onNavigate: (nextIndex: number) => void;
   onCustomize: (petId: string) => void;
+  onMakeAction?: (petId: string) => void;
+  inHabitat?: boolean;
+  onToggleHabitat?: (petId: string) => void;
 }
 
 function pick<T>(arr: T[] | undefined): T | undefined {
@@ -34,7 +37,7 @@ function signatureFor(pet: PetSpec, actions: ActionDef[]): string {
   return custom.find((a) => a.id === pet.onPetAction)?.id ?? custom[0]?.id ?? pet.onPetAction ?? 'idle';
 }
 
-export function PetDialog({ pets, index, allActions, onClose, onNavigate, onCustomize }: PetDialogProps) {
+export function PetDialog({ pets, index, allActions, onClose, onNavigate, onCustomize, onMakeAction, inHabitat, onToggleHabitat }: PetDialogProps) {
   const pet = pets[index];
   const [actionId, setActionId] = useState<string>(() => signatureFor(pet, allActions));
   const [quote, setQuote] = useState<string | undefined>(undefined);
@@ -220,6 +223,34 @@ export function PetDialog({ pets, index, allActions, onClose, onNavigate, onCust
               >
                 <Download size={14} /> Sprite sheet
               </button>
+              <button
+                type="button"
+                title="Download a portrait PNG of this frame"
+                onClick={() => { playSfx('click'); exportPortraitPNG(pet, current, 12); }}
+                className="pixel-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-white"
+              >
+                <Download size={14} /> Portrait
+              </button>
+              {onToggleHabitat && (
+                <button
+                  type="button"
+                  title={inHabitat ? `Move ${pet.name} out of the room` : `Invite ${pet.name} into the room`}
+                  onClick={() => { playSfx('click'); onToggleHabitat(pet.id); }}
+                  className={`pixel-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold ${inHabitat ? 'bg-minty' : 'bg-white'}`}
+                >
+                  <Home size={14} /> {inHabitat ? 'In the room' : 'Add to room'}
+                </button>
+              )}
+              {onMakeAction && (
+                <button
+                  type="button"
+                  title={`Open the Action Lab with ${pet.name} as the model`}
+                  onClick={() => { playSfx('click'); onMakeAction(pet.id); }}
+                  className="pixel-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[#D9FBF3]"
+                >
+                  <Wand2 size={14} /> Make an action
+                </button>
+              )}
             </div>
           </div>
 

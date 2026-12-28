@@ -12,6 +12,7 @@ interface GalleryProps {
   pets: PetSpec[];
   allActions: ActionDef[];
   onCustomize: (petId: string) => void;
+  onMakeAction?: (petId: string) => void;
   habitatIds: Set<string>;
   onToggleHabitat: (petId: string) => void;
 }
@@ -76,7 +77,7 @@ const PARTS: { label: string; values: string }[] = [
   { label: 'Props & Emotes', values: 'laptop · hammer · coffee · onigiri · book · gamepad · flower · ball  /  hearts · tear · zzz · note · spark · sparkle · code · steam · question' },
 ];
 
-export function Gallery({ pets, allActions, onCustomize, habitatIds, onToggleHabitat }: GalleryProps) {
+export function Gallery({ pets, allActions, onCustomize, onMakeAction, habitatIds, onToggleHabitat }: GalleryProps) {
   const [overrides, setOverrides] = useState<Record<string, string>>({});
   const [playing, setPlaying] = useState(true);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -94,10 +95,10 @@ export function Gallery({ pets, allActions, onCustomize, habitatIds, onToggleHab
       <div className="pixel-card p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-pixel text-2xl font-bold leading-none">Pet Gallery</h2>
+            <h2 className="font-pixel text-2xl font-bold leading-none">All Pets</h2>
             <p className="text-xs text-ink-soft mt-1">
-              {pets.length} pets · {habitatIds.size} in the habitat. Every pet, every action, side by side — use the
-              house button to move a pet into or out of the Habitat (the choice is remembered).
+              {pets.length} pets · {habitatIds.size} in the room. Click any pet to open its full profile — details,
+              every action and its images (frames, sprite sheet, portrait). The house button invites them into the room.
             </p>
           </div>
           <div className="flex gap-2">
@@ -216,6 +217,9 @@ export function Gallery({ pets, allActions, onCustomize, habitatIds, onToggleHab
           onClose={() => setSelectedIndex(null)}
           onNavigate={(n) => setSelectedIndex(((n % pets.length) + pets.length) % pets.length)}
           onCustomize={(id) => { setSelectedIndex(null); onCustomize(id); }}
+          onMakeAction={onMakeAction ? (id) => { setSelectedIndex(null); onMakeAction(id); } : undefined}
+          inHabitat={habitatIds.has(pets[selectedIndex].id)}
+          onToggleHabitat={onToggleHabitat}
         />
       )}
 
@@ -224,7 +228,7 @@ export function Gallery({ pets, allActions, onCustomize, habitatIds, onToggleHab
         <div className="text-center">
           <h2 className="font-pixel text-3xl font-bold flex items-center justify-center gap-2"><BookOpen size={26} /> Make it yours</h2>
           <p className="text-sm text-ink-soft mt-1 max-w-2xl mx-auto">
-            No code needed: recolor & hand-paint in <b>Customize</b>, build moves in <b>Action Lab</b>, share packs via <b>Code / Export</b>.
+            No code needed: click a pet for its profile, recolor & hand-paint via <b>Customize</b> (from the profile), build moves in <b>Action Lab</b>, share packs via <b>Code / Export</b>.
             Prefer code? Everything is plain data — add an entry and the buttons, gallery and autopilot pick it up automatically. Want an AI agent to invent new characters (even new body shapes)? Give it docs/AGENT_GUIDE.md from the repo and import the JSON pack it returns via Code / Export.
           </p>
         </div>

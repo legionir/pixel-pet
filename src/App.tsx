@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Volume2, VolumeX, Code2, Palette, Wand2, Home, Sparkles, LayoutGrid, BookOpen, Brush, Users } from 'lucide-react';
+import { Volume2, VolumeX, Code2, Wand2, Home, Sparkles, LayoutGrid, BookOpen, Brush } from 'lucide-react';
 import type { ActionDef, CustomSpeciesDef, PetSpec, SceneId } from './pets/types';
 import { defineSpecies, getCustomSpecies, removeSpecies, validateSpecies } from './pets/sprites';
 import { BUILTIN_ACTIONS, makeFrame } from './pets/actions';
@@ -11,7 +11,7 @@ import { Gallery } from './components/Gallery';
 import { CodeModal } from './components/CodeModal';
 import { Guide } from './components/Guide';
 import { CharacterStudio } from './components/CharacterStudio';
-import { PartyPage } from './components/PartyPage';
+import { RoomPicker } from './components/RoomPicker';
 import zipPackRaw from '../examples/from-zips-pack.json';
 import { PixelHeart } from './components/uiBits';
 import { playSfx, setSoundMuted } from './utils/sound';
@@ -23,45 +23,30 @@ const PARTY_KEY = 'bitbuddy-party-ids-v1';
 /** The six uploaded zip packs merged into one (60 pets / 60 species / 48 actions, ids prefixed z1-…z6-).
  *  Auto-loaded at startup so the characters are part of the project roster & gallery. */
 const ZIP_PACK = zipPackRaw as unknown as { species: CustomSpeciesDef[]; pets: Partial<PetSpec>[]; customActions: Partial<ActionDef>[] };
-const ZIP_PET_IDS = new Set(ZIP_PACK.pets.map((p) => p.id as string));
 function zipBasePets(): PetSpec[] {
   return ZIP_PACK.pets.map((p) => sanitizeExtraPet(p)).filter((p): p is PetSpec => p !== null).map((p) => ({ ...p }));
 }
 function zipBaseActions(): ActionDef[] {
   return ZIP_PACK.customActions.map((a) => sanitizeCustomAction(a)).filter((a): a is ActionDef => a !== null);
 }
-/** Which pets live in the Habitat (persisted). Default: built-ins + previously imported pets (zip pets start in the Gallery). */
+/** Which pets live in the room (persisted). The room starts EMPTY on first visit —
+ *  invite characters from the picker under the Habitat stage, the Pets page or a pet's profile.
+ *  Migrates the old standalone Party picks (bitbuddy-party-ids-v1) when present. */
 function loadHabitatIds(pets: PetSpec[]): string[] {
   const valid = new Set(pets.map((p) => p.id));
-  try {
-    const raw = localStorage.getItem(HABITAT_KEY);
-    if (raw) {
+  const read = (key: string): string[] | null => {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return null;
       const arr = JSON.parse(raw) as unknown;
-      if (Array.isArray(arr)) {
-        const ids = arr.filter((x): x is string => typeof x === 'string' && valid.has(x));
-        if (ids.length) return ids;
-      }
-    }
-  } catch { /* ignore corrupted storage */ }
-  return pets.filter((p) => !ZIP_PET_IDS.has(p.id)).map((p) => p.id);
+      if (Array.isArray(arr)) return arr.filter((x): x is string => typeof x === 'string' && valid.has(x));
+    } catch { /* ignore corrupted storage */ }
+    return null;
+  };
+  return read(HABITAT_KEY) ?? read(PARTY_KEY) ?? [];
 }
 
-/** Party membership (its own page now). Starts EMPTY on first visit; afterwards whatever the user picked. */
-function loadPartyIds(pets: PetSpec[]): string[] {
-  try {
-    const raw = localStorage.getItem(PARTY_KEY);
-    if (raw) {
-      const arr = JSON.parse(raw) as unknown;
-      if (Array.isArray(arr)) {
-        const valid = new Set(pets.map((p) => p.id));
-        return arr.filter((x): x is string => typeof x === 'string' && valid.has(x));
-      }
-    }
-  } catch { /* ignore corrupted storage */ }
-  return [];
-}
-
-type ViewId = 'habitat' | 'gallery' | 'party' | 'customize' | 'actions' | 'guide' | 'studio';
+type ViewId = 'habitat' | 'gallery' | 'customize' | 'actions' | 'guide' | 'studio';
 
 function sanitizeCustomAction(raw: unknown): ActionDef | null {
   if (!raw || typeof raw !== 'object') return null;
@@ -190,7 +175,6 @@ export default function App() {
   const [scene, setScene] = useState<SceneId>(initial.scene);
   const [bond, setBond] = useState<Record<string, number>>({ ...DEFAULT_BOND, ...initial.bond });
   const [habitatIds, setHabitatIds] = useState<string[]>(() => loadHabitatIds(initial.pets));
-  const [partyIds, setPartyIds] = useState<string[]>(() => loadPartyIds(initial.pets));
 
   const [view, setView] = useState<ViewId>('habitat');
   const [selectedPetId, setSelectedPetId] = useState<string>('mochi');
@@ -217,24 +201,10 @@ export default function App() {
     } catch { /* ignore storage quota */ }
   }, [habitatIds]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(PARTY_KEY, JSON.stringify(partyIds));
-    } catch { /* ignore storage quota */ }
-  }, [partyIds]);
-
   const habitatIdSet = useMemo(() => new Set(habitatIds), [habitatIds]);
-  const habitatPets = useMemo(() => {
-    const filtered = pets.filter((p) => habitatIdSet.has(p.id));
-    return filtered.length ? filtered : pets;
-  }, [pets, habitatIdSet]);
+  const habitatPets = useMemo(() => pets.filter((p) => habitatIdSet.has(p.id)), [pets, habitatIdSet]);
   const toggleHabitat = (id: string) => {
-    setHabitatIds((prev) => (prev.includes(id) ? (prev.length <= 1 ? prev : prev.filter((x) => x !== id)) : [...prev, id]));
-  };
-
-  const partyIdSet = useMemo(() => new Set(partyIds), [partyIds]);
-  const toggleParty = (id: string) => {
-    setPartyIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+    setHabitatIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
   /** Register a user-painted Studio species + pet and jump to its Gallery card. */
@@ -274,11 +244,13 @@ export default function App() {
   };
 
   const tryInHabitat = (actionId: string, target: 'model' | 'all', explicitPetId?: string) => {
+    const pid = explicitPetId ?? selectedPetId;
+    setHabitatIds((prev) => (prev.includes(pid) ? prev : [...prev, pid]));
     setHabitatCommand({
       nonce: Date.now() + Math.random(),
       actionId,
       all: target === 'all',
-      petId: explicitPetId ?? selectedPetId,
+      petId: pid,
     });
     setView('habitat');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -333,8 +305,7 @@ export default function App() {
     setCustomActions([]);
     setScene('lab');
     setBond({ ...DEFAULT_BOND });
-    setHabitatIds(DEFAULT_PETS.map((p) => p.id));
-    setPartyIds([]);
+    setHabitatIds([]);
     setSelectedPetId('mochi');
   };
 
@@ -406,9 +377,7 @@ export default function App() {
           {(
               [
                 ['habitat', 'Habitat', Home, 'bg-pinky'],
-                ['gallery', 'Gallery', LayoutGrid, 'bg-skysoft'],
-                ['party', `Party${partyIds.length ? ` · ${partyIds.length}` : ''}`, Users, 'bg-[#FFCFEA]'],
-                ['customize', 'Customize', Palette, 'bg-butter'],
+                ['gallery', 'Pets', LayoutGrid, 'bg-skysoft'],
                 ['actions', `Action Lab${customActions.length ? ` · ${customActions.length}` : ''}`, Wand2, 'bg-minty'],
                 ['guide', 'Guide', BookOpen, 'bg-[#E8F4FF]'],
                 ['studio', 'Studio', Brush, 'bg-[#FFE8F3]'],
@@ -445,6 +414,7 @@ export default function App() {
         {/* Active workspace */}
         <main>
           {view === 'habitat' && (
+          <>
             <Habitat
               pets={habitatPets}
               allActions={allActions}
@@ -457,10 +427,10 @@ export default function App() {
               command={habitatCommand}
               onEditSelected={() => setView('customize')}
             />
-          )}
-
-          {view === 'party' && (
-            <PartyPage pets={pets} allActions={allActions} partyIds={partyIdSet} onToggleParty={toggleParty} onSetParty={setPartyIds} />
+            <div className="mt-6">
+              <RoomPicker pets={pets} allActions={allActions} roomIds={habitatIdSet} onToggleRoom={toggleHabitat} onSetRoom={setHabitatIds} />
+            </div>
+          </>
           )}
 
           {view === 'gallery' && (
@@ -469,6 +439,11 @@ export default function App() {
               allActions={allActions}
               habitatIds={habitatIdSet}
               onToggleHabitat={toggleHabitat}
+              onMakeAction={(id) => {
+                setSelectedPetId(id);
+                setView('actions');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               onCustomize={(id) => {
                 setSelectedPetId(id);
                 setView('customize');
@@ -478,6 +453,14 @@ export default function App() {
           )}
 
           {view === 'customize' && (
+          <>
+            <button
+              type="button"
+              onClick={() => { playSfx('click'); setView('gallery'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              className="pixel-btn px-3 py-1.5 text-sm font-bold bg-white mb-4"
+            >
+              ← Back to all pets
+            </button>
             <CustomizeStudio
               pets={pets}
               selectedPetId={selectedPetId}
@@ -486,6 +469,7 @@ export default function App() {
               onUpdatePet={updatePet}
               onResetPet={resetPet}
             />
+          </>
           )}
 
           {view === 'guide' && <Guide />}

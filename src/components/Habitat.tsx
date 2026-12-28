@@ -486,6 +486,23 @@ export function Habitat({
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  // Empty room (fresh start — nobody invited yet): friendly placeholder instead of the stage panels.
+  if (pets.length === 0) {
+    return (
+      <div className="pixel-card overflow-hidden">
+        <div className="relative flex h-[300px] items-center justify-center overflow-hidden sm:h-[340px]">
+          <SceneBackground scene={scene} />
+          <div className="relative rounded-2xl border-2 border-ink bg-[#FFFDF8]/95 px-6 py-5 text-center shadow-[4px_4px_0_#2A2433]">
+            <p className="font-pixel text-2xl font-bold">🎈 The room is empty… for now!</p>
+            <p className="mx-auto mt-2 max-w-md text-sm font-semibold leading-relaxed text-ink-soft">
+              Click any character in the room picker below and they'll move in instantly. Click again any time to move them out.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const selectedPet = pets.find((p) => p.id === selectedPetId) ?? pets[0];
   const selectedSim = simPets.find((s) => s.id === selectedPet.id) ?? simPets[0];
   const selNeeds = needs[selectedPet.id] ?? defaultNeeds(selectedPet);

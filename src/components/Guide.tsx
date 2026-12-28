@@ -71,7 +71,7 @@ export function Guide() {
           Everything an AI agent (or a human) needs to invent new pets, body shapes and animations here: pack
           structure, pixel-art rules, colour tokens, actions, the JS bundle API and a ready-made prompt. Paste an
           agent’s JSON back via <b>Code / Export → Import pasted JSON</b> (or the Playground link below) and the new
-          pets join the Habitat &amp; Gallery for good.
+          pets join the Habitat &amp; Pets pages for good.
         </p>
       </div>
 
@@ -192,7 +192,7 @@ export function Guide() {
         </div>
         <p className="text-xs text-ink-soft mt-4 leading-relaxed">
           The 60 characters from the six uploaded zip packs ship with the app (badged <b>ZIP 1–6</b> in the
-          Gallery) — they start in the Gallery, and the house button on each Gallery card moves a pet into or out of
+          Pets page) — they start outside the room, and the room picker under the Habitat stage (or the house button on each pet card) moves a pet into or out of
           the Habitat. That choice is remembered between visits.
         </p>
       </section>
