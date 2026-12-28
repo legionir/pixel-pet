@@ -1183,8 +1183,9 @@ function drawEmote(out: PixelBuffer, emote: EmoteType, dx: number, dy: number, t
 
   switch (emote) {
     case 'hearts':
-      out.stampAt(HEART_LAYER, 0 + dx, 3 - bob);
-      out.stampAt(HEART_LAYER, 19 + dx, 2 + bob);
+      // Inset by 1px so the outlined heart layer never spills outside the frame.
+      out.stampAt(HEART_LAYER, Math.max(1, 1 + dx), 3 - bob);
+      out.stampAt(HEART_LAYER, Math.min(18, 18 + dx), 2 + bob);
       break;
     case 'tear': {
       // Tears streaming straight down from the eyes along cheeks!
@@ -1240,8 +1241,8 @@ function drawEmote(out: PixelBuffer, emote: EmoteType, dx: number, dy: number, t
         b.drawArt(['.WW.', 'WWWW', 'WWWW'], 0, 0, { W: 'W' });
       }, true);
       const spread = tick % 2;
-      out.stampAt(puff, -spread, 8);
-      out.stampAt(puff, 20 + spread, 8);
+      out.stampAt(puff, 1, 8);
+      out.stampAt(puff, 18 + spread, 8);
       break;
     }
     case 'question': {
@@ -1262,6 +1263,71 @@ export interface RenderOptions {
   skipFrameOverrides?: boolean;
   /** Shift the eyes (and blush) by these pixels — used for Codex v2 look-direction frames. */
   eyeLook?: { dx: number; dy: number };
+}
+
+/** Bounds of all non-empty pixels (over the buffer's full internal range). */
+function pixelBounds(b: PixelBuffer): { minX: number; minY: number; maxX: number; maxY: number } | null {
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (let y = Y_MIN; y <= Y_MAX; y++) {
+    for (let x = X_MIN; x <= X_MAX; x++) {
+      if (b.get(x, y) !== null) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  return maxX === -Infinity ? null : { minX, minY, maxX, maxY };
+}
+
+/** Clamp a frame shift so [min..max] shifted by it fits inside [lo..hi].
+ *  If the sprite is wider/taller than the frame itself, centre it instead. */
+function clampFrameShift(want: number, min: number, max: number, lo: number, hi: number): number {
+  const a = lo - min;
+  const b = hi - max;
+  if (a <= b) return Math.min(b, Math.max(a, want));
+  return Math.round((a + b) / 2);
+}
+
+/** Minimal correction to bring [min..max] back inside [lo..hi] (0 if already inside). */
+function frameCorrection(min: number, max: number, lo: number, hi: number): number {
+  const left = lo - min; // >0 when overflowing the low edge
+  const right = hi - max; // <0 when overflowing the high edge
+  if (left > 0 && right < 0) return Math.round((left + right) / 2);
+  if (left > 0) return left;
+  if (right < 0) return right;
+  return 0;
+}
+
+/** Last-resort fit: if the composed sprite is still wider/taller than the
+ *  viewbox (e.g. full-bleed art plus outline), resample it down per-axis so
+ *  every pixel lands inside the frame. Normal sprites pass through untouched. */
+function fitInsideFrame(b: PixelBuffer): PixelBuffer {
+  const bounds = pixelBounds(b);
+  if (!bounds) return b;
+  const w = bounds.maxX - bounds.minX + 1;
+  const h = bounds.maxY - bounds.minY + 1;
+  if (w <= GRID_W && h <= VIEWBOX_HEIGHT) return b;
+  const sx = Math.min(1, GRID_W / w);
+  const sy = Math.min(1, VIEWBOX_HEIGHT / h);
+  const tw = Math.max(1, Math.round(w * sx));
+  const th = Math.max(1, Math.round(h * sy));
+  const ox = Math.round((GRID_W - tw) / 2);
+  const oy = VIEWBOX_Y_MIN + Math.round((VIEWBOX_HEIGHT - th) / 2);
+  const dst = new PixelBuffer();
+  for (let dy = 0; dy < th; dy++) {
+    const srcY = bounds.minY + Math.min(h - 1, Math.floor((dy + 0.5) / sy));
+    for (let dx = 0; dx < tw; dx++) {
+      const srcX = bounds.minX + Math.min(w - 1, Math.floor((dx + 0.5) / sx));
+      const t = b.get(srcX, srcY);
+      if (t !== null) dst.set(ox + dx, oy + dy, t);
+    }
+  }
+  return dst;
 }
 
 export function renderPetBuffer(
@@ -1296,11 +1362,30 @@ export function renderPetBuffer(
   if (!opts.skipPixelEdits && pixelEdits) local.applyOverrides(pixelEdits);
 
   const hover = meta.hoverBase + (species === 'bloop' ? (tick % 2 === 0 ? -1 : 0) : 0);
-  const dx = Math.round(frame.dx ?? 0);
-  const dy = Math.round(frame.dy ?? 0) + hover;
-  const out = local.shifted(dx, dy);
+  let dx = Math.round(frame.dx ?? 0);
+  let dy = Math.round(frame.dy ?? 0) + hover;
+  // Keep the whole sprite inside the viewbox: clamp this frame's shift to its actual bounds,
+  // so wide/tall pets and big dx/dy actions never spill outside the display frame.
+  const localBounds = pixelBounds(local);
+  if (localBounds) {
+    dx = clampFrameShift(dx, localBounds.minX, localBounds.maxX, 0, GRID_W - 1);
+    dy = clampFrameShift(dy, localBounds.minY, localBounds.maxY, VIEWBOX_Y_MIN, VIEWBOX_Y_MAX);
+  }
+  let out = local.shifted(dx, dy);
 
   drawHeldProp(out, frame.prop ?? 'none', dx, dy, tick, frame);
+  // Held props can stick out past an edge — nudge the whole picture back inside.
+  const propBounds = pixelBounds(out);
+  if (propBounds) {
+    const cx = frameCorrection(propBounds.minX, propBounds.maxX, 0, GRID_W - 1);
+    const cy = frameCorrection(propBounds.minY, propBounds.maxY, VIEWBOX_Y_MIN, VIEWBOX_Y_MAX);
+    if (cx !== 0 || cy !== 0) {
+      out = out.shifted(cx, cy);
+      dx += cx;
+      dy += cy;
+    }
+  }
+  out = fitInsideFrame(out);
   drawEmote(out, frame.emote ?? 'none', dx, dy, tick, meta.eyeC0, meta.eyeY);
 
   if (!opts.skipFrameOverrides && frame.overrides) out.applyOverrides(frame.overrides);
