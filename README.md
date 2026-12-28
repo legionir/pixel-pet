@@ -51,6 +51,8 @@ Import a pack into the app with **Code / Export → Import .json Pack** or **pas
 
 - **Habitat** – click a pet to boop it, click the floor to send the selected pet there, or steer with ← → / A D. *Snack* drops a treat, *Play* and *Nap* fix needs, *Party!* gets everyone dancing. Toggle *Personality AI* to let pets decide for themselves. Choose who lives here with the house button on each Gallery card (persisted; zip-pack pets start in the Gallery only).
 - **Gallery** – every pet side by side. Pick an action per pet or for everyone at once.
+- **Party** – your own team page: starts empty, click any character to add them to your party or click again to remove (persisted).
+- **Studio** – paint a brand-new 24×24 character from scratch (body art + face paint over the auto face, eye position/spacing presets, limbs, mouth style, palette, stats) and save it straight into the roster.
 - **Customize** – 1‑click color themes, accessories, personality sliders and a pixel paint editor.
 - **Action Lab** – remix or create actions frame by frame (eyes, mouth, arms, legs, props, emotes, hand‑painted pixels) and export PNG sprite sheets.
 - **Code / Export** – export/import JSON packs of pets and custom actions.

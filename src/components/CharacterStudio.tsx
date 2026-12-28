@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Brush, Download, FlipHorizontal, Save, Sparkles, Trash2 } from 'lucide-react';
 import type { AccessoryId, ActionDef, CustomSpeciesDef, MouthStyle, PetPalette, PetSpec, PixelOverrides } from '../pets/types';
-import { PixelEditor } from './PixelEditor';
+import { PixelEditor, type CanvasOverlay } from './PixelEditor';
 import { PetSprite } from './PetSprite';
 import { PALETTE_THEMES } from '../pets/color';
-import { SPECIES_META, defineSpecies, getCustomSpecies, removeSpecies, validateSpecies } from '../pets/sprites';
+import { SPECIES_META, defineSpecies, getCustomSpecies, getPetLocalBaseMatrix, removeSpecies, validateSpecies } from '../pets/sprites';
 import { downloadJSON } from '../utils/export';
 import { playSfx } from '../utils/sound';
 
@@ -108,6 +108,11 @@ export function CharacterStudio({ pets, allActions, onCreate }: CharacterStudioP
   const [limbs, setLimbs] = useState<CustomSpeciesDef['limbs']>('arms+legs');
   const [defaultMouth, setDefaultMouth] = useState<MouthStyle>('smile');
   const [floating, setFloating] = useState(false);
+  const [canvasMode, setCanvasMode] = useState<'body' | 'face'>('body');
+  const [autoFace, setAutoFace] = useState(true);
+  const [autoOutline, setAutoOutline] = useState(true);
+  const [showGuides, setShowGuides] = useState(true);
+  const [faceEdits, setFaceEdits] = useState<PixelOverrides | undefined>(undefined);
   const [stats, setStats] = useState({ energy: 60, focus: 50, chaos: 40, charm: 85 });
   const [idleQuote, setIdleQuote] = useState('hi! i am brand new!');
   const [petQuote, setPetQuote] = useState('hehe, that tickles!');
@@ -138,14 +143,17 @@ export function CharacterStudio({ pets, allActions, onCreate }: CharacterStudioP
       limbs,
       floating: floating || undefined,
       defaultMouth,
+      face: autoFace ? undefined : false,
+      autoOutline: autoOutline ? undefined : false,
     }),
-    [rows, eyeC0, eyeY, limbs, floating, defaultMouth, speciesLabel, name],
+    [rows, eyeC0, eyeY, limbs, floating, defaultMouth, autoFace, autoOutline, speciesLabel, name],
   );
 
+  const [draftTick, setDraftTick] = useState(0);
   // Register the draft species so the live preview renders with the engine (face, outline, limbs).
   useEffect(() => {
     if (!validateSpecies(draftDef).length) {
-      try { defineSpecies(draftDef); } catch { /* invalid draft — preview falls back */ }
+      try { defineSpecies(draftDef); setDraftTick((t) => t + 1); } catch { /* invalid draft — preview falls back */ }
     }
   }, [draftDef]);
   useEffect(
@@ -154,6 +162,25 @@ export function CharacterStudio({ pets, allActions, onCreate }: CharacterStudioP
     },
     [],
   );
+
+  // Base sprite WITH the auto face drawn — the "Face paint" canvas paints permanent edits over it.
+  const faceBaseMatrix = useMemo<(string | null)[][]>(() => {
+    try {
+      if (getCustomSpecies().some((sp) => sp.id === DRAFT_ID)) {
+        return getPetLocalBaseMatrix(DRAFT_ID, accessory, undefined, true);
+      }
+    } catch { /* fall through to blank */ }
+    return BLANK_MATRIX;
+  }, [draftDef, accessory, draftTick]);
+
+  // Where the engine will draw eyes (red), blush (pink) and mouth (ink) on the body canvas.
+  const faceGuides: CanvasOverlay[] = [
+    { x: eyeC0, y: eyeY, w: 2, h: 3, stroke: '#E04543' },
+    { x: 22 - eyeC0, y: eyeY, w: 2, h: 3, stroke: '#E04543' },
+    { x: eyeC0 - 2, y: eyeY + 2, w: 2, h: 2, stroke: '#FF7A9E' },
+    { x: 24 - eyeC0, y: eyeY + 2, w: 2, h: 2, stroke: '#FF7A9E' },
+    { x: 9, y: 14, w: 6, h: 3, stroke: '#2A2433' },
+  ];
 
   const previewPet: PetSpec = {
     id: 'studio-preview',
@@ -171,6 +198,7 @@ export function CharacterStudio({ pets, allActions, onCreate }: CharacterStudioP
     feedQuotes: [feedQuote || 'yum!'],
     onPetAction: 'happy',
     onFeedAction: 'eat',
+    pixelEdits: faceEdits && Object.keys(faceEdits).length ? faceEdits : undefined,
   };
   const previewAction = allActions.find((a) => a.id === previewActionId) ?? allActions[0];
 
@@ -218,6 +246,7 @@ export function CharacterStudio({ pets, allActions, onCreate }: CharacterStudioP
 
   const applyTemplate = (kind: string) => {
     playSfx('click');
+    setCanvasMode('body');
     setGrid(matrixToOverrides(templateMatrix(kind)));
   };
 
@@ -229,8 +258,9 @@ export function CharacterStudio({ pets, allActions, onCreate }: CharacterStudioP
         </h2>
         <p className="text-sm text-ink-soft mt-2 max-w-3xl leading-relaxed">
           Paint a brand-new buddy from scratch — like MS Paint, but for 24×24 pixel pets. <b>1.</b> Pick a template or
-          start blank and paint the body (leave the face area empty — the engine draws eyes, mouth, blush, outline and
-          animated arms/feet for you). <b>2.</b> Tune eyes, limbs and colours while watching the live preview.{' '}
+          start blank and paint the body. The engine draws eyes, mouth, blush, outline and animated arms/feet for
+          you — but every part is adjustable: move/reshape the auto face, switch it (or the outline) off and paint
+          your own, or overstrike it pixel-by-pixel in the <b>Face paint</b> canvas. <b>2.</b> Tune face, limbs and colours while watching the live preview.{' '}
           <b>3.</b> Name it and hit <b>Save</b> — it joins the Gallery instantly and is remembered between visits, or
           download it as a JSON pack to share/import anywhere. (Already have a pet? The <b>Customize</b> tab repaints
           existing pets.)
@@ -249,22 +279,50 @@ export function CharacterStudio({ pets, allActions, onCreate }: CharacterStudioP
             ))}
             <button
               type="button"
-              onClick={() => { playSfx('click'); setGrid(undefined); }}
+              onClick={() => { playSfx('click'); if (canvasMode === 'body') setGrid(undefined); else setFaceEdits(undefined); }}
               className="pixel-btn px-2.5 py-1 text-xs font-bold bg-[#FF8FA3] text-white inline-flex items-center gap-1 ml-auto"
             >
-              <Trash2 size={13} /> Clear
+              <Trash2 size={13} /> {canvasMode === 'body' ? 'Clear body' : 'Clear face paint'}
             </button>
           </div>
-          <PixelEditor
-            palette={palette}
-            baseMatrix={BLANK_MATRIX}
-            value={grid}
-            onChange={setGrid}
-            title="Canvas — paint the body"
-            hint="Brush, eraser, bucket fill and pipette below the canvas. Mirror paints both sides at once (great for symmetric sprites). Undo/redo included. Token colours follow your palette on the right."
-          />
+          <div className="flex flex-wrap items-center gap-1.5 mb-3">
+            <span className="text-[11px] font-black uppercase tracking-wider text-ink-soft mr-1">Canvas:</span>
+            <button type="button" onClick={() => { playSfx('click'); setCanvasMode('body'); }} className={`pixel-btn px-3 py-1 text-xs font-bold ${canvasMode === 'body' ? 'bg-pinky text-white' : 'bg-white'}`}>
+              Body art
+            </button>
+            <button type="button" onClick={() => { playSfx('click'); setCanvasMode('face'); }} className={`pixel-btn px-3 py-1 text-xs font-bold ${canvasMode === 'face' ? 'bg-pinky text-white' : 'bg-white'}`}>
+              Face paint
+            </button>
+            <span className="text-[11px] font-semibold text-ink-soft">
+              {canvasMode === 'body'
+                ? 'The dashed guides show where the auto eyes (red), blush (pink) and mouth (ink) will land.'
+                : 'Paint straight over the auto face — your pixels always win, in every action.'}
+            </span>
+          </div>
+          {canvasMode === 'body' ? (
+            <PixelEditor
+              palette={palette}
+              baseMatrix={BLANK_MATRIX}
+              value={grid}
+              onChange={setGrid}
+              title="Canvas — paint the body"
+              hint="Brush, eraser, bucket fill and pipette below the canvas. Mirror paints both sides at once (great for symmetric sprites). Undo/redo included. Token colours follow your palette on the right."
+              overlays={showGuides && autoFace ? faceGuides : undefined}
+            />
+          ) : (
+            <PixelEditor
+              palette={palette}
+              baseMatrix={faceBaseMatrix}
+              value={faceEdits}
+              onChange={setFaceEdits}
+              title="Face paint — redraw eyes, mouth & blush"
+              hint="This canvas already shows your body with the auto face. Paint with Eye ink (E) / Outline (O) to draw your own bigger, sleepy, starry or wonky eyes; paint Body (B) over a pixel to erase part of the auto face; use the eraser to restore it. Edits stick in every action."
+            />
+          )}
           <p className="text-[11px] font-semibold text-ink-soft mt-3">
-            {paintedCount} pixels painted · B/D/H/L/A/C come from your palette settings; W, Y, R, T, P, F, N… are fixed colours.
+            {canvasMode === 'body'
+              ? `${paintedCount} body pixels painted · B/D/H/L/A/C come from your palette settings; E, W, Y, R, T, P, F, N… are fixed colours.`
+              : `${Object.keys(faceEdits ?? {}).length} face pixels painted over the auto face · these ride on top in every animation frame.`}
           </p>
         </section>
 
@@ -298,7 +356,36 @@ export function CharacterStudio({ pets, allActions, onCreate }: CharacterStudioP
           <section className="pixel-card p-4 space-y-3">
             <h3 className="font-pixel text-lg font-bold">Face &amp; body</h3>
             <RangeRow label="Eyes — left column (eyeC0)" value={eyeC0} min={4} max={11} onChange={setEyeC0} />
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-black uppercase tracking-wider text-ink-soft">Eye spacing:</span>
+              {([['Wide', 6], ['Normal', 8], ['Close', 10]] as const).map(([label, v]) => (
+                <button key={label} type="button" onClick={() => { playSfx('click'); setEyeC0(v); }} className={`pixel-btn px-2 py-1 text-xs font-bold ${eyeC0 === v ? 'bg-pinky text-white' : 'bg-white'}`}>{label}</button>
+              ))}
+            </div>
             <RangeRow label="Eyes — top row (eyeY)" value={eyeY} min={5} max={16} onChange={setEyeY} />
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-black uppercase tracking-wider text-ink-soft">Eye height:</span>
+              {([['High', 9], ['Normal', 11], ['Low', 13]] as const).map(([label, v]) => (
+                <button key={label} type="button" onClick={() => { playSfx('click'); setEyeY(v); }} className={`pixel-btn px-2 py-1 text-xs font-bold ${eyeY === v ? 'bg-pinky text-white' : 'bg-white'}`}>{label}</button>
+              ))}
+            </div>
+            <label className="flex items-center gap-2 text-sm font-bold cursor-pointer">
+              <input type="checkbox" checked={autoFace} onChange={(e) => setAutoFace(e.target.checked)} className="size-4 accent-[#FF5D8F]" />
+              Auto face (eyes · mouth · blush)
+            </label>
+            {!autoFace && (
+              <p className="text-[11px] font-semibold leading-relaxed text-ink-soft -mt-1">
+                Auto face is off — paint the eyes and mouth yourself, either directly in the Body art or over the bare body in Face paint.
+              </p>
+            )}
+            <label className="flex items-center gap-2 text-sm font-bold cursor-pointer">
+              <input type="checkbox" checked={autoOutline} onChange={(e) => setAutoOutline(e.target.checked)} className="size-4 accent-[#FF5D8F]" />
+              Auto outline around the body
+            </label>
+            <label className="flex items-center gap-2 text-sm font-bold cursor-pointer">
+              <input type="checkbox" checked={showGuides} onChange={(e) => setShowGuides(e.target.checked)} className="size-4 accent-[#FF5D8F]" />
+              Show face guides on the Body canvas
+            </label>
             <div>
               <label className={labelCls} htmlFor="studio-limbs">Animated limbs</label>
               <select id="studio-limbs" value={limbs} onChange={(e) => setLimbs(e.target.value as CustomSpeciesDef['limbs'])} className={inputCls}>
@@ -307,10 +394,13 @@ export function CharacterStudio({ pets, allActions, onCreate }: CharacterStudioP
                 <option value="arms">Arms only</option>
                 <option value="none">None (in art)</option>
               </select>
+              <p className="text-[11px] font-semibold text-ink-soft mt-1">
+                Animated limbs are drawn in your Body colour and move with every action. Pick “None” to paint your own arms/feet/wings into the body art.
+              </p>
             </div>
             <div>
               <label className={labelCls} htmlFor="studio-mouth">Default mouth</label>
-              <select id="studio-mouth" value={defaultMouth} onChange={(e) => setDefaultMouth(e.target.value as MouthStyle)} className={inputCls}>
+              <select id="studio-mouth" value={defaultMouth} disabled={!autoFace} onChange={(e) => setDefaultMouth(e.target.value as MouthStyle)} className={`${inputCls} ${autoFace ? '' : 'opacity-40'}`}>
                 {(['smile', 'cat', 'open', 'o', 'sad', 'flat', 'yum'] as MouthStyle[]).map((m) => (
                   <option key={m} value={m}>{m}</option>
                 ))}

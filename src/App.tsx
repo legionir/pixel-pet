@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Volume2, VolumeX, Code2, Palette, Wand2, Home, Sparkles, LayoutGrid, BookOpen, Brush } from 'lucide-react';
+import { Volume2, VolumeX, Code2, Palette, Wand2, Home, Sparkles, LayoutGrid, BookOpen, Brush, Users } from 'lucide-react';
 import type { ActionDef, CustomSpeciesDef, PetSpec, SceneId } from './pets/types';
 import { defineSpecies, getCustomSpecies, removeSpecies, validateSpecies } from './pets/sprites';
 import { BUILTIN_ACTIONS, makeFrame } from './pets/actions';
-import { DEFAULT_PETS, getRosterIdleAction } from './pets/pets';
-import { PetSprite } from './components/PetSprite';
+import { DEFAULT_PETS } from './pets/pets';
 import { Habitat, type HabitatCommand } from './components/Habitat';
 import { CustomizeStudio } from './components/CustomizeStudio';
 import { ActionLab } from './components/ActionLab';
@@ -12,12 +11,14 @@ import { Gallery } from './components/Gallery';
 import { CodeModal } from './components/CodeModal';
 import { Guide } from './components/Guide';
 import { CharacterStudio } from './components/CharacterStudio';
+import { PartyPage } from './components/PartyPage';
 import zipPackRaw from '../examples/from-zips-pack.json';
 import { PixelHeart } from './components/uiBits';
 import { playSfx, setSoundMuted } from './utils/sound';
 
 const STORAGE_KEY = 'bitbuddy-pet-lab-v1';
 const HABITAT_KEY = 'bitbuddy-habitat-ids-v1';
+const PARTY_KEY = 'bitbuddy-party-ids-v1';
 
 /** The six uploaded zip packs merged into one (60 pets / 60 species / 48 actions, ids prefixed z1-…z6-).
  *  Auto-loaded at startup so the characters are part of the project roster & gallery. */
@@ -45,7 +46,22 @@ function loadHabitatIds(pets: PetSpec[]): string[] {
   return pets.filter((p) => !ZIP_PET_IDS.has(p.id)).map((p) => p.id);
 }
 
-type ViewId = 'habitat' | 'gallery' | 'customize' | 'actions' | 'guide' | 'studio';
+/** Party membership (its own page now). Starts EMPTY on first visit; afterwards whatever the user picked. */
+function loadPartyIds(pets: PetSpec[]): string[] {
+  try {
+    const raw = localStorage.getItem(PARTY_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw) as unknown;
+      if (Array.isArray(arr)) {
+        const valid = new Set(pets.map((p) => p.id));
+        return arr.filter((x): x is string => typeof x === 'string' && valid.has(x));
+      }
+    }
+  } catch { /* ignore corrupted storage */ }
+  return [];
+}
+
+type ViewId = 'habitat' | 'gallery' | 'party' | 'customize' | 'actions' | 'guide' | 'studio';
 
 function sanitizeCustomAction(raw: unknown): ActionDef | null {
   if (!raw || typeof raw !== 'object') return null;
@@ -174,6 +190,7 @@ export default function App() {
   const [scene, setScene] = useState<SceneId>(initial.scene);
   const [bond, setBond] = useState<Record<string, number>>({ ...DEFAULT_BOND, ...initial.bond });
   const [habitatIds, setHabitatIds] = useState<string[]>(() => loadHabitatIds(initial.pets));
+  const [partyIds, setPartyIds] = useState<string[]>(() => loadPartyIds(initial.pets));
 
   const [view, setView] = useState<ViewId>('habitat');
   const [selectedPetId, setSelectedPetId] = useState<string>('mochi');
@@ -200,6 +217,12 @@ export default function App() {
     } catch { /* ignore storage quota */ }
   }, [habitatIds]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(PARTY_KEY, JSON.stringify(partyIds));
+    } catch { /* ignore storage quota */ }
+  }, [partyIds]);
+
   const habitatIdSet = useMemo(() => new Set(habitatIds), [habitatIds]);
   const habitatPets = useMemo(() => {
     const filtered = pets.filter((p) => habitatIdSet.has(p.id));
@@ -207,6 +230,11 @@ export default function App() {
   }, [pets, habitatIdSet]);
   const toggleHabitat = (id: string) => {
     setHabitatIds((prev) => (prev.includes(id) ? (prev.length <= 1 ? prev : prev.filter((x) => x !== id)) : [...prev, id]));
+  };
+
+  const partyIdSet = useMemo(() => new Set(partyIds), [partyIds]);
+  const toggleParty = (id: string) => {
+    setPartyIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
   /** Register a user-painted Studio species + pet and jump to its Gallery card. */
@@ -306,6 +334,7 @@ export default function App() {
     setScene('lab');
     setBond({ ...DEFAULT_BOND });
     setHabitatIds(DEFAULT_PETS.map((p) => p.id));
+    setPartyIds([]);
     setSelectedPetId('mochi');
   };
 
@@ -313,7 +342,6 @@ export default function App() {
     setBond((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + delta }));
   };
 
-  const idleFallback = allActions.find((a) => a.id === 'idle') ?? allActions[0];
 
   return (
     <div className="min-h-screen font-sans text-ink">
@@ -379,6 +407,7 @@ export default function App() {
               [
                 ['habitat', 'Habitat', Home, 'bg-pinky'],
                 ['gallery', 'Gallery', LayoutGrid, 'bg-skysoft'],
+                ['party', `Party${partyIds.length ? ` · ${partyIds.length}` : ''}`, Users, 'bg-[#FFCFEA]'],
                 ['customize', 'Customize', Palette, 'bg-butter'],
                 ['actions', `Action Lab${customActions.length ? ` · ${customActions.length}` : ''}`, Wand2, 'bg-minty'],
                 ['guide', 'Guide', BookOpen, 'bg-[#E8F4FF]'],
@@ -413,59 +442,6 @@ export default function App() {
           </div>
         </nav>
 
-        {/* Five Pet Roster */}
-        <section aria-label="Choose a pet" className="mb-7">
-          <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 pt-1 snap-x sm:mx-0 sm:px-0">
-            {pets.map((p) => {
-              const selected = p.id === selectedPetId;
-              const rosterAct = allActions.find((a) => a.id === getRosterIdleAction(p)) ?? idleFallback;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => {
-                    if (selectedPetId !== p.id) playSfx('click');
-                    setSelectedPetId(p.id);
-                  }}
-                  className={`relative flex flex-col items-center rounded-2xl border-2 border-ink px-3 pt-2 pb-3 text-left transition-all ${
-                    'w-36 shrink-0 snap-start sm:w-auto'
-                  } ${selected ? 'bg-[#FFFDF8] -translate-y-1 shadow-[5px_5px_0_#2A2433] ring-2 ring-pinky' : 'bg-card shadow-[3px_3px_0_#2A2433] hover:-translate-y-0.5'}`}
-                >
-                  {/* Pastel stage band */}
-                  <div
-                    className="relative flex w-full items-center justify-center rounded-xl border-2 border-ink/15 overflow-hidden"
-                    style={{
-                      backgroundColor: p.palette.body,
-                      backgroundImage: `linear-gradient(180deg, ${p.palette.body} 0%, rgba(255,255,255,0.78) 100%)`,
-                      minHeight: 118,
-                    }}
-                  >
-                    <div className="pointer-events-none absolute inset-0 opacity-20" style={{ background: 'radial-gradient(circle at 50% 35%, #FFFFFF 0%, transparent 70%)' }} />
-                    <div className="relative my-1">
-                      <PetSprite pet={p} action={rosterAct} size={88} showShadow={true} />
-                    </div>
-                    {selected && (
-                      <span className="absolute left-1.5 top-1.5 rounded bg-ink px-1.5 py-0.5 font-silk text-[8px] font-bold text-white tracking-wider">
-                        ACTIVE
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="mt-2.5 flex w-full items-center justify-between gap-1">
-                    <h3 className="font-pixel text-xl font-bold leading-none truncate">{p.name}</h3>
-                    <div className="flex items-center gap-1 shrink-0">
-                      <PixelHeart size={13} />
-                      <span className="text-xs font-bold">{bond[p.id] ?? 0}</span>
-                    </div>
-                  </div>
-                  <p className="w-full text-[11px] font-bold text-pinky leading-tight mt-1 truncate">{p.title}</p>
-                  <p className="w-full text-[10px] text-ink-soft leading-tight mt-0.5 truncate">{p.traits.slice(0, 2).join(' · ')}</p>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
         {/* Active workspace */}
         <main>
           {view === 'habitat' && (
@@ -481,6 +457,10 @@ export default function App() {
               command={habitatCommand}
               onEditSelected={() => setView('customize')}
             />
+          )}
+
+          {view === 'party' && (
+            <PartyPage pets={pets} allActions={allActions} partyIds={partyIdSet} onToggleParty={toggleParty} onSetParty={setPartyIds} />
           )}
 
           {view === 'gallery' && (
