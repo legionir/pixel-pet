@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Brush, Download, FlipHorizontal, Save, Sparkles, Trash2 } from 'lucide-react';
+import { Brush, Download, FlipHorizontal, Package, Save, Sparkles, Trash2 } from 'lucide-react';
 import type { AccessoryId, ActionDef, CustomSpeciesDef, MouthStyle, PetPalette, PetSpec, PixelOverrides } from '../pets/types';
 import { PixelEditor, type CanvasOverlay } from './PixelEditor';
 import { PetSprite } from './PetSprite';
 import { PALETTE_THEMES } from '../pets/color';
 import { SPECIES_META, defineSpecies, getCustomSpecies, getPetLocalBaseMatrix, removeSpecies, validateSpecies } from '../pets/sprites';
 import { downloadJSON } from '../utils/export';
+import { downloadCodexPetPack } from '../utils/codexExport';
 import { playSfx } from '../utils/sound';
 
 const DRAFT_ID = 'studio-draft';
@@ -234,6 +235,17 @@ export function CharacterStudio({ pets, allActions, onCreate }: CharacterStudioP
     if (errors.length) { setError(errors.join(' ')); return; }
     const errs = onCreate(speciesDef, pet);
     if (errs.length) setError(errs.join(' '));
+  };
+
+  const handleCodexDownload = async () => {
+    const { speciesDef, pet, errors } = buildFinal();
+    if (errors.length) { setError(errors.join(' ')); return; }
+    setError(null);
+    playSfx('click');
+    try {
+      defineSpecies(speciesDef);
+      await downloadCodexPetPack(pet, allActions);
+    } catch { /* download failed silently; preview remains */ }
   };
 
   const handleDownload = () => {
@@ -519,6 +531,9 @@ export function CharacterStudio({ pets, allActions, onCreate }: CharacterStudioP
           </button>
           <button type="button" onClick={handleDownload} className="pixel-btn inline-flex items-center gap-2 px-4 py-2.5 text-sm font-bold bg-white">
             <Download size={16} /> Download pack JSON
+          </button>
+          <button type="button" onClick={() => void handleCodexDownload()} className="pixel-btn inline-flex items-center gap-2 px-4 py-2.5 text-sm font-bold bg-[#E4F1FF]" title="ZIP with pet.json + spritesheet.webp for Codex desktop (~/.codex/pets/<id>/); atlas v1 8×9 with idle/run/wave/jump/failed/waiting/work/review rows">
+            <Package size={16} /> Codex pet pack
           </button>
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-soft">
             <Sparkles size={14} className="text-pinky" />

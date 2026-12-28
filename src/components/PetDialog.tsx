@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Cookie, Download, Home, Wand2, X, Zap } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Cookie, Download, Home, Package, Wand2, X, Zap } from 'lucide-react';
 import type { ActionDef, PetSpec } from '../pets/types';
 import { PetSprite } from './PetSprite';
 import { ActionIconGlyph, PixelHeart, StatMeter } from './uiBits';
 import { exportPortraitPNG, exportSpriteSheetPNG } from '../utils/export';
+import { downloadCodexPetPack } from '../utils/codexExport';
 import { getCustomSpecies } from '../pets/sprites';
 import { buildTokenMap, resolveColor } from '../pets/color';
 import { playSfx } from '../utils/sound';
@@ -42,6 +43,7 @@ export function PetDialog({ pets, index, allActions, onClose, onNavigate, onCust
   const [actionId, setActionId] = useState<string>(() => signatureFor(pet, allActions));
   const [quote, setQuote] = useState<string | undefined>(undefined);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  const [codexState, setCodexState] = useState<'idle' | 'busy' | 'done'>('idle');
   const timer = useRef(0);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -241,6 +243,25 @@ export function PetDialog({ pets, index, allActions, onClose, onNavigate, onCust
                   <Home size={14} /> {inHabitat ? 'In the room' : 'Add to room'}
                 </button>
               )}
+              <button
+                type="button"
+                title="Download a Codex desktop pet pack: pet.json + spritesheet.webp (1536×1872 atlas with idle/run/wave/jump/failed/waiting/work/review rows) in one ZIP"
+                disabled={codexState === 'busy'}
+                onClick={async () => {
+                  playSfx('click');
+                  setCodexState('busy');
+                  try {
+                    await downloadCodexPetPack(pet, allActions);
+                    setCodexState('done');
+                    window.setTimeout(() => setCodexState('idle'), 2400);
+                  } catch {
+                    setCodexState('idle');
+                  }
+                }}
+                className="pixel-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[#E4F1FF] disabled:opacity-60"
+              >
+                <Package size={14} /> {codexState === 'busy' ? 'Packing…' : codexState === 'done' ? 'Codex pack ✓' : 'Codex pack'}
+              </button>
               {onMakeAction && (
                 <button
                   type="button"

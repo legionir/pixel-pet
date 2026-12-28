@@ -56,6 +56,16 @@ Import a pack into the app with **Code / Export → Import .json Pack** or **pas
 - **Action Lab** – remix or create actions frame by frame (eyes, mouth, arms, legs, props, emotes, hand‑painted pixels) and export PNG sprite sheets.
 - **Code / Export** – export/import JSON packs of pets and custom actions.
 
+## Codex desktop pets
+
+Any pet can be installed in the **Codex desktop app** as a custom companion:
+
+1. Open the pet's profile (Pets page → click a pet) — or save one in the Studio — and press **Codex pack**.
+2. Unzip `<pet-id>-codex-pet.zip` anywhere and copy the `<pet-id>` folder into your Codex pets directory (`~/.codex/pets/` on macOS/Linux, `%USERPROFILE%\.codex\pets\` on Windows; `$CODEX_HOME/pets/` if configured) so `pet.json` and `spritesheet.webp` sit directly inside it.
+3. In Codex open **Settings → Pets**, press Refresh if needed, select the pet and wake it with `/pet`.
+
+The pack uses the Codex v1 atlas contract: transparent `spritesheet.webp`, 1536×1872 (8×9 cells of 192×208), rows = idle · running-right · running-left · waving · jumping · failed · waiting · running · review, mapped from this engine's actions (idle/run mirrored/wave/happy/sad/sleep/typing/think). v2 packs additionally carry 16 look-direction rows; our engine has no gaze frames yet, so exports stay v1 (still installable in current Codex builds).
+
 ## Customizing in code (everything is data)
 
 | What | Where |
