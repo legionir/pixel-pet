@@ -200,6 +200,11 @@ export const SPECIES_META: Record<PetSpecies, SpeciesMeta> = {
   chick: { label: 'Chick Micro-Drone', visor: false, floating: false, beak: true, defaultMouth: 'beak', eyeC0: 7, eyeY: 10, hoverBase: 0 },
   bloop: { label: 'Cloud Ghost-Bot', visor: false, floating: true, beak: false, defaultMouth: 'smile', eyeC0: 8, eyeY: 11, hoverBase: -1 },
   mecha: { label: 'Office Mecha-Bot', visor: true, floating: false, beak: false, defaultMouth: 'smile', eyeC0: 8, eyeY: 11, hoverBase: 0 },
+  tabby: { label: 'Tabby Cat', visor: false, floating: false, beak: false, defaultMouth: 'cat', eyeC0: 8, eyeY: 11, hoverBase: 0 },
+  kitty: { label: 'Meadow Kitty', visor: false, floating: false, beak: false, defaultMouth: 'cat', eyeC0: 8, eyeY: 11, hoverBase: 0 },
+  pup: { label: 'Golden Pup', visor: false, floating: false, beak: false, defaultMouth: 'smile', eyeC0: 8, eyeY: 11, hoverBase: 0 },
+  lop: { label: 'Lop Bunny', visor: false, floating: false, beak: false, defaultMouth: 'smile', eyeC0: 8, eyeY: 11, hoverBase: 0 },
+  panda: { label: 'Baby Panda', visor: false, floating: false, beak: false, defaultMouth: 'smile', eyeC0: 8, eyeY: 11, hoverBase: 0 },
 };
 
 export const ACCESSORY_LIST: { id: AccessoryId; label: string }[] = [
@@ -479,6 +484,149 @@ function buildSpeciesLocal(
     return b;
   }
 
+  if (species === 'tabby') {
+    // Striped tail curling up on the right
+    b.rect(17, 15, 20, 17, 'B');
+    b.rect(19, 10, 20, 15, 'B');
+    if (earMood === 'droop') {
+      b.symRect(4, 8, 8, 11, 'B');
+      b.symRect(2, 9, 5, 10, 'B');
+    } else {
+      const dyEar = earMood === 'up' ? -1 : 0;
+      const rows: [number, number, number][] = [[4, 5, 5], [5, 5, 6], [6, 5, 7], [7, 5, 8], [8, 5, 9], [9, 5, 10]];
+      for (const [y, x0, x1] of rows) b.symRect(x0, y + dyEar, x1, y + dyEar, 'B');
+    }
+    b.superellipse(11.5, 14.5, 7.0, 5.3, 2.6, 'B');
+    drawFeetRaw(b, leg, 'B');
+    drawArmRaw(b, 'L', armL, 'B');
+    drawArmRaw(b, 'R', armR, 'B');
+    b.outline('O');
+    applyBottomShade(b);
+    if (earMood !== 'droop') {
+      const dyEar = earMood === 'up' ? -1 : 0;
+      for (const [x, y] of [[6, 7], [6, 8], [7, 8]]) b.symBody(x, y + dyEar, 'A');
+    }
+    // Forehead tabby stripes + tail rings
+    for (const [x, y] of [[11, 9], [12, 9], [11, 10], [12, 10], [9, 10], [14, 10]]) b.onBody(x, y, 'D');
+    for (const [x, y] of [[19, 11], [20, 11], [19, 13], [20, 13], [17, 16], [18, 16]]) b.onBody(x, y, 'D');
+    b.bodyOval(11.5, 18.4, 3.6, 2.0, 'L');
+    return b;
+  }
+
+  if (species === 'kitty') {
+    // Chubby meadow kitty with a fluffy tail puff
+    b.circle(19, 17, 1.9, 'B');
+    if (earMood === 'droop') {
+      b.symRect(4, 8, 8, 10, 'B');
+      b.symRect(3, 9, 4, 11, 'B');
+    } else {
+      const dyEar = earMood === 'up' ? -1 : 0;
+      const rows: [number, number, number][] = [[5, 5, 6], [6, 5, 7], [7, 5, 8], [8, 4, 9], [9, 4, 10]];
+      for (const [y, x0, x1] of rows) b.symRect(x0, y + dyEar, x1, y + dyEar, 'B');
+    }
+    b.superellipse(11.5, 14.8, 7.4, 5.4, 2.3, 'B');
+    // cheek fluff
+    b.symSet(3, 15, 'B');
+    b.symSet(3, 13, 'B');
+    drawFeetRaw(b, leg, 'B');
+    drawArmRaw(b, 'L', armL, 'B');
+    drawArmRaw(b, 'R', armR, 'B');
+    b.outline('O');
+    applyBottomShade(b);
+    if (earMood !== 'droop') {
+      const dyEar = earMood === 'up' ? -1 : 0;
+      for (const [x, y] of [[6, 7], [6, 8], [7, 8], [6, 9]]) b.symBody(x, y + dyEar, 'A');
+    }
+    // single forehead mark
+    for (const [x, y] of [[11, 9], [12, 9], [11, 10]]) b.onBody(x, y, 'D');
+    // cream muzzle + belly
+    b.bodyOval(11.5, 15.4, 2.4, 1.0, 'L');
+    b.bodyOval(11.5, 18.6, 3.4, 1.8, 'L');
+    return b;
+  }
+
+  if (species === 'pup') {
+    // Wagging tail
+    const wag = tick % 2;
+    b.rect(18, 15 - wag, 20, 16 - wag, 'B');
+    b.superellipse(11.5, 14.4, 7.0, 5.4, 2.5, 'B');
+    // Floppy ears hanging down the sides (lift a little when happy)
+    const lift = earMood === 'up' ? -1 : earMood === 'droop' ? 1 : 0;
+    b.symRect(2, 8 + lift, 5, 14 + lift, 'B');
+    b.symRect(3, 7 + lift, 6, 8 + lift, 'B');
+    drawFeetRaw(b, leg, 'B');
+    drawArmRaw(b, 'L', armL, 'B');
+    drawArmRaw(b, 'R', armR, 'B');
+    b.outline('O');
+    applyBottomShade(b);
+    for (let y = 8 + lift; y <= 14 + lift; y++) {
+      for (const x of [2, 3, 4, 5]) b.symBody(x, y, 'A');
+    }
+    for (const x of [3, 4, 5, 6]) b.symBody(x, 7 + lift, 'A');
+    // eye spot
+    for (const [x, y] of [[14, 9], [15, 9], [16, 9], [15, 10], [16, 10]]) b.onBody(x, y, 'A');
+    // snout + belly
+    b.bodyOval(11.5, 15.2, 2.8, 1.2, 'L');
+    b.bodyOval(11.5, 18.4, 3.5, 1.9, 'L');
+    return b;
+  }
+
+  if (species === 'lop') {
+    // Fluffy cotton tail
+    b.circle(18.8, 17, 1.6, 'B');
+    if (earMood === 'droop') {
+      // Long ears flop down beside the face
+      b.symRect(4, 7, 7, 9, 'B');
+      b.symRect(2, 9, 4, 17, 'B');
+    } else {
+      const dyEar = earMood === 'up' ? -1 : 0;
+      b.symRect(6, 1 + dyEar, 8, 10, 'B');
+      b.symRect(7, 0 + dyEar, 7, 0 + dyEar, 'B');
+    }
+    b.superellipse(11.5, 14.6, 6.9, 5.2, 2.5, 'B');
+    drawFeetRaw(b, leg, 'B');
+    drawArmRaw(b, 'L', armL, 'B');
+    drawArmRaw(b, 'R', armR, 'B');
+    b.outline('O');
+    applyBottomShade(b);
+    if (earMood === 'droop') {
+      for (let y = 10; y <= 16; y++) b.symBody(3, y, 'A');
+    } else {
+      const dyEar = earMood === 'up' ? -1 : 0;
+      for (let y = 2 + dyEar; y <= 8 + dyEar; y++) b.symBody(7, y, 'A');
+    }
+    b.bodyOval(11.5, 18.2, 3.4, 1.9, 'L');
+    return b;
+  }
+
+  if (species === 'panda') {
+    // Round ears
+    const dyEar = earMood === 'up' ? -1 : earMood === 'droop' ? 1 : 0;
+    b.symRect(4, 6 + dyEar, 7, 9 + dyEar, 'B');
+    b.symRect(5, 5 + dyEar, 6, 5 + dyEar, 'B');
+    b.superellipse(11.5, 14.5, 7.2, 5.4, 2.4, 'B');
+    drawFeetRaw(b, leg, 'B');
+    drawArmRaw(b, 'L', armL, 'B');
+    drawArmRaw(b, 'R', armR, 'B');
+    b.outline('O');
+    applyBottomShade(b);
+    // Dark ears, limbs and eye patches use the accent color
+    for (let y = 3; y <= 8 + dyEar; y++) for (let x = 3; x <= 8; x++) b.symBody(x, y, 'A');
+    const limbs = new PixelBuffer();
+    drawFeetRaw(limbs, leg, 'B');
+    drawArmRaw(limbs, 'L', armL, 'B');
+    drawArmRaw(limbs, 'R', armR, 'B');
+    for (let y = 0; y <= 22; y++) for (let x = 0; x <= 23; x++) if (limbs.get(x, y)) b.onBody(x, y, 'A');
+    for (let y = 10; y <= 14; y++) {
+      for (let x = 7; x <= 10; x++) {
+        if ((x === 7 || x === 10) && (y === 10 || y === 14)) continue;
+        b.symBody(x, y, 'A');
+      }
+    }
+    b.bodyOval(11.5, 18.0, 3.4, 1.8, 'L');
+    return b;
+  }
+
   // mecha (Dot)
   b.superellipse(11.5, 13.5, 7, 6, 4.5, 'B');
   b.rect(11, 5, 12, 9, 'g');
@@ -525,8 +673,9 @@ function drawFace(
 ) {
   const meta = SPECIES_META[species];
   const visor = meta.visor;
-  const fg = visor ? 'L' : 'E';
-  const notch = visor ? 'S' : 'W';
+  const darkEyes = species === 'panda';
+  const fg = visor ? 'L' : darkEyes ? 'W' : 'E';
+  const notch = visor ? 'S' : darkEyes ? 'E' : 'W';
   const c0 = meta.eyeC0;
   const c1 = c0 + 1;
   const ey = meta.eyeY;
@@ -599,6 +748,8 @@ function drawFace(
     drawBeak(local, mouthStyle);
   } else {
     const my = 14;
+    // eslint-disable-next-line @typescript-eslint/no-shadow
+    const fg = visor ? 'L' : 'E';
     switch (mouthStyle) {
       case 'smile':
         sym(10, my, fg);

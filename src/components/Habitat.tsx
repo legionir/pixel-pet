@@ -83,7 +83,7 @@ function buildInitialSim(pets: PetSpec[]): SimPet[] {
   const starterBubbles: (string | null)[] = ['you’re here!!', null, null, 'hi...', null];
   return pets.map((p, i) => ({
     id: p.id,
-    x: INITIAL_X[i % INITIAL_X.length],
+    x: pets.length <= INITIAL_X.length ? INITIAL_X[i] : Math.round(12 + (i * 76) / Math.max(1, pets.length - 1)),
     lane: INITIAL_LANES[i % INITIAL_LANES.length],
     dir: i % 2 === 0 ? 1 : -1,
     actionId: starterActions[i % starterActions.length],
@@ -147,7 +147,8 @@ export function Habitat({
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const petSize = stageW < 480 ? 72 : stageW < 760 ? 92 : 116;
+  const crowd = pets.length > 6 ? 0.82 : 1;
+  const petSize = Math.round((stageW < 480 ? (pets.length > 6 ? 76 : 72) : stageW < 760 ? 92 : 116) * crowd);
   const k = petSize / 116;
   kRef.current = k;
   const laneBottom = (lane: number) => Math.round(LANE_BOTTOM[lane] * k);

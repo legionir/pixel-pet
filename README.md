@@ -1,6 +1,6 @@
 # 🐾 Pixel Pet — BitBuddy Pet Lab v2
 
-Five tiny pixel pets with real personalities **and** needs. Watch them live in a habitat, test every character × every action in the gallery, recolor and hand‑paint them, build your own animations, and export everything.
+Ten tiny pixel pets with real personalities **and** needs. Watch them live in a habitat, test every character × every action in the gallery, recolor and hand‑paint them, build your own animations, and export everything.
 
 **Live demo:** https://legionir.github.io/pixel-pet/
 
@@ -9,8 +9,8 @@ This repo merges the best parts of three earlier prototypes:
 | From | What came over |
 | --- | --- |
 | **BitBuddy** (base) | Habitat with 4 scenes, personality autopilot, Customize Studio (themes, personality, pixel paint), Action Lab (keyframe editor, templates, PNG sprite‑sheet export), Code/Export packs, chiptune SFX, localStorage |
-| **Mochi** | Tamagotchi needs (Fullness / Energy / Joy) that drift over time and steer behaviour, mood badge, keyboard steering (← → / A D), Play & Nap quick actions, picket‑fence meadow |
-| **Pixel Pals** | Gallery with one card per pet + “Everyone” action bar, per‑action speech lines, *Make it yours* data‑driven guide, Play / Think / Grumpy actions, fixed frame‑index bug |
+| **Mochi** | Momo the meadow kitty (new species); Tamagotchi needs (Fullness / Energy / Joy) that drift over time and steer behaviour, mood badge, keyboard steering (← → / A D), Play & Nap quick actions, picket‑fence meadow |
+| **Pixel Pals** | Tora (tabby), Biscuit (pup), Clover (lop bunny), Bamboo (panda) as new sprite species; Gallery with one card per pet + “Everyone” action bar, per‑action speech lines, *Make it yours* data‑driven guide, Play / Think / Grumpy actions, fixed frame‑index bug |
 
 ## Run it
 
@@ -63,11 +63,11 @@ Frame options: eyes `normal wide happy closed sad heart wink focus` · mouth `sm
 
 ## راهنمای فارسی
 
-پنج حیوان خانگی پیکسلی با شخصیت و نیازهای واقعی. این مخزن نقاط قوت سه پروژه را روی **BitBuddy** (که کامل‌ترین شخصی‌سازی را داشت) ادغام کرده است:
+ده حیوان خانگی پیکسلی با شخصیت و نیازهای واقعی. این مخزن نقاط قوت سه پروژه را روی **BitBuddy** (که کامل‌ترین شخصی‌سازی را داشت) ادغام کرده است:
 
 - **از BitBuddy:** محیط زندگی با ۴ صحنه، هوش شخصیتی، استودیوی شخصی‌سازی (تم رنگ، شخصیت، نقاشی پیکسلی)، آزمایشگاه اکشن با ویرایشگر فریم و خروجی PNG، خروجی/ورودی JSON، صدای چیپ‌تیون
-- **از Mochi:** نیازهای تاماگوچی (سیری، انرژی، شادی) که با زمان تغییر می‌کنند و رفتار را هدایت می‌کنند، نشان حالت، کنترل با کیبورد (← → یا A / D)، دکمه‌های Play و Nap، صحنه‌ی چمنزار با نرده
-- **از Pixel Pals:** گالری کارت‌به‌کارت همه‌ی کاراکترها با نوار «Everyone»، جمله‌های مخصوص هر اکشن، راهنمای «Make it yours»، اکشن‌های Play و Think و Grumpy
+- **از Mochi:** گربه‌ی Momo، نیازهای تاماگوچی (سیری، انرژی، شادی) که با زمان تغییر می‌کنند و رفتار را هدایت می‌کنند، نشان حالت، کنترل با کیبورد (← → یا A / D)، دکمه‌های Play و Nap، صحنه‌ی چمنزار با نرده
+- **از Pixel Pals:** کاراکترهای Tora، Biscuit، Clover و Bamboo، گالری کارت‌به‌کارت همه‌ی کاراکترها با نوار «Everyone»، جمله‌های مخصوص هر اکشن، راهنمای «Make it yours»، اکشن‌های Play و Think و Grumpy
 
 **اجرا:** `npm install` و بعد `npm run dev`. خروجی `npm run build` یک فایل HTML تکی است.
 

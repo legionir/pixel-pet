@@ -77,7 +77,7 @@ function loadInitial() {
   return { pets: DEFAULT_PETS.map((p) => ({ ...p })), customActions: [] as ActionDef[], scene: 'lab' as SceneId, bond: {} as Record<string, number> };
 }
 
-const DEFAULT_BOND: Record<string, number> = { mochi: 8, byte: 3, pip: 11, bloop: 5, dot: 2 };
+const DEFAULT_BOND: Record<string, number> = { mochi: 8, byte: 3, pip: 11, bloop: 5, dot: 2, tora: 4, biscuit: 9, clover: 3, bamboo: 6, momo: 7 };
 
 export default function App() {
   const initial = useMemo(() => loadInitial(), []);
@@ -293,8 +293,8 @@ export default function App() {
 
         {/* Five Pet Roster */}
         <section aria-label="Choose a pet" className="mb-7">
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
-            {pets.map((p, idx) => {
+          <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 pt-1 snap-x sm:mx-0 sm:grid sm:grid-cols-5 sm:gap-4 sm:overflow-visible sm:px-0">
+            {pets.map((p) => {
               const selected = p.id === selectedPetId;
               const rosterAct = allActions.find((a) => a.id === getRosterIdleAction(p)) ?? idleFallback;
               return (
@@ -306,7 +306,7 @@ export default function App() {
                     setSelectedPetId(p.id);
                   }}
                   className={`relative flex flex-col items-center rounded-2xl border-2 border-ink px-3 pt-2 pb-3 text-left transition-all ${
-                    idx === 4 ? 'col-span-2 sm:col-span-1' : ''
+                    'w-36 shrink-0 snap-start sm:w-auto'
                   } ${selected ? 'bg-[#FFFDF8] -translate-y-1 shadow-[5px_5px_0_#2A2433] ring-2 ring-pinky' : 'bg-card shadow-[3px_3px_0_#2A2433] hover:-translate-y-0.5'}`}
                 >
                   {/* Pastel stage band */}

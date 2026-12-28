@@ -1,4 +1,4 @@
-export type PetSpecies = 'mochi' | 'neko' | 'chick' | 'bloop' | 'mecha';
+export type PetSpecies = 'mochi' | 'neko' | 'chick' | 'bloop' | 'mecha' | 'tabby' | 'kitty' | 'pup' | 'lop' | 'panda';
 
 export type AccessoryId = 'none' | 'bow' | 'crown' | 'halo' | 'glasses' | 'flower';
 

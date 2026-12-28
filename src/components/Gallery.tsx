@@ -36,7 +36,7 @@ const GUIDE: { title: string; file: string; code: string }[] = [
     file: 'src/pets/pets.ts → DEFAULT_PETS',
     code: `{
   id: 'nori',
-  species: 'neko',          // mochi | neko | chick | bloop | mecha
+  species: 'neko',          // mochi neko chick bloop mecha tabby kitty pup lop panda
   name: 'Nori',
   title: 'The Explorer',
   bio: 'Collects shiny things.',
