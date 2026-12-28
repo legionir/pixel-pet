@@ -1,0 +1,93 @@
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import type { ActionDef, PetSpec } from '../pets/types';
+import { renderPetMatrix, matrixToPaths, VIEWBOX_Y_MIN } from '../pets/sprites';
+
+export interface PetSpriteProps {
+  pet: PetSpec;
+  action: ActionDef;
+  size?: number; // width in px (height = size * 27/24)
+  facing?: 1 | -1; // -1 = natural left orientation (tail trails right), 1 = mirrored right
+  playing?: boolean;
+  frameIndex?: number; // used when playing === false
+  showShadow?: boolean;
+  shadowColor?: string;
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+export const PetSprite = memo(function PetSprite({
+  pet,
+  action,
+  size = 112,
+  facing = 1,
+  playing = true,
+  frameIndex = 0,
+  showShadow = true,
+  shadowColor = 'rgba(42,36,51,0.17)',
+  className,
+  style,
+}: PetSpriteProps) {
+  const [tick, setTick] = useState(0);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!playing) return;
+    setTick(0);
+    const ms = Math.max(40, Math.round(1000 / (action.fps || 6)));
+    const id = window.setInterval(() => {
+      setTick((t) => t + 1);
+    }, ms);
+    timerRef.current = id;
+    return () => {
+      window.clearInterval(id);
+      timerRef.current = null;
+    };
+  }, [action.id, action.fps, playing]);
+
+  const frames = action.frames.length > 0 ? action.frames : [{ id: 'fallback', eye: 'normal' as const }];
+  const idx = playing
+    ? tick % frames.length
+    : Math.max(0, Math.min(frames.length - 1, frameIndex));
+  const frame = frames[idx];
+
+  const blink = playing && ((tick / (action.fps || 6)) % 3.9) > 3.72;
+
+  const matrix = useMemo(
+    () =>
+      renderPetMatrix(pet.species, pet.accessory, pet.pixelEdits, frame, idx, tick, {
+        blink,
+      }),
+    [pet.species, pet.accessory, pet.pixelEdits, frame, idx, tick, blink],
+  );
+
+  const paths = useMemo(() => matrixToPaths(matrix, pet.palette, VIEWBOX_Y_MIN), [matrix, pet.palette]);
+
+  const height = (size * 27) / 24;
+  const dy = frame.dy ?? 0;
+  const shadowW = Math.max(6, Math.round(14 + dy * 1.3));
+  const shadowX = Math.round(12 - shadowW / 2);
+
+  return (
+    <svg
+      width={size}
+      height={height}
+      viewBox={`0 ${VIEWBOX_Y_MIN} 24 27`}
+      shapeRendering="crispEdges"
+      className={className}
+      style={{ display: 'block', overflow: 'visible', ...style }}
+      aria-label={pet.name}
+    >
+      {showShadow && (
+        <g opacity={pet.species === 'bloop' ? 0.8 : 1}>
+          <rect x={shadowX} y={22} width={shadowW} height={1} fill={shadowColor} />
+          <rect x={shadowX + 2} y={21} width={Math.max(2, shadowW - 4)} height={1} fill={shadowColor} />
+        </g>
+      )}
+      <g transform={facing === -1 ? 'translate(24, 0) scale(-1, 1)' : undefined}>
+        {paths.map((p) => (
+          <path key={p.color} d={p.d} fill={p.color} />
+        ))}
+      </g>
+    </svg>
+  );
+});
