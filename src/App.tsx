@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Volume2, VolumeX, Code2, Palette, Wand2, Home, Sparkles, LayoutGrid } from 'lucide-react';
+import { Volume2, VolumeX, Code2, Palette, Wand2, Home, Sparkles, LayoutGrid, BookOpen } from 'lucide-react';
 import type { ActionDef, CustomSpeciesDef, PetSpec, SceneId } from './pets/types';
 import { defineSpecies, getCustomSpecies, removeSpecies, validateSpecies } from './pets/sprites';
 import { BUILTIN_ACTIONS, makeFrame } from './pets/actions';
@@ -10,12 +10,41 @@ import { CustomizeStudio } from './components/CustomizeStudio';
 import { ActionLab } from './components/ActionLab';
 import { Gallery } from './components/Gallery';
 import { CodeModal } from './components/CodeModal';
+import { Guide } from './components/Guide';
+import zipPackRaw from '../examples/from-zips-pack.json';
 import { PixelHeart } from './components/uiBits';
 import { playSfx, setSoundMuted } from './utils/sound';
 
 const STORAGE_KEY = 'bitbuddy-pet-lab-v1';
+const HABITAT_KEY = 'bitbuddy-habitat-ids-v1';
 
-type ViewId = 'habitat' | 'gallery' | 'customize' | 'actions';
+/** The four uploaded zip packs merged into one (40 pets / 40 species / 34 actions, ids prefixed z1-/z2-/z3-/z4-).
+ *  Auto-loaded at startup so the characters are part of the project roster & gallery. */
+const ZIP_PACK = zipPackRaw as unknown as { species: CustomSpeciesDef[]; pets: Partial<PetSpec>[]; customActions: Partial<ActionDef>[] };
+const ZIP_PET_IDS = new Set(ZIP_PACK.pets.map((p) => p.id as string));
+function zipBasePets(): PetSpec[] {
+  return ZIP_PACK.pets.map((p) => sanitizeExtraPet(p)).filter((p): p is PetSpec => p !== null).map((p) => ({ ...p }));
+}
+function zipBaseActions(): ActionDef[] {
+  return ZIP_PACK.customActions.map((a) => sanitizeCustomAction(a)).filter((a): a is ActionDef => a !== null);
+}
+/** Which pets live in the Habitat (persisted). Default: built-ins + previously imported pets (zip pets start in the Gallery). */
+function loadHabitatIds(pets: PetSpec[]): string[] {
+  const valid = new Set(pets.map((p) => p.id));
+  try {
+    const raw = localStorage.getItem(HABITAT_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw) as unknown;
+      if (Array.isArray(arr)) {
+        const ids = arr.filter((x): x is string => typeof x === 'string' && valid.has(x));
+        if (ids.length) return ids;
+      }
+    }
+  } catch { /* ignore corrupted storage */ }
+  return pets.filter((p) => !ZIP_PET_IDS.has(p.id)).map((p) => p.id);
+}
+
+type ViewId = 'habitat' | 'gallery' | 'customize' | 'actions' | 'guide';
 
 function sanitizeCustomAction(raw: unknown): ActionDef | null {
   if (!raw || typeof raw !== 'object') return null;
@@ -110,16 +139,21 @@ function registerSpeciesList(list: unknown): { added: number; errors: string[] }
 }
 
 function loadInitial() {
+  // Zip-pack species are always registered so their pets render with the right body shape.
+  registerSpeciesList(ZIP_PACK.species);
+  const basePets: PetSpec[] = [...DEFAULT_PETS.map((p) => ({ ...p })), ...zipBasePets()];
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const data = JSON.parse(raw);
       registerSpeciesList(data.species);
+      const savedActions = (Array.isArray(data.customActions) ? data.customActions : [])
+        .map(sanitizeCustomAction)
+        .filter(Boolean) as ActionDef[];
+      const savedActionIds = new Set(savedActions.map((a) => a.id));
       return {
-        pets: mergePets(data.pets),
-        customActions: (Array.isArray(data.customActions) ? data.customActions : [])
-          .map(sanitizeCustomAction)
-          .filter(Boolean) as ActionDef[],
+        pets: mergePets(data.pets, basePets),
+        customActions: [...zipBaseActions().filter((a) => !savedActionIds.has(a.id)), ...savedActions],
         scene: (['lab', 'night', 'meadow', 'arcade'].includes(data.scene) ? data.scene : 'lab') as SceneId,
         bond: data.bond && typeof data.bond === 'object' ? data.bond : {},
       };
@@ -127,7 +161,7 @@ function loadInitial() {
   } catch {
     // ignore corrupted storage
   }
-  return { pets: DEFAULT_PETS.map((p) => ({ ...p })), customActions: [] as ActionDef[], scene: 'lab' as SceneId, bond: {} as Record<string, number> };
+  return { pets: basePets, customActions: zipBaseActions(), scene: 'lab' as SceneId, bond: {} as Record<string, number> };
 }
 
 const DEFAULT_BOND: Record<string, number> = { mochi: 8, byte: 3, pip: 11, bloop: 5, dot: 2, tora: 4, biscuit: 9, clover: 3, bamboo: 6, momo: 7, peep: 5 };
@@ -138,6 +172,7 @@ export default function App() {
   const [customActions, setCustomActions] = useState<ActionDef[]>(initial.customActions);
   const [scene, setScene] = useState<SceneId>(initial.scene);
   const [bond, setBond] = useState<Record<string, number>>({ ...DEFAULT_BOND, ...initial.bond });
+  const [habitatIds, setHabitatIds] = useState<string[]>(() => loadHabitatIds(initial.pets));
 
   const [view, setView] = useState<ViewId>('habitat');
   const [selectedPetId, setSelectedPetId] = useState<string>('mochi');
@@ -157,6 +192,21 @@ export default function App() {
       // ignore storage quota
     }
   }, [pets, customActions, scene, bond]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(HABITAT_KEY, JSON.stringify(habitatIds));
+    } catch { /* ignore storage quota */ }
+  }, [habitatIds]);
+
+  const habitatIdSet = useMemo(() => new Set(habitatIds), [habitatIds]);
+  const habitatPets = useMemo(() => {
+    const filtered = pets.filter((p) => habitatIdSet.has(p.id));
+    return filtered.length ? filtered : pets;
+  }, [pets, habitatIdSet]);
+  const toggleHabitat = (id: string) => {
+    setHabitatIds((prev) => (prev.includes(id) ? (prev.length <= 1 ? prev : prev.filter((x) => x !== id)) : [...prev, id]));
+  };
 
   const allActions = useMemo(() => [...BUILTIN_ACTIONS, ...customActions], [customActions]);
 
@@ -241,6 +291,7 @@ export default function App() {
     setCustomActions([]);
     setScene('lab');
     setBond({ ...DEFAULT_BOND });
+    setHabitatIds(DEFAULT_PETS.map((p) => p.id));
     setSelectedPetId('mochi');
   };
 
@@ -316,6 +367,7 @@ export default function App() {
                 ['gallery', 'Gallery', LayoutGrid, 'bg-skysoft'],
                 ['customize', 'Customize', Palette, 'bg-butter'],
                 ['actions', `Action Lab${customActions.length ? ` · ${customActions.length}` : ''}`, Wand2, 'bg-minty'],
+                ['guide', 'Guide', BookOpen, 'bg-[#E8F4FF]'],
               ] as [ViewId, string, typeof Home, string][]
             ).map(([id, label, Icon, activeBg]) => {
               const active = view === id;
@@ -348,7 +400,7 @@ export default function App() {
 
         {/* Five Pet Roster */}
         <section aria-label="Choose a pet" className="mb-7">
-          <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 pt-1 snap-x sm:mx-0 sm:grid sm:grid-cols-5 sm:gap-4 sm:overflow-visible sm:px-0">
+          <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 pt-1 snap-x sm:mx-0 sm:px-0">
             {pets.map((p) => {
               const selected = p.id === selectedPetId;
               const rosterAct = allActions.find((a) => a.id === getRosterIdleAction(p)) ?? idleFallback;
@@ -403,7 +455,7 @@ export default function App() {
         <main>
           {view === 'habitat' && (
             <Habitat
-              pets={pets}
+              pets={habitatPets}
               allActions={allActions}
               selectedPetId={selectedPetId}
               onSelectPet={setSelectedPetId}
@@ -420,6 +472,8 @@ export default function App() {
             <Gallery
               pets={pets}
               allActions={allActions}
+              habitatIds={habitatIdSet}
+              onToggleHabitat={toggleHabitat}
               onCustomize={(id) => {
                 setSelectedPetId(id);
                 setView('customize');
@@ -438,6 +492,8 @@ export default function App() {
               onResetPet={resetPet}
             />
           )}
+
+          {view === 'guide' && <Guide />}
 
           {view === 'actions' && (
             <ActionLab

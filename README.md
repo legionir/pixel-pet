@@ -35,6 +35,7 @@ The engine is also published as a framework-free bundle, so you (or an AI agent)
 | Playground (paste a pack, preview all pets) | https://legionir.github.io/pixel-pet/examples/playground.html |
 | Example pack (frog species + pet + action) | [`examples/frog-pack.json`](examples/frog-pack.json) |
 | Ten new pets pack (dragon, fox, owl, penguin, axolotl, mushroom, octopus, unicorn, turtle, bat — 10 custom species + 10 signature actions) | [`examples/ten-new-pets-pack.json`](examples/ten-new-pets-pack.json) |
+| From-zips pack (40 characters merged from the four uploaded zip packs, ids prefixed `z1-`–`z4-`; auto-loaded into the app roster & gallery) | [`examples/from-zips-pack.json`](examples/from-zips-pack.json) |
 
 ```html
 <div id="pet"></div>
@@ -48,7 +49,7 @@ Import a pack into the app with **Code / Export → Import .json Pack** or **pas
 
 ## Using it
 
-- **Habitat** – click a pet to boop it, click the floor to send the selected pet there, or steer with ← → / A D. *Snack* drops a treat, *Play* and *Nap* fix needs, *Party!* gets everyone dancing. Toggle *Personality AI* to let pets decide for themselves.
+- **Habitat** – click a pet to boop it, click the floor to send the selected pet there, or steer with ← → / A D. *Snack* drops a treat, *Play* and *Nap* fix needs, *Party!* gets everyone dancing. Toggle *Personality AI* to let pets decide for themselves. Choose who lives here with the house button on each Gallery card (persisted; zip-pack pets start in the Gallery only).
 - **Gallery** – every pet side by side. Pick an action per pet or for everyone at once.
 - **Customize** – 1‑click color themes, accessories, personality sliders and a pixel paint editor.
 - **Action Lab** – remix or create actions frame by frame (eyes, mouth, arms, legs, props, emotes, hand‑painted pixels) and export PNG sprite sheets.

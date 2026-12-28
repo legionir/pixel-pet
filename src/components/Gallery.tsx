@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Play, Pause, BookOpen } from 'lucide-react';
+import { Play, Pause, BookOpen, Home } from 'lucide-react';
 import type { ActionDef, PetSpec } from '../pets/types';
 import { getRosterIdleAction } from '../pets/pets';
+import { BUILTIN_ACTIONS } from '../pets/actions';
 import { PetSprite } from './PetSprite';
+import { PetDialog } from './PetDialog';
 import { ActionIconGlyph, StatMeter } from './uiBits';
 import { playActionSfx, playSfx } from '../utils/sound';
 
@@ -10,7 +12,11 @@ interface GalleryProps {
   pets: PetSpec[];
   allActions: ActionDef[];
   onCustomize: (petId: string) => void;
+  habitatIds: Set<string>;
+  onToggleHabitat: (petId: string) => void;
 }
+
+const BUILTIN_ACTION_ID_SET = new Set(BUILTIN_ACTIONS.map((a) => a.id));
 
 const GUIDE: { title: string; file: string; code: string }[] = [
   {
@@ -70,9 +76,10 @@ const PARTS: { label: string; values: string }[] = [
   { label: 'Props & Emotes', values: 'laptop · hammer · coffee · onigiri · book · gamepad · flower · ball  /  hearts · tear · zzz · note · spark · sparkle · code · steam · question' },
 ];
 
-export function Gallery({ pets, allActions, onCustomize }: GalleryProps) {
+export function Gallery({ pets, allActions, onCustomize, habitatIds, onToggleHabitat }: GalleryProps) {
   const [overrides, setOverrides] = useState<Record<string, string>>({});
   const [playing, setPlaying] = useState(true);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const actionById = (id: string) => allActions.find((a) => a.id === id) ?? allActions[0];
 
@@ -88,7 +95,10 @@ export function Gallery({ pets, allActions, onCustomize }: GalleryProps) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-pixel text-2xl font-bold leading-none">Pet Gallery</h2>
-            <p className="text-xs text-ink-soft mt-1">Every pet, every action, side by side. Test any combination.</p>
+            <p className="text-xs text-ink-soft mt-1">
+              {pets.length} pets · {habitatIds.size} in the habitat. Every pet, every action, side by side — use the
+              house button to move a pet into or out of the Habitat (the choice is remembered).
+            </p>
           </div>
           <div className="flex gap-2">
             <button type="button" onClick={() => { playSfx('click'); setPlaying((p) => !p); }} className="pixel-btn px-3 py-1.5 text-xs font-bold bg-white">
@@ -116,19 +126,34 @@ export function Gallery({ pets, allActions, onCustomize }: GalleryProps) {
 
       {/* Pet cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-        {pets.map((p) => {
+        {pets.map((p, petIndex) => {
           const actionId = overrides[p.id] ?? getRosterIdleAction(p);
           const act = actionById(actionId);
+          const inHabitat = habitatIds.has(p.id);
+          const referencedActions = new Set([p.onPetAction, p.onFeedAction, ...Object.keys(p.actionQuotes ?? {})]);
+          const petActions = allActions.filter((a) => BUILTIN_ACTION_ID_SET.has(a.id) || referencedActions.has(a.id));
+          const zipMatch = p.id.match(/^z(\d)-/);
+          const zipLabel = zipMatch ? `ZIP ${zipMatch[1]}` : null;
           return (
             <div key={p.id} className="pixel-card overflow-hidden">
               <div
-                className="relative flex items-center justify-center border-b-2 border-ink"
+                onClick={() => setSelectedIndex(petIndex)}
+                title={`View ${p.name} — spotlight, actions & frames`}
+                className="relative flex cursor-pointer items-center justify-center border-b-2 border-ink hover:brightness-[1.03] transition"
                 style={{ backgroundImage: `linear-gradient(180deg, ${p.palette.body} 0%, #FFFDF8 100%)`, minHeight: 190 }}
               >
                 <PetSprite pet={p} action={act} size={150} playing={playing} />
                 <span className="absolute left-2 top-2 rounded-md border-2 border-ink bg-white px-2 py-0.5 text-[11px] font-bold">
                   {act.name}
                 </span>
+                {zipLabel && (
+                  <span
+                    title={`${p.species} — from uploaded zip pack ${zipLabel.slice(-1)}`}
+                    className="absolute right-2 top-2 rounded-md border-2 border-ink bg-ink px-2 py-0.5 font-silk text-[9px] font-bold tracking-wider text-white"
+                  >
+                    {zipLabel}
+                  </span>
+                )}
               </div>
               <div className="p-4 space-y-3">
                 <div className="flex items-start justify-between gap-2">
@@ -136,9 +161,20 @@ export function Gallery({ pets, allActions, onCustomize }: GalleryProps) {
                     <h3 className="font-pixel text-2xl font-bold leading-none">{p.name}</h3>
                     <p className="text-xs font-bold text-pinky mt-1">{p.title}</p>
                   </div>
-                  <button type="button" onClick={() => onCustomize(p.id)} className="pixel-btn px-2.5 py-1 text-xs font-bold bg-butter shrink-0">
-                    Customize
-                  </button>
+                  <div className="flex gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      title={inHabitat ? 'Lives in the Habitat — click to move out' : 'Add to the Habitat'}
+                      aria-label={inHabitat ? `Remove ${p.name} from the habitat` : `Add ${p.name} to the habitat`}
+                      onClick={() => { playSfx('click'); onToggleHabitat(p.id); }}
+                      className={`pixel-btn px-2 py-1 text-xs font-bold ${inHabitat ? 'bg-minty' : 'bg-white text-ink-soft'}`}
+                    >
+                      <Home size={14} />
+                    </button>
+                    <button type="button" onClick={() => onCustomize(p.id)} className="pixel-btn px-2.5 py-1 text-xs font-bold bg-butter">
+                      Customize
+                    </button>
+                  </div>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {p.traits.map((t) => (
@@ -152,7 +188,7 @@ export function Gallery({ pets, allActions, onCustomize }: GalleryProps) {
                   <StatMeter compact label="Charm" value={p.stats.charm} color="#FF6B93" />
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {allActions.map((a) => (
+                  {petActions.map((a) => (
                     <button
                       key={a.id}
                       type="button"
@@ -171,6 +207,17 @@ export function Gallery({ pets, allActions, onCustomize }: GalleryProps) {
           );
         })}
       </div>
+
+      {selectedIndex !== null && pets[selectedIndex] && (
+        <PetDialog
+          pets={pets}
+          index={selectedIndex}
+          allActions={allActions}
+          onClose={() => setSelectedIndex(null)}
+          onNavigate={(n) => setSelectedIndex(((n % pets.length) + pets.length) % pets.length)}
+          onCustomize={(id) => { setSelectedIndex(null); onCustomize(id); }}
+        />
+      )}
 
       {/* Make it yours */}
       <section className="space-y-4">
