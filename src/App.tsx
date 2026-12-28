@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Volume2, VolumeX, Code2, Palette, Wand2, Home, Sparkles, LayoutGrid } from 'lucide-react';
-import type { ActionDef, PetSpec, SceneId } from './pets/types';
+import type { ActionDef, CustomSpeciesDef, PetSpec, SceneId } from './pets/types';
+import { defineSpecies, getCustomSpecies, removeSpecies, validateSpecies } from './pets/sprites';
 import { BUILTIN_ACTIONS, makeFrame } from './pets/actions';
 import { DEFAULT_PETS, getRosterIdleAction } from './pets/pets';
 import { PetSprite } from './components/PetSprite';
@@ -42,9 +43,37 @@ function sanitizeCustomAction(raw: unknown): ActionDef | null {
   };
 }
 
-function mergePets(saved: unknown): PetSpec[] {
-  if (!Array.isArray(saved)) return DEFAULT_PETS.map((p) => ({ ...p }));
-  return DEFAULT_PETS.map((def) => {
+/** Fill a pet that is not built in (imported / agent-made) with safe defaults. */
+function sanitizeExtraPet(raw: Partial<PetSpec>): PetSpec | null {
+  if (!raw || typeof raw !== 'object' || typeof raw.id !== 'string' || !raw.id.trim()) return null;
+  const base = DEFAULT_PETS[0];
+  const arr = (v: unknown, fb: string[]) => (Array.isArray(v) && v.every((x) => typeof x === 'string') && v.length ? (v as string[]) : fb);
+  return {
+    ...base,
+    ...raw,
+    id: raw.id.slice(0, 40),
+    species: typeof raw.species === 'string' ? raw.species : 'mochi',
+    name: typeof raw.name === 'string' && raw.name.trim() ? raw.name.slice(0, 24) : raw.id,
+    title: typeof raw.title === 'string' ? raw.title : 'The New Friend',
+    bio: typeof raw.bio === 'string' ? raw.bio : '',
+    traits: arr(raw.traits, ['Curious']),
+    quotes: arr(raw.quotes, ['hi!']),
+    petQuotes: arr(raw.petQuotes, ['hehe!']),
+    feedQuotes: arr(raw.feedQuotes, ['yum!']),
+    palette: { ...base.palette, ...(raw.palette ?? {}) },
+    stats: { ...base.stats, ...(raw.stats ?? {}) },
+    accessory: raw.accessory ?? 'none',
+    personalityId: raw.personalityId ?? 'sweetheart',
+    onPetAction: raw.onPetAction ?? 'happy',
+    onFeedAction: raw.onFeedAction ?? 'eat',
+    pixelEdits: raw.pixelEdits && typeof raw.pixelEdits === 'object' ? raw.pixelEdits : undefined,
+    actionQuotes: raw.actionQuotes && typeof raw.actionQuotes === 'object' ? raw.actionQuotes : undefined,
+  };
+}
+
+function mergePets(saved: unknown, current: PetSpec[] = DEFAULT_PETS): PetSpec[] {
+  if (!Array.isArray(saved)) return current.map((p) => ({ ...p }));
+  const merged = current.map((def) => {
     const found = saved.find((s) => s && typeof s === 'object' && (s as PetSpec).id === def.id) as Partial<PetSpec> | undefined;
     if (!found) return { ...def };
     return {
@@ -52,9 +81,32 @@ function mergePets(saved: unknown): PetSpec[] {
       ...found,
       palette: { ...def.palette, ...(found.palette ?? {}) },
       stats: { ...def.stats, ...(found.stats ?? {}) },
-      pixelEdits: found.pixelEdits && typeof found.pixelEdits === 'object' ? found.pixelEdits : undefined,
+      pixelEdits: found.pixelEdits && typeof found.pixelEdits === 'object' ? found.pixelEdits : def.pixelEdits,
     };
   });
+  // Append pets that aren't in the current list (imported or agent-made)
+  for (const raw of saved as Partial<PetSpec>[]) {
+    if (!raw || merged.some((m) => m.id === raw.id)) continue;
+    const extra = sanitizeExtraPet(raw);
+    if (extra) merged.push(extra);
+  }
+  return merged;
+}
+
+function registerSpeciesList(list: unknown): { added: number; errors: string[] } {
+  let added = 0;
+  const errors: string[] = [];
+  if (!Array.isArray(list)) return { added, errors };
+  for (const sp of list as CustomSpeciesDef[]) {
+    const errs = validateSpecies(sp);
+    if (errs.length) {
+      errors.push(`${sp?.id ?? 'species'}: ${errs[0]}`);
+      continue;
+    }
+    defineSpecies(sp);
+    added++;
+  }
+  return { added, errors };
 }
 
 function loadInitial() {
@@ -62,6 +114,7 @@ function loadInitial() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const data = JSON.parse(raw);
+      registerSpeciesList(data.species);
       return {
         pets: mergePets(data.pets),
         customActions: (Array.isArray(data.customActions) ? data.customActions : [])
@@ -77,7 +130,7 @@ function loadInitial() {
   return { pets: DEFAULT_PETS.map((p) => ({ ...p })), customActions: [] as ActionDef[], scene: 'lab' as SceneId, bond: {} as Record<string, number> };
 }
 
-const DEFAULT_BOND: Record<string, number> = { mochi: 8, byte: 3, pip: 11, bloop: 5, dot: 2, tora: 4, biscuit: 9, clover: 3, bamboo: 6, momo: 7 };
+const DEFAULT_BOND: Record<string, number> = { mochi: 8, byte: 3, pip: 11, bloop: 5, dot: 2, tora: 4, biscuit: 9, clover: 3, bamboo: 6, momo: 7, peep: 5 };
 
 export default function App() {
   const initial = useMemo(() => loadInitial(), []);
@@ -99,7 +152,7 @@ export default function App() {
   // Persist changes
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ pets, customActions, scene, bond }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ species: getCustomSpecies(), pets, customActions, scene, bond }));
     } catch {
       // ignore storage quota
     }
@@ -155,6 +208,7 @@ export default function App() {
 
     let addedActions = 0;
     let updatedPets = 0;
+    const sp = registerSpeciesList(d.species);
     if (Array.isArray(d.customActions)) {
       const clean = (d.customActions as unknown[])
         .map(sanitizeCustomAction)
@@ -170,18 +224,19 @@ export default function App() {
       });
     }
     if (Array.isArray(d.pets)) {
-      const merged = mergePets(d.pets);
       updatedPets = (d.pets as unknown[]).length;
-      setPets(merged);
+      setPets((prev) => mergePets(d.pets, prev));
     }
 
-    if (addedActions === 0 && updatedPets === 0) {
-      return { ok: false, message: 'No pets or customActions found in that file. Try exporting a pack from BitBuddy first!' };
+    if (addedActions === 0 && updatedPets === 0 && sp.added === 0) {
+      return { ok: false, message: sp.errors.length ? `Species rejected: ${sp.errors.join(' | ')}` : 'No species, pets or customActions found. Try exporting a pack from BitBuddy first!' };
     }
-    return { ok: true, message: `Imported ${addedActions} custom action(s) and ${updatedPets} pet preset(s)!` };
+    const warn = sp.errors.length ? ` (skipped: ${sp.errors.join(' | ')})` : '';
+    return { ok: true, message: `Imported ${sp.added} species, ${updatedPets} pet(s) and ${addedActions} custom action(s)!${warn}` };
   };
 
   const resetAll = () => {
+    for (const c of getCustomSpecies()) removeSpecies(c.id);
     setPets(DEFAULT_PETS.map((p) => ({ ...p, palette: { ...p.palette }, stats: { ...p.stats } })));
     setCustomActions([]);
     setScene('lab');

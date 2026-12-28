@@ -178,7 +178,7 @@ export function Gallery({ pets, allActions, onCustomize }: GalleryProps) {
           <h2 className="font-pixel text-3xl font-bold flex items-center justify-center gap-2"><BookOpen size={26} /> Make it yours</h2>
           <p className="text-sm text-ink-soft mt-1 max-w-2xl mx-auto">
             No code needed: recolor & hand-paint in <b>Customize</b>, build moves in <b>Action Lab</b>, share packs via <b>Code / Export</b>.
-            Prefer code? Everything is plain data — add an entry and the buttons, gallery and autopilot pick it up automatically.
+            Prefer code? Everything is plain data — add an entry and the buttons, gallery and autopilot pick it up automatically. Want an AI agent to invent new characters (even new body shapes)? Give it docs/AGENT_GUIDE.md from the repo and import the JSON pack it returns via Code / Export.
           </p>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">

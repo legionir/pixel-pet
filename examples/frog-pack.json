@@ -1,0 +1,127 @@
+{
+  "app": "bitbuddy",
+  "version": 2,
+  "species": [
+    {
+      "id": "frog",
+      "label": "Pond Frog",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "....BBBB........BBBB....",
+        "...BBBBBB......BBBBBB...",
+        "...BBBBBB......BBBBBB...",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        ".BBBBBBBBBBBBBBBBBBBBBB.",
+        ".BBBBBBBBBBBBBBBBBBBBBB.",
+        ".BBBBBBBBBBBBBBBBBBBBBB.",
+        ".BBBBBBBBBBBBBBBBBBBBBB.",
+        ".BBBBBBBBBBBBBBBBBBBBBB.",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        "..BBBBBLLLLLLLLLLBBBBB..",
+        "...BBBLLLLLLLLLLLLBBB...",
+        "...BBBLLLLLLLLLLLLBBB...",
+        "....BBBLLLLLLLLLLBBB...."
+      ],
+      "eyeC0": 5,
+      "eyeY": 7,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    }
+  ],
+  "pets": [
+    {
+      "id": "ribbit",
+      "name": "Ribbit",
+      "species": "frog",
+      "title": "The Pond Philosopher",
+      "bio": "Sits on lily pads thinking deep thoughts and catching snacks mid-sentence.",
+      "traits": [
+        "Calm",
+        "Wise",
+        "Snacky"
+      ],
+      "stats": {
+        "energy": 45,
+        "focus": 70,
+        "chaos": 20,
+        "charm": 88
+      },
+      "palette": {
+        "body": "#8BD86B",
+        "belly": "#F4FFD9",
+        "accent": "#FF8FB1",
+        "cheek": "#FF8FB1"
+      },
+      "accessory": "none",
+      "personalityId": "shy",
+      "quotes": [
+        "ribbit.",
+        "the pond is deep today",
+        "*blinks slowly*"
+      ],
+      "petQuotes": [
+        "ribbit ribbit!",
+        "*happy croak*"
+      ],
+      "feedQuotes": [
+        "fly! yum!",
+        "*tongue zap*"
+      ],
+      "onPetAction": "happy",
+      "onFeedAction": "eat",
+      "actionQuotes": {
+        "think": [
+          "to hop or not to hop..."
+        ],
+        "sleep": [
+          "zzz... lily pads..."
+        ]
+      }
+    }
+  ],
+  "customActions": [
+    {
+      "id": "hop",
+      "name": "Hop",
+      "icon": "footprints",
+      "description": "Big froggy hops across the habitat.",
+      "fps": 6,
+      "loop": true,
+      "moveSpeed": 14,
+      "frames": [
+        {
+          "id": "hop-1",
+          "dy": 0,
+          "leg": "sit",
+          "eye": "happy"
+        },
+        {
+          "id": "hop-2",
+          "dy": -4,
+          "leg": "tuck",
+          "armL": "up",
+          "armR": "up",
+          "eye": "wide",
+          "mouth": "open"
+        },
+        {
+          "id": "hop-3",
+          "dy": -2,
+          "leg": "tuck",
+          "eye": "happy"
+        },
+        {
+          "id": "hop-4",
+          "dy": 0,
+          "leg": "stand",
+          "eye": "normal"
+        }
+      ]
+    }
+  ]
+}

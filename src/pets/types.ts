@@ -1,4 +1,6 @@
-export type PetSpecies = 'mochi' | 'neko' | 'chick' | 'bloop' | 'mecha' | 'tabby' | 'kitty' | 'pup' | 'lop' | 'panda';
+export type BuiltinSpecies = 'mochi' | 'neko' | 'chick' | 'bloop' | 'mecha' | 'tabby' | 'kitty' | 'pup' | 'lop' | 'panda';
+/** A built-in species id, or the id of a species registered with defineSpecies(). */
+export type PetSpecies = BuiltinSpecies | (string & {});
 
 export type AccessoryId = 'none' | 'bow' | 'crown' | 'halo' | 'glasses' | 'flower';
 
@@ -139,3 +141,41 @@ export interface PetNeeds {
 }
 
 export type SceneId = 'lab' | 'night' | 'meadow' | 'arcade';
+
+/**
+ * A brand-new body shape drawn as pixel art. Register it with defineSpecies().
+ * Art rows are 24 characters wide; row 0 is y = 0 (the top of the 24x24 pet grid).
+ * Leave the face area plain body color: eyes, mouth and blush are drawn on top automatically
+ * (unless face: false). Feet stand on y = 20, so the body usually spans y = 4..19.
+ */
+export interface CustomSpeciesDef {
+  id: string;
+  label: string;
+  /** Pixel art rows (24 chars). Tokens: B body, D shade, H highlight, L belly, A accent, C cheek,
+   *  O outline, W white, S screen, G/g grey, Y/y yellow, R/r red, T blue, P purple, F green, N brown, '.' empty. */
+  art: string[];
+  /** Optional art used when earMood is 'up' (excited) or 'droop' (sad/sleepy). */
+  artUp?: string[];
+  artDroop?: string[];
+  /** Which animated limbs to add on top of the art. Default 'arms+legs'. */
+  limbs?: 'arms+legs' | 'legs' | 'arms' | 'none';
+  /** Draw a 1px outline around everything automatically. Default true. */
+  autoOutline?: boolean;
+  /** Draw eyes/mouth/blush automatically. Default true. */
+  face?: boolean;
+  defaultMouth?: MouthStyle;
+  /** Left eye's left column (right eye mirrors it) and top row. Defaults 8 and 11. */
+  eyeC0?: number;
+  eyeY?: number;
+  /** Hover 1px above the floor and bob. */
+  floating?: boolean;
+}
+
+/** A shareable pack: what Code / Export writes and imports, and what agents should produce. */
+export interface PetPack {
+  app?: 'bitbuddy';
+  version?: number;
+  species?: CustomSpeciesDef[];
+  pets?: Partial<PetSpec>[];
+  customActions?: Partial<ActionDef>[];
+}

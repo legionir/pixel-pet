@@ -1,6 +1,6 @@
 # 🐾 Pixel Pet — BitBuddy Pet Lab v2
 
-Ten tiny pixel pets with real personalities **and** needs. Watch them live in a habitat, test every character × every action in the gallery, recolor and hand‑paint them, build your own animations, and export everything.
+Eleven tiny pixel pets with real personalities **and** needs. Watch them live in a habitat, test every character × every action in the gallery, recolor and hand‑paint them, build your own animations, and export everything.
 
 **Live demo:** https://legionir.github.io/pixel-pet/
 
@@ -10,7 +10,7 @@ This repo merges the best parts of three earlier prototypes:
 | --- | --- |
 | **BitBuddy** (base) | Habitat with 4 scenes, personality autopilot, Customize Studio (themes, personality, pixel paint), Action Lab (keyframe editor, templates, PNG sprite‑sheet export), Code/Export packs, chiptune SFX, localStorage |
 | **Mochi** | Momo the meadow kitty (new species); Tamagotchi needs (Fullness / Energy / Joy) that drift over time and steer behaviour, mood badge, keyboard steering (← → / A D), Play & Nap quick actions, picket‑fence meadow |
-| **Pixel Pals** | Tora (tabby), Biscuit (pup), Clover (lop bunny), Bamboo (panda) as new sprite species; Gallery with one card per pet + “Everyone” action bar, per‑action speech lines, *Make it yours* data‑driven guide, Play / Think / Grumpy actions, fixed frame‑index bug |
+| **Pixel Pals** | Tora (tabby), Biscuit (pup), Clover (lop bunny), Bamboo (panda) as new sprite species, Peep (the bossy chick, originally “Pip”); Gallery with one card per pet + “Everyone” action bar, per‑action speech lines, *Make it yours* data‑driven guide, Play / Think / Grumpy actions, fixed frame‑index bug |
 
 ## Run it
 
@@ -21,6 +21,29 @@ npm run build      # single self-contained dist/index.html
 ```
 
 Every push to `main` builds and deploys the demo to GitHub Pages (`.github/workflows/deploy.yml`).
+
+## JS bundle & agent guide (make more characters)
+
+The engine is also published as a framework-free bundle, so you (or an AI agent) can create new characters as a JSON **pack** — including brand-new body shapes drawn as 24-column pixel art.
+
+| | URL |
+| --- | --- |
+| Agent guide (schema, tokens, rules, prompt template) | [`docs/AGENT_GUIDE.md`](docs/AGENT_GUIDE.md) · raw: https://raw.githubusercontent.com/legionir/pixel-pet/main/docs/AGENT_GUIDE.md |
+| `<script>` bundle (global `PixelPet`) | https://legionir.github.io/pixel-pet/lib/pixel-pet.umd.js |
+| ES module | https://legionir.github.io/pixel-pet/lib/pixel-pet.js |
+| CDN mirror | https://cdn.jsdelivr.net/gh/legionir/pixel-pet@main/lib/pixel-pet.umd.js |
+| Playground (paste a pack, preview all pets) | https://legionir.github.io/pixel-pet/examples/playground.html |
+| Example pack (frog species + pet + action) | [`examples/frog-pack.json`](examples/frog-pack.json) |
+
+```html
+<div id="pet"></div>
+<script src="https://legionir.github.io/pixel-pet/lib/pixel-pet.umd.js"></script>
+<script>
+  PixelPet.mount('#pet', { pet: 'biscuit', action: 'dance', size: 160 });
+</script>
+```
+
+Import a pack into the app with **Code / Export → Import .json Pack** or **paste JSON**. Rebuild the bundle with `npm run build:lib` (`npm run build:all` builds app + bundle + docs into `dist/`).
 
 ## Using it
 
@@ -74,3 +97,5 @@ Frame options: eyes `normal wide happy closed sad heart wink focus` · mouth `sm
 **دمو آنلاین:** با هر push روی `main`، نسخه‌ی دمو خودکار روی GitHub Pages به‌روز می‌شود.
 
 **شخصی‌سازی بدون کد:** از تب‌های Customize و Action Lab. **با کد:** همه چیز داده است؛ کافیست به `DEFAULT_PETS` یا `BUILTIN_ACTIONS` یک مورد اضافه کنید تا دکمه‌ها، گالری و هوش خودکار آن را بشناسند. میزان اثر هر اکشن روی نیازها در `src/pets/needs.ts` تنظیم می‌شود.
+
+**ساخت کاراکتر بیشتر با ایجنت:** فایل `docs/AGENT_GUIDE.md` همه‌ی قواعد (ساختار JSON، توکن‌های رنگ، شبکه‌ی ۲۴×۲۴ برای پیکسل‌آرت گونه‌های جدید، اکشن‌ها و یک قالب پرامپت) را دارد. لینک خام آن را همراه لینک باندل `https://legionir.github.io/pixel-pet/lib/pixel-pet.umd.js` به ایجنت بدهید؛ خروجی ایجنت یک پک JSON است که در تب Code / Export (یا Playground) ایمپورت می‌شود.

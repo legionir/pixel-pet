@@ -182,6 +182,24 @@ export const DEFAULT_PETS: PetSpec[] = [
     onFeedAction: 'happy',
     actionQuotes: {"idle": ["just vibing and looking around..."], "walk": ["Pitter-patter! Off to explore the meadow."], "happy": ["Wheee!"], "sad": ["feeling blue... maybe a cuddle?"], "typing": ["Typing very important things."], "sleep": ["Zzz... fluffy rice balls."], "eat": ["Nom nom nom! Best snack ever."], "play": ["Chasing the ball! Boing boing!"], "love": ["Momo loves cuddles so much!"]},
   },
+  {
+    id: 'peep',
+    species: 'chick',
+    name: 'Peep',
+    title: 'The Tiny Boss',
+    bio: 'Little chick, huge to-do list. Originally “Pip” in Pixel Pals — renamed so it doesn’t clash with sleepy Pip.',
+    traits: ['Driven', 'Bossy', 'Hyper'],
+    stats: { energy: 85, focus: 96, chaos: 40, charm: 80 },
+    palette: { body: '#FFE35C', belly: '#FFF3A6', accent: '#FFB84D', cheek: '#FF9E7D' },
+    accessory: 'crown',
+    personalityId: 'workaholic',
+    quotes: ["Productivity time!", "what's next on the list?"],
+    petQuotes: ["you're my favorite dev", "teamwork ♡"],
+    feedQuotes: ["lunch break! (5 min)", "berry good snack"],
+    onPetAction: 'happy',
+    onFeedAction: 'working',
+    actionQuotes: {"idle": ["Productivity time!", "what's next on the list?"], "walk": ["brisk walk! meetings!", "tip-tap-tip-tap"], "run": ["running late!!", "DEADLINE!"], "happy": ["Task done! ✅", "promotion!!"], "sad": ["missed the deadline...", "bug in prod... 💧"], "typing": ["shipping code!", "git push --force 😬"], "working": ["building stuff!", "hard hat. hard work."], "sleep": ["power nap (5 min)", "zzz... sprint planning..."], "eat": ["lunch break! (5 min)", "berry good snack"], "dance": ["standup? dance-up!", "Friday vibes!"], "grumpy": ["WHO BROKE THE BUILD", "cheep! cheep! CHEEEP!"], "love": ["you're my favorite dev", "teamwork ♡"], "wave": ["good morning team!", "hello! quick sync?"], "think": ["brainstorming...", "IDEA! ship it!"]},
+  },
 ];
 
 export interface PersonalityPreset {

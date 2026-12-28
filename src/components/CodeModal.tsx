@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { X, Download, Upload, Copy, Check, Code2, RotateCcw } from 'lucide-react';
 import type { ActionDef, PetSpec } from '../pets/types';
+import { getCustomSpecies } from '../pets/sprites';
 import { downloadJSON } from '../utils/export';
 import { playSfx } from '../utils/sound';
 
@@ -33,8 +34,8 @@ const coffeeTime = {
 // Available FrameSpec tokens:
 // eye: normal | wide | happy | closed | sad | heart | wink | focus
 // mouth: smile | cat | open | o | sad | flat | yum (omit = species default!)
-// prop: laptop | hammer (adds hard hat!) | coffee | onigiri | book | gamepad | flower
-// emote: hearts | tear | zzz | note | spark | sparkle | code | steam
+// prop: laptop | hammer (adds hard hat!) | coffee | onigiri | book | gamepad | flower | ball
+// emote: hearts | tear | zzz | note | spark | sparkle | code | steam | question
 // armL/armR: down | up | out | wave | hold   leg: stand | left | right | tuck | sit`;
 
 export function CodeModal({ pets, customActions, onImportData, onResetAll, onClose }: CodeModalProps) {
@@ -42,6 +43,7 @@ export function CodeModal({ pets, customActions, onImportData, onResetAll, onClo
   const [status, setStatus] = useState<{ ok: boolean; message: string } | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const fileRef = useRef<HTMLInputElement | null>(null);
+  const [pasted, setPasted] = useState('');
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -123,7 +125,7 @@ export function CodeModal({ pets, customActions, onImportData, onResetAll, onClo
               <button
                 type="button"
                 onClick={() => {
-                  downloadJSON({ app: 'bitbuddy', version: 1, pets, customActions }, 'bitbuddy-custom-pack.json');
+                  downloadJSON({ app: 'bitbuddy', version: 2, species: getCustomSpecies(), pets, customActions }, 'bitbuddy-custom-pack.json');
                   playSfx('save');
                   setStatus({ ok: true, message: 'Downloaded bitbuddy-custom-pack.json!' });
                 }}
@@ -144,6 +146,36 @@ export function CodeModal({ pets, customActions, onImportData, onResetAll, onClo
               />
             </div>
 
+            <div className="space-y-2">
+              <label className="block text-xs font-bold">Or paste a pack JSON (e.g. one an AI agent generated):</label>
+              <textarea
+                value={pasted}
+                onChange={(e) => setPasted(e.target.value)}
+                rows={5}
+                placeholder='{ "species": [...], "pets": [...], "customActions": [...] }'
+                className="w-full rounded-lg border-2 border-ink bg-white p-2 font-mono text-[11px]"
+              />
+              <button
+                type="button"
+                disabled={!pasted.trim()}
+                onClick={() => {
+                  try {
+                    const res = onImportData(JSON.parse(pasted));
+                    setStatus(res);
+                    if (res.ok) {
+                      playSfx('save');
+                      setPasted('');
+                    }
+                  } catch {
+                    setStatus({ ok: false, message: 'That text is not valid JSON.' });
+                  }
+                }}
+                className="pixel-btn px-4 py-2 text-xs bg-butter disabled:opacity-50"
+              >
+                <Upload size={15} /> Import pasted JSON
+              </button>
+            </div>
+
             {status && (
               <div className={`rounded-lg border-2 px-3 py-2 text-xs font-bold ${status.ok ? 'border-ink bg-minty/50' : 'border-[#D93D55] bg-[#FFE1E7]'}`}>
                 {status.message}
@@ -155,7 +187,7 @@ export function CodeModal({ pets, customActions, onImportData, onResetAll, onClo
           <section className="rounded-xl border-2 border-[#D93D55]/40 bg-[#FFF1F3] p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h4 className="font-pixel text-base font-bold text-[#A32038]">Factory Reset Everything</h4>
-              <p className="text-xs text-ink-soft">Restores all 5 pets to default palettes, personalities & deletes custom actions.</p>
+              <p className="text-xs text-ink-soft">Restores the built-in pets and removes imported pets, species & custom actions.</p>
             </div>
             {confirmReset ? (
               <div className="flex items-center gap-2">

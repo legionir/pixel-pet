@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PixelPet Playground — test packs & new characters</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4efe6; color: #2a2433; margin: 0; padding: 16px; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  textarea { width: 100%; min-height: 140px; font: 12px ui-monospace, monospace; border: 2px solid #2a2433; border-radius: 8px; padding: 8px; box-sizing: border-box; }
+  button, select { border: 2px solid #2a2433; border-radius: 8px; background: #fffdf8; padding: 6px 10px; font-weight: 700; cursor: pointer; box-shadow: 2px 2px 0 #2a2433; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+  .card { background: #fffdf8; border: 2px solid #2a2433; border-radius: 12px; padding: 8px; text-align: center; box-shadow: 3px 3px 0 #2a2433; }
+  .card b { display: block; margin-top: 4px; }
+  .card small { color: #5f566b; }
+  #msg { font-size: 13px; font-weight: 700; }
+  .err { color: #d93d55; }
+</style>
+</head>
+<body>
+  <h1>PixelPet Playground</h1>
+  <div>Paste a pack JSON (species / pets / customActions) — for example one an AI agent generated — then preview every pet with any action.</div>
+  <div class="row">
+    <button id="load">Load pack</button>
+    <button id="example">Load frog example</button>
+    <label>Action: <select id="action"></select></label>
+    <span id="msg"></span>
+  </div>
+  <textarea id="pack" placeholder='{ "species": [], "pets": [], "customActions": [] }'></textarea>
+  <div class="grid" id="grid"></div>
+
+  <script src="../lib/pixel-pet.umd.js"></script>
+  <script>
+    const grid = document.getElementById('grid');
+    const sel = document.getElementById('action');
+    const msg = document.getElementById('msg');
+    let players = [];
+
+    function refreshActions() {
+      const cur = sel.value || 'idle';
+      sel.innerHTML = PixelPet.listActions().map(a => `<option value="${a.id}">${a.name}</option>`).join('');
+      sel.value = PixelPet.getAction(cur) ? cur : 'idle';
+    }
+    function render() {
+      players.forEach(p => p.destroy());
+      players = [];
+      grid.innerHTML = '';
+      for (const pet of PixelPet.listPets()) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const holder = document.createElement('div');
+        holder.style.display = 'flex';
+        holder.style.justifyContent = 'center';
+        card.appendChild(holder);
+        card.insertAdjacentHTML('beforeend', `<b>${pet.name}</b><small>${pet.species} · ${pet.title}</small>`);
+        grid.appendChild(card);
+        players.push(PixelPet.mount(holder, { pet, action: sel.value, size: 110 }));
+      }
+    }
+    function load(text) {
+      try {
+        const res = PixelPet.loadPack(JSON.parse(text));
+        msg.className = res.errors.length ? 'err' : '';
+        msg.textContent = `Loaded ${res.species} species, ${res.pets} pets, ${res.actions} actions` + (res.errors.length ? ' — ' + res.errors.join(' | ') : '');
+        refreshActions();
+        render();
+      } catch (e) {
+        msg.className = 'err';
+        msg.textContent = 'Invalid JSON: ' + e.message;
+      }
+    }
+    document.getElementById('load').onclick = () => load(document.getElementById('pack').value);
+    document.getElementById('example').onclick = async () => {
+      const text = await (await fetch('frog-pack.json')).text();
+      document.getElementById('pack').value = text;
+      load(text);
+    };
+    sel.onchange = () => players.forEach(p => p.setAction(sel.value));
+    refreshActions();
+    render();
+  </script>
+</body>
+</html>

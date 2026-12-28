@@ -8,6 +8,7 @@ import type {
   LegPose,
   MouthStyle,
   PetPalette,
+  CustomSpeciesDef,
   PetSpecies,
   PixelOverrides,
   PropType,
@@ -194,7 +195,7 @@ export interface SpeciesMeta {
   hoverBase: number;
 }
 
-export const SPECIES_META: Record<PetSpecies, SpeciesMeta> = {
+export const SPECIES_META: Record<string, SpeciesMeta> = {
   mochi: { label: 'Mochi-Bunny Bot', visor: false, floating: false, beak: false, defaultMouth: 'smile', eyeC0: 8, eyeY: 11, hoverBase: 0 },
   neko: { label: 'Cyber Neko-Bot', visor: false, floating: false, beak: false, defaultMouth: 'cat', eyeC0: 8, eyeY: 11, hoverBase: 0 },
   chick: { label: 'Chick Micro-Drone', visor: false, floating: false, beak: true, defaultMouth: 'beak', eyeC0: 7, eyeY: 10, hoverBase: 0 },
@@ -323,6 +324,90 @@ function applyBottomShade(b: PixelBuffer) {
   }
 }
 
+
+/* --------------------------- CUSTOM SPECIES ------------------------------- */
+
+const CUSTOM_SPECIES = new Map<string, CustomSpeciesDef>();
+export const BUILTIN_SPECIES = Object.keys(SPECIES_META);
+
+const ART_TOKENS = new Set('BDHLACOWSGgYyRrTPFNE'.split(''));
+
+/** Validate a custom species. Returns a list of problems (empty = valid). */
+export function validateSpecies(def: Partial<CustomSpeciesDef>): string[] {
+  const errs: string[] = [];
+  if (!def || typeof def !== 'object') return ['species must be an object'];
+  if (!def.id || typeof def.id !== 'string' || !/^[a-z0-9_-]{2,32}$/.test(def.id)) errs.push('id must be 2-32 chars of a-z 0-9 _ -');
+  if (def.id && BUILTIN_SPECIES.includes(def.id)) errs.push(`id "${def.id}" is a built-in species`);
+  const check = (rows: unknown, name: string) => {
+    if (rows === undefined) return;
+    if (!Array.isArray(rows) || rows.length === 0 || rows.length > 24) {
+      errs.push(`${name} must be 1-24 rows`);
+      return;
+    }
+    rows.forEach((r, i) => {
+      if (typeof r !== 'string' || r.length > 24) errs.push(`${name}[${i}] must be a string of at most 24 chars`);
+      else for (const ch of r) if (ch !== '.' && ch !== ' ' && !ART_TOKENS.has(ch)) errs.push(`${name}[${i}] has unknown token "${ch}"`);
+    });
+  };
+  if (!def.art) errs.push('art is required');
+  check(def.art, 'art');
+  check(def.artUp, 'artUp');
+  check(def.artDroop, 'artDroop');
+  return errs;
+}
+
+/** Register (or replace) a custom species so pets can use it as `species`. Throws if invalid. */
+export function defineSpecies(def: CustomSpeciesDef): CustomSpeciesDef {
+  const errs = validateSpecies(def);
+  if (errs.length) throw new Error(`Invalid species: ${errs.join('; ')}`);
+  const clean: CustomSpeciesDef = { ...def, label: def.label || def.id };
+  CUSTOM_SPECIES.set(def.id, clean);
+  SPECIES_META[def.id] = {
+    label: clean.label,
+    visor: false,
+    floating: !!def.floating,
+    beak: false,
+    defaultMouth: def.defaultMouth ?? 'smile',
+    eyeC0: def.eyeC0 ?? 8,
+    eyeY: def.eyeY ?? 11,
+    hoverBase: def.floating ? -1 : 0,
+  };
+  return clean;
+}
+
+export function getCustomSpecies(): CustomSpeciesDef[] {
+  return Array.from(CUSTOM_SPECIES.values());
+}
+
+export function removeSpecies(id: string) {
+  if (CUSTOM_SPECIES.delete(id)) delete SPECIES_META[id];
+}
+
+/** Unknown species fall back to 'mochi' so a pet never fails to render. */
+export function resolveSpecies(species: string): PetSpecies {
+  return SPECIES_META[species] ? species : 'mochi';
+}
+
+function buildCustomLocal(def: CustomSpeciesDef, earMood: EarMood, leg: LegPose, armL: ArmPose, armR: ArmPose): PixelBuffer {
+  const b = new PixelBuffer();
+  const rows = (earMood === 'up' && def.artUp) || (earMood === 'droop' && def.artDroop) || def.art;
+  rows.forEach((row, y) => {
+    for (let x = 0; x < row.length && x < GRID_W; x++) {
+      const ch = row[x];
+      if (ch !== '.' && ch !== ' ') b.set(x, y, ch);
+    }
+  });
+  const limbs = def.limbs ?? 'arms+legs';
+  if (limbs === 'arms+legs' || limbs === 'legs') drawFeetRaw(b, leg, 'B');
+  if (limbs === 'arms+legs' || limbs === 'arms') {
+    drawArmRaw(b, 'L', armL, 'B');
+    drawArmRaw(b, 'R', armR, 'B');
+  }
+  if (def.autoOutline !== false) b.outline('O');
+  applyBottomShade(b);
+  return b;
+}
+
 /* ------------------------------- SPECIES ---------------------------------- */
 
 function buildSpeciesLocal(
@@ -333,6 +418,8 @@ function buildSpeciesLocal(
   armR: ArmPose,
   tick: number,
 ): PixelBuffer {
+  const custom = CUSTOM_SPECIES.get(species);
+  if (custom) return buildCustomLocal(custom, earMood, leg, armL, armR);
   const b = new PixelBuffer();
 
   if (species === 'mochi') {
@@ -1183,6 +1270,7 @@ export function renderPetBuffer(
   tick: number,
   opts: RenderOptions = {},
 ): PixelBuffer {
+  species = resolveSpecies(species);
   const meta = SPECIES_META[species];
   const earMood: EarMood = frame.earMood ?? 'normal';
   const leg: LegPose = frame.leg ?? 'stand';
@@ -1190,7 +1278,9 @@ export function renderPetBuffer(
   const armR: ArmPose = frame.armR ?? 'down';
 
   const local = buildSpeciesLocal(species, earMood, leg, armL, armR, tick);
-  drawFace(local, species, frame.eye ?? 'normal', frame.mouth ?? meta.defaultMouth, opts.blink ?? false);
+  if (CUSTOM_SPECIES.get(species)?.face !== false) {
+    drawFace(local, species, frame.eye ?? 'normal', frame.mouth ?? meta.defaultMouth, opts.blink ?? false);
+  }
 
   if (frame.prop === 'hammer') drawHardHat(local);
   drawAccessory(local, accessory, species);
@@ -1272,8 +1362,9 @@ export function getPetLocalBaseMatrix(
   pixelEdits?: PixelOverrides,
   skipEdits = false,
 ) {
+  species = resolveSpecies(species);
   const local = buildSpeciesLocal(species, 'normal', 'stand', 'down', 'down', 0);
-  drawFace(local, species, 'normal', SPECIES_META[species].defaultMouth, false);
+  if (CUSTOM_SPECIES.get(species)?.face !== false) drawFace(local, species, 'normal', SPECIES_META[species].defaultMouth, false);
   drawAccessory(local, accessory, species);
   if (accessory === 'glasses') {
     const gb = new PixelBuffer();

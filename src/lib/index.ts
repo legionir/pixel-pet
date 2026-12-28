@@ -1,0 +1,324 @@
+/**
+ * PixelPet — framework-free bundle of the BitBuddy pet engine.
+ *
+ *   <script src="https://legionir.github.io/pixel-pet/lib/pixel-pet.umd.js"></script>
+ *   <div id="pet"></div>
+ *   <script>
+ *     const player = PixelPet.mount('#pet', { pet: 'biscuit', action: 'happy', size: 160 });
+ *     player.setAction('dance');
+ *   </script>
+ *
+ * Full guide for humans and AI agents: docs/AGENT_GUIDE.md in the repository.
+ */
+import type {
+  AccessoryId,
+  ActionDef,
+  CustomSpeciesDef,
+  FrameSpec,
+  PetPack,
+  PetSpec,
+} from '../pets/types';
+import { BUILTIN_ACTIONS, ACTION_TEMPLATES, makeFrame } from '../pets/actions';
+import { DEFAULT_PETS, PERSONALITIES, chooseAutonomousAction, quoteFor } from '../pets/pets';
+import { NEED_EFFECTS, defaultNeeds, tickNeeds, moodLabel } from '../pets/needs';
+import {
+  ACCESSORY_LIST,
+  BUILTIN_SPECIES,
+  SPECIES_META,
+  VIEWBOX_HEIGHT,
+  VIEWBOX_Y_MIN,
+  defineSpecies,
+  getCustomSpecies,
+  matrixToPaths,
+  removeSpecies,
+  renderPetMatrix,
+  validateSpecies,
+} from '../pets/sprites';
+import { buildTokenMap, resolveColor, FIXED_TOKENS, PALETTE_THEMES } from '../pets/color';
+
+export type { AccessoryId, ActionDef, CustomSpeciesDef, FrameSpec, PetPack, PetSpec };
+
+export const VERSION = '2.1.0';
+
+export {
+  BUILTIN_ACTIONS,
+  ACTION_TEMPLATES,
+  DEFAULT_PETS,
+  PERSONALITIES,
+  NEED_EFFECTS,
+  ACCESSORY_LIST,
+  BUILTIN_SPECIES,
+  SPECIES_META,
+  FIXED_TOKENS,
+  PALETTE_THEMES,
+  makeFrame,
+  defineSpecies,
+  validateSpecies,
+  getCustomSpecies,
+  removeSpecies,
+  renderPetMatrix,
+  matrixToPaths,
+  buildTokenMap,
+  resolveColor,
+  chooseAutonomousAction,
+  quoteFor,
+  defaultNeeds,
+  tickNeeds,
+  moodLabel,
+};
+
+/* ------------------------------ registries ------------------------------- */
+
+const extraPets = new Map<string, PetSpec>();
+const extraActions = new Map<string, ActionDef>();
+
+export function listPets(): PetSpec[] {
+  const out = DEFAULT_PETS.filter((p) => !extraPets.has(p.id));
+  return [...out, ...extraPets.values()];
+}
+
+export function listActions(): ActionDef[] {
+  return [...BUILTIN_ACTIONS.filter((a) => !extraActions.has(a.id)), ...extraActions.values()];
+}
+
+export function getPet(id: string): PetSpec | undefined {
+  return extraPets.get(id) ?? DEFAULT_PETS.find((p) => p.id === id);
+}
+
+export function getAction(id: string): ActionDef | undefined {
+  return extraActions.get(id) ?? BUILTIN_ACTIONS.find((a) => a.id === id);
+}
+
+/** Build a complete PetSpec from a partial one (missing fields get friendly defaults). */
+export function createPet(partial: Partial<PetSpec> & { id: string }): PetSpec {
+  const base = DEFAULT_PETS[0];
+  return {
+    ...base,
+    title: 'The New Friend',
+    bio: '',
+    traits: ['Curious'],
+    quotes: ['hi!'],
+    petQuotes: ['hehe!'],
+    feedQuotes: ['yum!'],
+    accessory: 'none',
+    personalityId: 'sweetheart',
+    onPetAction: 'happy',
+    onFeedAction: 'eat',
+    pixelEdits: undefined,
+    actionQuotes: undefined,
+    ...partial,
+    name: partial.name ?? partial.id,
+    species: partial.species ?? 'mochi',
+    palette: { ...base.palette, ...(partial.palette ?? {}) },
+    stats: { ...base.stats, ...(partial.stats ?? {}) },
+  };
+}
+
+/** Register a pet so mount() and listPets() can find it by id. */
+export function definePet(partial: Partial<PetSpec> & { id: string }): PetSpec {
+  const pet = createPet(partial);
+  extraPets.set(pet.id, pet);
+  return pet;
+}
+
+/** Build a complete ActionDef (frames get ids and defaults). */
+export function createAction(partial: Partial<ActionDef> & { id: string; frames: Partial<FrameSpec>[] }): ActionDef {
+  return {
+    name: partial.name ?? partial.id,
+    icon: partial.icon ?? 'star',
+    category: partial.category ?? 'custom',
+    description: partial.description ?? '',
+    fps: Math.max(1, Math.min(16, partial.fps ?? 6)),
+    loop: partial.loop ?? true,
+    moveSpeed: Math.max(0, Math.min(36, partial.moveSpeed ?? 0)),
+    id: partial.id,
+    frames: partial.frames.map((f, i) => makeFrame({ ...f, id: f.id ?? `${partial.id}-${i + 1}` })),
+  };
+}
+
+export function defineAction(partial: Partial<ActionDef> & { id: string; frames: Partial<FrameSpec>[] }): ActionDef {
+  const a = createAction(partial);
+  extraActions.set(a.id, a);
+  return a;
+}
+
+/** Load a pack ({ species, pets, customActions }) — the same JSON the app's Code / Export uses. */
+export function loadPack(pack: PetPack): { species: number; pets: number; actions: number; errors: string[] } {
+  const errors: string[] = [];
+  let species = 0;
+  for (const sp of pack.species ?? []) {
+    const errs = validateSpecies(sp);
+    if (errs.length) errors.push(`species ${sp?.id}: ${errs.join(', ')}`);
+    else {
+      defineSpecies(sp);
+      species++;
+    }
+  }
+  let pets = 0;
+  for (const p of pack.pets ?? []) {
+    if (!p || typeof p.id !== 'string') {
+      errors.push('pet without id');
+      continue;
+    }
+    if (p.species && !SPECIES_META[p.species]) errors.push(`pet ${p.id}: unknown species "${p.species}" (falls back to mochi)`);
+    definePet(p as PetSpec);
+    pets++;
+  }
+  let actions = 0;
+  for (const a of pack.customActions ?? []) {
+    if (!a || typeof a.id !== 'string' || !Array.isArray(a.frames) || !a.frames.length) {
+      errors.push(`action ${a?.id ?? '?'}: needs id and frames`);
+      continue;
+    }
+    defineAction(a as ActionDef);
+    actions++;
+  }
+  return { species, pets, actions, errors };
+}
+
+/* -------------------------------- render --------------------------------- */
+
+export interface RenderOpts {
+  /** Width in CSS px (height = size * 27/24). Default 120. */
+  size?: number;
+  /** 1 = face right (default), -1 = mirrored. */
+  facing?: 1 | -1;
+  shadow?: boolean;
+  blink?: boolean;
+}
+
+function resolvePet(p: PetSpec | string): PetSpec {
+  if (typeof p !== 'string') return p;
+  const found = getPet(p);
+  if (!found) throw new Error(`Unknown pet "${p}". Known: ${listPets().map((x) => x.id).join(', ')}`);
+  return found;
+}
+
+function resolveAction(a: ActionDef | string): ActionDef {
+  if (typeof a !== 'string') return a;
+  return getAction(a) ?? BUILTIN_ACTIONS[0];
+}
+
+/** Render one frame to an SVG string. */
+export function renderSVG(pet: PetSpec | string, action: ActionDef | string = 'idle', frameIndex = 0, opts: RenderOpts = {}): string {
+  const p = resolvePet(pet);
+  const a = resolveAction(action);
+  const frames = a.frames.length ? a.frames : [makeFrame()];
+  const idx = ((frameIndex % frames.length) + frames.length) % frames.length;
+  const matrix = renderPetMatrix(p.species, p.accessory, p.pixelEdits, frames[idx], idx, frameIndex, { blink: opts.blink });
+  const paths = matrixToPaths(matrix, p.palette, VIEWBOX_Y_MIN);
+  const size = opts.size ?? 120;
+  const h = (size * VIEWBOX_HEIGHT) / 24;
+  const flip = opts.facing === -1 ? ' transform="translate(24,0) scale(-1,1)"' : '';
+  const shadow = opts.shadow === false ? '' : '<rect x="5" y="22" width="14" height="1" fill="rgba(42,36,51,0.17)"/>';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${h}" viewBox="0 ${VIEWBOX_Y_MIN} 24 ${VIEWBOX_HEIGHT}" shape-rendering="crispEdges" style="overflow:visible">${shadow}<g${flip}>${paths
+    .map((x) => `<path d="${x.d}" fill="${x.color}"/>`)
+    .join('')}</g></svg>`;
+}
+
+/** Draw one frame onto a 2D canvas at (x, y) with an integer pixel scale. */
+export function renderToCanvas(
+  ctx: CanvasRenderingContext2D,
+  pet: PetSpec | string,
+  action: ActionDef | string = 'idle',
+  frameIndex = 0,
+  opts: { x?: number; y?: number; scale?: number; facing?: 1 | -1 } = {},
+) {
+  const p = resolvePet(pet);
+  const a = resolveAction(action);
+  const frames = a.frames.length ? a.frames : [makeFrame()];
+  const idx = ((frameIndex % frames.length) + frames.length) % frames.length;
+  const matrix = renderPetMatrix(p.species, p.accessory, p.pixelEdits, frames[idx], idx, frameIndex);
+  const map = buildTokenMap(p.palette);
+  const s = opts.scale ?? 4;
+  const ox = opts.x ?? 0;
+  const oy = opts.y ?? 0;
+  matrix.forEach((row, r) =>
+    row.forEach((tok, c) => {
+      const col = resolveColor(tok, map);
+      if (!col) return;
+      const cx = opts.facing === -1 ? 23 - c : c;
+      ctx.fillStyle = col;
+      ctx.fillRect(ox + cx * s, oy + r * s, s, s);
+    }),
+  );
+}
+
+/** Export every frame of an action as a horizontal PNG sprite strip (data URL). Browser only. */
+export function spriteSheetDataURL(pet: PetSpec | string, action: ActionDef | string = 'idle', scale = 8): string {
+  const a = resolveAction(action);
+  const n = Math.max(1, a.frames.length);
+  const canvas = document.createElement('canvas');
+  canvas.width = 24 * scale * n;
+  canvas.height = VIEWBOX_HEIGHT * scale;
+  const ctx = canvas.getContext('2d')!;
+  for (let i = 0; i < n; i++) renderToCanvas(ctx, pet, a, i, { x: i * 24 * scale, scale });
+  return canvas.toDataURL('image/png');
+}
+
+/* -------------------------------- player --------------------------------- */
+
+export interface Player {
+  setAction(action: ActionDef | string): void;
+  setPet(pet: PetSpec | string): void;
+  setFacing(f: 1 | -1): void;
+  play(): void;
+  pause(): void;
+  destroy(): void;
+  readonly element: HTMLElement;
+}
+
+/** Mount an animated pet into an element (or CSS selector). */
+export function mount(
+  target: HTMLElement | string,
+  opts: { pet: PetSpec | string; action?: ActionDef | string; size?: number; facing?: 1 | -1; shadow?: boolean },
+): Player {
+  const el = typeof target === 'string' ? (document.querySelector(target) as HTMLElement | null) : target;
+  if (!el) throw new Error(`PixelPet.mount: element not found (${String(target)})`);
+  let pet = resolvePet(opts.pet);
+  let action = resolveAction(opts.action ?? 'idle');
+  let facing: 1 | -1 = opts.facing ?? 1;
+  let tick = 0;
+  let timer: number | null = null;
+
+  const draw = () => {
+    const blink = (tick / (action.fps || 6)) % 3.9 > 3.72;
+    el.innerHTML = renderSVG(pet, action, tick, { size: opts.size, facing, shadow: opts.shadow, blink });
+  };
+  const start = () => {
+    stop();
+    timer = window.setInterval(() => {
+      tick++;
+      draw();
+    }, Math.max(40, Math.round(1000 / (action.fps || 6))));
+  };
+  const stop = () => {
+    if (timer !== null) window.clearInterval(timer);
+    timer = null;
+  };
+  draw();
+  start();
+  return {
+    element: el,
+    setAction(a) {
+      action = resolveAction(a);
+      tick = 0;
+      draw();
+      if (timer !== null) start();
+    },
+    setPet(p) {
+      pet = resolvePet(p);
+      draw();
+    },
+    setFacing(f) {
+      facing = f;
+      draw();
+    },
+    play: start,
+    pause: stop,
+    destroy() {
+      stop();
+      el.innerHTML = '';
+    },
+  };
+}

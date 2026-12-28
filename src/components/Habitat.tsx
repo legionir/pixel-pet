@@ -131,6 +131,30 @@ export function Habitat({
 
   useEffect(() => {
     petsRef.current = pets;
+    // Keep the simulation in sync when pets are imported or removed
+    const ids = new Set(pets.map((p) => p.id));
+    const have = new Set(simRef.current.map((s) => s.id));
+    const added = pets.filter((p) => !have.has(p.id));
+    if (added.length || simRef.current.some((s) => !ids.has(s.id))) {
+      const now = Date.now();
+      simRef.current = [
+        ...simRef.current.filter((s) => ids.has(s.id)),
+        ...added.map((p, i) => ({
+          id: p.id,
+          x: 20 + Math.random() * 60,
+          lane: i % 4,
+          dir: 1 as const,
+          actionId: 'wave',
+          until: now + 4000,
+          manualUntil: now + 4000,
+          walkTarget: null,
+          bubble: 'hi! i’m new!',
+          bubbleUntil: now + 3500,
+        })),
+      ];
+      for (const p of added) if (!needsRef.current[p.id]) needsRef.current = { ...needsRef.current, [p.id]: defaultNeeds(p) };
+      setSimPets(simRef.current.map((s) => ({ ...s })));
+    }
   }, [pets]);
   useEffect(() => {
     actionsRef.current = allActions;
