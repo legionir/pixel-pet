@@ -4,6 +4,8 @@ import type { ActionDef, PetSpec } from '../pets/types';
 import { PetSprite } from './PetSprite';
 import { ActionIconGlyph, PixelHeart, StatMeter } from './uiBits';
 import { exportSpriteSheetPNG } from '../utils/export';
+import { getCustomSpecies } from '../pets/sprites';
+import { buildTokenMap, resolveColor } from '../pets/color';
 import { playSfx } from '../utils/sound';
 
 interface PetDialogProps {
@@ -117,6 +119,11 @@ export function PetDialog({ pets, index, allActions, onClose, onNavigate, onCust
       {a.name}
     </button>
   );
+
+  const speciesDef = getCustomSpecies().find((s) => s.id === pet.species);
+  const tokenMap = buildTokenMap(pet.palette);
+  const eyeC0 = speciesDef?.eyeC0 ?? 8;
+  const eyeY = speciesDef?.eyeY ?? 11;
 
   const setupRows: [string, string][] = [
     ['id', pet.id],
@@ -280,6 +287,42 @@ export function PetDialog({ pets, index, allActions, onClose, onNavigate, onCust
                 ))}
               </dl>
             </section>
+
+            {speciesDef && (
+              <section>
+                <h4 className="mb-2 text-[11px] font-black uppercase tracking-wider text-ink-soft">Species art — the raw 24×24 grid</h4>
+                <div className="rounded-xl border-2 border-ink bg-white p-2.5">
+                  <div className="grid gap-[1px]" style={{ gridTemplateColumns: 'repeat(24, minmax(0, 1fr))' }}>
+                    {speciesDef.art.flatMap((row, y) =>
+                      Array.from({ length: 24 }, (_, x) => {
+                        const c = row[x] ?? '.';
+                        const isEye = y >= eyeY && y <= eyeY + 2 && (x === eyeC0 || x === eyeC0 + 1 || x === 23 - eyeC0 || x === 22 - eyeC0);
+                        const isMouth = y >= 14 && y <= 15 && x >= 9 && x <= 14;
+                        return (
+                          <div
+                            key={`${x}-${y}`}
+                            title={`${x},${y} · ${c}`}
+                            className="aspect-square rounded-[2px]"
+                            style={{
+                              backgroundColor: c !== '.' && c !== ' ' ? (resolveColor(c, tokenMap) ?? c) : 'transparent',
+                              boxShadow: isEye
+                                ? 'inset 0 0 0 2px #E04543'
+                                : isMouth
+                                  ? 'inset 0 0 0 2px #2A2433'
+                                  : 'inset 0 0 0 1px rgba(42,36,51,0.08)',
+                            }}
+                          />
+                        );
+                      }),
+                    )}
+                  </div>
+                  <p className="mt-2 text-[11px] font-semibold leading-relaxed text-ink-soft">
+                    Tokens coloured by this pet's palette. <span className="font-bold text-[#E04543]">Red ring</span> = where the
+                    automatic eyes are drawn · dark ring = mouth. Paint your own creature in the Studio tab.
+                  </p>
+                </div>
+              </section>
+            )}
 
             <section>
               <h4 className="mb-2 text-[11px] font-black uppercase tracking-wider text-ink-soft">Things {pet.name} says — click to preview</h4>

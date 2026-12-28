@@ -35,7 +35,7 @@ The engine is also published as a framework-free bundle, so you (or an AI agent)
 | Playground (paste a pack, preview all pets) | https://legionir.github.io/pixel-pet/examples/playground.html |
 | Example pack (frog species + pet + action) | [`examples/frog-pack.json`](examples/frog-pack.json) |
 | Ten new pets pack (dragon, fox, owl, penguin, axolotl, mushroom, octopus, unicorn, turtle, bat — 10 custom species + 10 signature actions) | [`examples/ten-new-pets-pack.json`](examples/ten-new-pets-pack.json) |
-| From-zips pack (40 characters merged from the four uploaded zip packs, ids prefixed `z1-`–`z4-`; auto-loaded into the app roster & gallery) | [`examples/from-zips-pack.json`](examples/from-zips-pack.json) |
+| From-zips pack (60 characters merged from the six uploaded zip packs, ids prefixed `z1-`–`z6-`; auto-loaded into the app roster & gallery) | [`examples/from-zips-pack.json`](examples/from-zips-pack.json) |
 
 ```html
 <div id="pet"></div>

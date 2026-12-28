@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Volume2, VolumeX, Code2, Palette, Wand2, Home, Sparkles, LayoutGrid, BookOpen } from 'lucide-react';
+import { Volume2, VolumeX, Code2, Palette, Wand2, Home, Sparkles, LayoutGrid, BookOpen, Brush } from 'lucide-react';
 import type { ActionDef, CustomSpeciesDef, PetSpec, SceneId } from './pets/types';
 import { defineSpecies, getCustomSpecies, removeSpecies, validateSpecies } from './pets/sprites';
 import { BUILTIN_ACTIONS, makeFrame } from './pets/actions';
@@ -11,6 +11,7 @@ import { ActionLab } from './components/ActionLab';
 import { Gallery } from './components/Gallery';
 import { CodeModal } from './components/CodeModal';
 import { Guide } from './components/Guide';
+import { CharacterStudio } from './components/CharacterStudio';
 import zipPackRaw from '../examples/from-zips-pack.json';
 import { PixelHeart } from './components/uiBits';
 import { playSfx, setSoundMuted } from './utils/sound';
@@ -18,7 +19,7 @@ import { playSfx, setSoundMuted } from './utils/sound';
 const STORAGE_KEY = 'bitbuddy-pet-lab-v1';
 const HABITAT_KEY = 'bitbuddy-habitat-ids-v1';
 
-/** The four uploaded zip packs merged into one (40 pets / 40 species / 34 actions, ids prefixed z1-/z2-/z3-/z4-).
+/** The six uploaded zip packs merged into one (60 pets / 60 species / 48 actions, ids prefixed z1-…z6-).
  *  Auto-loaded at startup so the characters are part of the project roster & gallery. */
 const ZIP_PACK = zipPackRaw as unknown as { species: CustomSpeciesDef[]; pets: Partial<PetSpec>[]; customActions: Partial<ActionDef>[] };
 const ZIP_PET_IDS = new Set(ZIP_PACK.pets.map((p) => p.id as string));
@@ -44,7 +45,7 @@ function loadHabitatIds(pets: PetSpec[]): string[] {
   return pets.filter((p) => !ZIP_PET_IDS.has(p.id)).map((p) => p.id);
 }
 
-type ViewId = 'habitat' | 'gallery' | 'customize' | 'actions' | 'guide';
+type ViewId = 'habitat' | 'gallery' | 'customize' | 'actions' | 'guide' | 'studio';
 
 function sanitizeCustomAction(raw: unknown): ActionDef | null {
   if (!raw || typeof raw !== 'object') return null;
@@ -208,6 +209,19 @@ export default function App() {
     setHabitatIds((prev) => (prev.includes(id) ? (prev.length <= 1 ? prev : prev.filter((x) => x !== id)) : [...prev, id]));
   };
 
+  /** Register a user-painted Studio species + pet and jump to its Gallery card. */
+  const createStudioPet = (speciesDef: CustomSpeciesDef, pet: PetSpec): string[] => {
+    const errs = validateSpecies(speciesDef);
+    if (errs.length) return errs;
+    defineSpecies(speciesDef);
+    setPets((prev) => (prev.some((p) => p.id === pet.id) ? prev : [...prev, pet]));
+    setSelectedPetId(pet.id);
+    setView('gallery');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    playSfx('happy');
+    return [];
+  };
+
   const allActions = useMemo(() => [...BUILTIN_ACTIONS, ...customActions], [customActions]);
 
   const updatePet = (id: string, patch: Partial<PetSpec>) => {
@@ -368,6 +382,7 @@ export default function App() {
                 ['customize', 'Customize', Palette, 'bg-butter'],
                 ['actions', `Action Lab${customActions.length ? ` · ${customActions.length}` : ''}`, Wand2, 'bg-minty'],
                 ['guide', 'Guide', BookOpen, 'bg-[#E8F4FF]'],
+                ['studio', 'Studio', Brush, 'bg-[#FFE8F3]'],
               ] as [ViewId, string, typeof Home, string][]
             ).map(([id, label, Icon, activeBg]) => {
               const active = view === id;
@@ -494,6 +509,10 @@ export default function App() {
           )}
 
           {view === 'guide' && <Guide />}
+
+          {view === 'studio' && (
+            <CharacterStudio pets={pets} allActions={allActions} onCreate={createStudioPet} />
+          )}
 
           {view === 'actions' && (
             <ActionLab

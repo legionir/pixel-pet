@@ -16,7 +16,7 @@ const LINKS: { label: string; href: string }[] = [
   { label: 'CDN mirror (jsDelivr)', href: 'https://cdn.jsdelivr.net/gh/legionir/pixel-pet@main/lib/pixel-pet.umd.js' },
   { label: 'Frog example pack', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/examples/frog-pack.json' },
   { label: 'Ten new pets pack (agent)', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/examples/ten-new-pets-pack.json' },
-  { label: 'From-zips pack (40 pets)', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/examples/from-zips-pack.json' },
+  { label: 'From-zips pack (60 pets)', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/examples/from-zips-pack.json' },
 ];
 
 const CHECKLIST = [
@@ -152,8 +152,8 @@ export function Guide() {
               ))}
           </div>
           <p className="text-xs text-ink-soft mt-3">
-            Plus the custom species from imported packs (frog, dragon, fox, the 40 zip-pack species with{' '}
-            <span className="font-mono">z1-</span>/<span className="font-mono">z2-</span>/<span className="font-mono">z3-</span>/<span className="font-mono">z4-</span> badges…)
+            Plus the custom species from imported packs (frog, dragon, fox, the 60 zip-pack species with{' '}
+            <span className="font-mono">z1-</span>/<span className="font-mono">z2-</span>/<span className="font-mono">z3-</span>/<span className="font-mono">z4-</span>/<span className="font-mono">z5-</span>/<span className="font-mono">z6-</span> badges…)
           </p>
         </section>
 
@@ -191,7 +191,7 @@ export function Guide() {
           ))}
         </div>
         <p className="text-xs text-ink-soft mt-4 leading-relaxed">
-          The 40 characters from the four uploaded zip packs ship with the app (badged <b>ZIP 1–4</b> in the
+          The 60 characters from the six uploaded zip packs ship with the app (badged <b>ZIP 1–6</b> in the
           Gallery) — they start in the Gallery, and the house button on each Gallery card moves a pet into or out of
           the Habitat. That choice is remembered between visits.
         </p>
