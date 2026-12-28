@@ -34,6 +34,7 @@ The engine is also published as a framework-free bundle, so you (or an AI agent)
 | CDN mirror | https://cdn.jsdelivr.net/gh/legionir/pixel-pet@main/lib/pixel-pet.umd.js |
 | Playground (paste a pack, preview all pets) | https://legionir.github.io/pixel-pet/examples/playground.html |
 | Example pack (frog species + pet + action) | [`examples/frog-pack.json`](examples/frog-pack.json) |
+| Ten new pets pack (dragon, fox, owl, penguin, axolotl, mushroom, octopus, unicorn, turtle, bat — 10 custom species + 10 signature actions) | [`examples/ten-new-pets-pack.json`](examples/ten-new-pets-pack.json) |
 
 ```html
 <div id="pet"></div>
