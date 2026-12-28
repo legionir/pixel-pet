@@ -245,7 +245,7 @@ export function PetDialog({ pets, index, allActions, onClose, onNavigate, onCust
               )}
               <button
                 type="button"
-                title="Download a Codex desktop pet pack: pet.json + spritesheet.webp (1536×1872 atlas with idle/run/wave/jump/failed/waiting/work/review rows) in one ZIP"
+                title="Download a Codex desktop pet pack: pet.json + spritesheet.webp (1536×2288 v2 atlas: idle/run/wave/jump/failed/waiting/work/review + 16 look directions) in one ZIP"
                 disabled={codexState === 'busy'}
                 onClick={async () => {
                   playSfx('click');

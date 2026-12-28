@@ -45,6 +45,16 @@ The engine is also published as a framework-free bundle, so you (or an AI agent)
 </script>
 ```
 
+Or drop a pet into any page as a web component (auto-registered when the bundle loads):
+
+```html
+<script src="https://legionir.github.io/pixel-pet/lib/pixel-pet.umd.js"></script>
+<pixel-pet pet="biscuit" action="dance" size="160"></pixel-pet>
+<pixel-pet pet="ember" action="happy" src="./my-pack.json" static frame="2"></pixel-pet>
+```
+
+Attributes: `pet`, `action`, `size`, `facing="-1"`, `shadow="false"`, `static`, `frame`, `src` (pack JSON URL, loaded with `loadPack`). From JS you can also call `PixelPet.definePixelPetElement()` explicitly, or `import { definePixelPetElement } from '@legionir/pixel-pet'`.
+
 Import a pack into the app with **Code / Export → Import .json Pack** or **paste JSON**. Rebuild the bundle with `npm run build:lib` (`npm run build:all` builds app + bundle + docs into `dist/`).
 
 ## Using it
@@ -64,7 +74,18 @@ Any pet can be installed in the **Codex desktop app** as a custom companion:
 2. Unzip `<pet-id>-codex-pet.zip` anywhere and copy the `<pet-id>` folder into your Codex pets directory (`~/.codex/pets/` on macOS/Linux, `%USERPROFILE%\.codex\pets\` on Windows; `$CODEX_HOME/pets/` if configured) so `pet.json` and `spritesheet.webp` sit directly inside it.
 3. In Codex open **Settings → Pets**, press Refresh if needed, select the pet and wake it with `/pet`.
 
-The pack uses the Codex v1 atlas contract: transparent `spritesheet.webp`, 1536×1872 (8×9 cells of 192×208), rows = idle · running-right · running-left · waving · jumping · failed · waiting · running · review, mapped from this engine's actions (idle/run mirrored/wave/happy/sad/sleep/typing/think). v2 packs additionally carry 16 look-direction rows; our engine has no gaze frames yet, so exports stay v1 (still installable in current Codex builds).
+The pack uses the Codex v2 atlas contract: transparent `spritesheet.webp`, 1536×2288 (8×11 cells of 192×208), rows = idle · running-right · running-left · waving · jumping · failed · waiting · running · review · 16 look directions (clockwise from up, row 0 col 6 = neutral frame), mapped from this engine's actions (idle/run mirrored/wave/happy/sad/sleep/typing/think) with eyes shifted per direction.
+
+## Publishing to npm (maintainer, not yet published)
+
+The package is prepared as `@legionir/pixel-pet` (the unscoped name `pixel-pet` is taken on npm; publishing the scope needs an npm account/org named `legionir` — rename the `name` field in `package.json` if yours differs):
+
+```bash
+npm run build:lib     # ESM + UMD bundles into lib/
+npm run build:types   # .d.ts into types/
+npm pack --dry-run    # preview the tarball (12 files, ~51 kB)
+npm publish --access public   # rebuilds via prepublishOnly first
+```
 
 ## Customizing in code (everything is data)
 

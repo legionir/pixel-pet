@@ -38,7 +38,7 @@ import { buildTokenMap, resolveColor, FIXED_TOKENS, PALETTE_THEMES } from '../pe
 
 export type { AccessoryId, ActionDef, CustomSpeciesDef, FrameSpec, PetPack, PetSpec };
 
-export const VERSION = '2.1.0';
+export const VERSION = '2.2.0';
 
 export {
   BUILTIN_ACTIONS,
@@ -185,6 +185,8 @@ export interface RenderOpts {
   facing?: 1 | -1;
   shadow?: boolean;
   blink?: boolean;
+  /** Shift the eyes by these pixels (e.g. for look-direction frames). */
+  eyeLook?: { dx: number; dy: number };
 }
 
 function resolvePet(p: PetSpec | string): PetSpec {
@@ -205,7 +207,7 @@ export function renderSVG(pet: PetSpec | string, action: ActionDef | string = 'i
   const a = resolveAction(action);
   const frames = a.frames.length ? a.frames : [makeFrame()];
   const idx = ((frameIndex % frames.length) + frames.length) % frames.length;
-  const matrix = renderPetMatrix(p.species, p.accessory, p.pixelEdits, frames[idx], idx, frameIndex, { blink: opts.blink });
+  const matrix = renderPetMatrix(p.species, p.accessory, p.pixelEdits, frames[idx], idx, frameIndex, { blink: opts.blink, eyeLook: opts.eyeLook });
   const paths = matrixToPaths(matrix, p.palette, VIEWBOX_Y_MIN);
   const size = opts.size ?? 120;
   const h = (size * VIEWBOX_HEIGHT) / 24;
@@ -222,13 +224,13 @@ export function renderToCanvas(
   pet: PetSpec | string,
   action: ActionDef | string = 'idle',
   frameIndex = 0,
-  opts: { x?: number; y?: number; scale?: number; facing?: 1 | -1 } = {},
+  opts: { x?: number; y?: number; scale?: number; facing?: 1 | -1; eyeLook?: { dx: number; dy: number } } = {},
 ) {
   const p = resolvePet(pet);
   const a = resolveAction(action);
   const frames = a.frames.length ? a.frames : [makeFrame()];
   const idx = ((frameIndex % frames.length) + frames.length) % frames.length;
-  const matrix = renderPetMatrix(p.species, p.accessory, p.pixelEdits, frames[idx], idx, frameIndex);
+  const matrix = renderPetMatrix(p.species, p.accessory, p.pixelEdits, frames[idx], idx, frameIndex, { eyeLook: opts.eyeLook });
   const map = buildTokenMap(p.palette);
   const s = opts.scale ?? 4;
   const ox = opts.x ?? 0;
@@ -322,3 +324,95 @@ export function mount(
     },
   };
 }
+
+/* ----------------------------- web component ------------------------------ */
+
+/**
+ * Register the `<pixel-pet>` custom element (idempotent; no-op outside browsers):
+ *
+ *   <pixel-pet pet="biscuit" action="dance" size="160"></pixel-pet>
+ *   <pixel-pet pet="ember" action="happy" src="./my-pack.json" size="120"></pixel-pet>
+ *
+ * Attributes: pet (id, default "mochi"), action (default "idle"), size (px width,
+ * default 120), facing ("-1" mirrors), shadow ("false" hides the floor shadow),
+ * static (render one frame instead of animating), frame (frame index for static),
+ * src (URL of a pack JSON to loadPack() before rendering).
+ * The element is also auto-registered when this module loads in a browser.
+ */
+export function definePixelPetElement(tagName = 'pixel-pet'): boolean {
+  if (typeof customElements === 'undefined' || typeof HTMLElement === 'undefined') return false;
+  if (customElements.get(tagName)) return true;
+
+  class PixelPetElement extends HTMLElement {
+    static observedAttributes = ['pet', 'action', 'size', 'facing', 'shadow', 'static', 'frame', 'src'];
+    #host: HTMLDivElement;
+    #player: Player | null = null;
+    #loadedSrc = '';
+
+    constructor() {
+      super();
+      const root = this.attachShadow({ mode: 'open' });
+      this.#host = document.createElement('div');
+      this.#host.style.display = 'inline-block';
+      this.#host.style.lineHeight = '0';
+      root.appendChild(this.#host);
+    }
+
+    connectedCallback() {
+      void this.#loadSrcIfNeeded();
+      this.#render();
+    }
+
+    disconnectedCallback() {
+      this.#player?.destroy();
+      this.#player = null;
+    }
+
+    attributeChangedCallback(name: string) {
+      if (!this.isConnected) return;
+      if (name === 'src') void this.#loadSrcIfNeeded();
+      this.#render();
+    }
+
+    async #loadSrcIfNeeded(): Promise<void> {
+      const src = this.getAttribute('src');
+      if (!src || src === this.#loadedSrc) return;
+      this.#loadedSrc = src;
+      try {
+        const res = await fetch(src);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        loadPack((await res.json()) as PetPack);
+      } catch {
+        this.#loadedSrc = '';
+      }
+      if (this.isConnected) this.#render();
+    }
+
+    #render() {
+      const petAttr = this.getAttribute('pet') || 'mochi';
+      const actionAttr = this.getAttribute('action') || 'idle';
+      const size = Number(this.getAttribute('size')) || 120;
+      const facing: 1 | -1 = this.getAttribute('facing') === '-1' ? -1 : 1;
+      const shadow = this.getAttribute('shadow') !== 'false';
+      try {
+        this.#player?.destroy();
+        this.#player = null;
+        if (this.hasAttribute('static')) {
+          const frame = Number(this.getAttribute('frame')) || 0;
+          this.#host.innerHTML = renderSVG(petAttr, actionAttr, frame, { size, facing, shadow });
+        } else {
+          this.#player = mount(this.#host, { pet: petAttr, action: actionAttr, size, facing, shadow });
+        }
+      } catch {
+        this.#host.textContent = `Unknown pet "${petAttr}"`;
+        this.#host.style.lineHeight = 'normal';
+      }
+    }
+  }
+
+  customElements.define(tagName, PixelPetElement);
+  return true;
+}
+
+// Auto-register in browsers (script-tag / bundler side effect); harmless elsewhere.
+definePixelPetElement();
