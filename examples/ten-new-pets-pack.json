@@ -1,0 +1,1442 @@
+{
+  "app": "bitbuddy",
+  "version": 2,
+  "species": [
+    {
+      "id": "dragon",
+      "label": "Pocket Dragon",
+      "art": [
+        "........................",
+        "........................",
+        ".....Y............Y.....",
+        "....YY.....DD.....YY....",
+        "....YYY...DDDD...YYY....",
+        ".......BBBBBBBBBB.......",
+        "......BBBBBBBBBBBB......",
+        ".....BHHBBBBBBBBBBB.....",
+        ".AAABBHHBBBBBBBBBBBBAAA.",
+        "ADAABBBBBBBBBBBBBBBBAADA",
+        "AAAABBBBBBBBBBBBBBBBAAAA",
+        ".ADABBBBBBBBBBBBBBBBADA.",
+        "AAAABBBBBBBBBBBBBBBBAAAA",
+        ".DAABBBBBLLLLLLBBBBBAAD.",
+        "..AABBBBLLLLLLLLBBBBAA..",
+        "..AA.BBBLLLLLLLLBBB.AA..",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBBLDLLDLBBB......",
+        "......BBBDLLLLDBBB......",
+        ".......BBBLLLLBBB......."
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "legs"
+    },
+    {
+      "id": "fox",
+      "label": "Story Fox",
+      "art": [
+        "........................",
+        "........................",
+        "....B..............B....",
+        "....BB............BB....",
+        "...BBBB..........BBBB...",
+        "...BBABB...BB...BBABB...",
+        "...BBAABB.BBBB.BBAABB...",
+        "...BBAAABBBBBBBBAAABB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB.WW",
+        ".BBBBBBBBLLLLLLBBBBBBWWW",
+        "..BBBBBBLLLLLLLLBBBBBBWW",
+        "....BBBBLLLLLLLLBBBBBBBB",
+        ".....BBBBLLLLLLBBBBBBBBB",
+        ".....BBBBLLLLLLBBBBBBBBB",
+        "......BBBBLLLLBBBB..BBB."
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "cat",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "owl",
+      "label": "Night Owl",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        ".....D............D.....",
+        "....BBB..........BBB....",
+        "....BBB..........BBB....",
+        "......BBBBBBBBBBBB......",
+        "....BBBBBBBBBBBBBBBB....",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBLLLLLLLLLLBBBB...",
+        "..BBBBLLLLLLLLLLLLBBBB..",
+        "..BBBBLLLLLLLLLLLLBBBB..",
+        "..BBBBLLLLLLLLLLLLBBBB..",
+        "..BBBBLLLLLLLLLLLLBBBB..",
+        "...ABBLLLLLLLLLLLLBBA...",
+        "...AABBLLLYLLYLLLBBAA...",
+        "...AABBBBLLYYLLBBBBAA...",
+        "...ABBBBLDLLLLDLBBBBA...",
+        ".....BBBBLLDDLLBBBB.....",
+        "......BBBBDLLDBBBB......"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "penguin",
+      "label": "Ice Penguin",
+      "art": [
+        "........................",
+        "........................",
+        "...........FF...........",
+        "...........FF...........",
+        "........BBBBBBBB........",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBLLLLLLLLLLBBBB...",
+        "...DBBLLLLLLLLLLLLBBD...",
+        "...DBBLLLLLLLLLLLLBBD...",
+        "...DBBLLLLLLLLLLLLBBD...",
+        "...DBBLLLLLLLLLLLLBBD...",
+        "...DBBLLLLYLLYLLLLBBD...",
+        "...DBBBLLLLYYLLLLBBBD...",
+        "....BBBBLLLLLLLLBBBB....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBBBLLLLBBBB......"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "axolotl",
+      "label": "Axolotl",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        ".......BBBBBBBBBB.......",
+        "..rAABBBBBBBBBBBBBBAAr..",
+        "rAAABBBBBBBBBBBBBBBBAAAr",
+        ".AAABBBBBBBBBBBBBBBBAAA.",
+        "rAAABBBBBBBBBBBBBBBBAAAr",
+        "rAAABBBBBBBBBBBBBBBBAAAr",
+        ".AAABBBBBBBBBBBBBBBBAAA.",
+        "rAAABBBBBBBBBBBBBBBBAAAr",
+        ".AAA.BBBBBBBBBBBBBB.AAA.",
+        "......BBBLLLLLLBBB......",
+        "......BBLLLLLLLLBB......",
+        ".......BBLLLLLLBB.......",
+        "........BBLLLLBB........"
+      ],
+      "eyeC0": 7,
+      "eyeY": 10,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "mushling",
+      "label": "Mushling",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        ".........AAAAAA.........",
+        "......AAAAAAAAAAAA......",
+        "....AAAWAAAAAAAAWAAA....",
+        "...AAWAAAAWAAWAAAAWAA...",
+        "..AAWAAAWAAAAAAWAAAWAA..",
+        "..AAAAWAAAAAAAAAAWAAAA..",
+        "...LLLLLLLLLLLLLLLLLL...",
+        "....LLLLLLLLLLLLLLLL....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBLLLLLLBBBB.....",
+        ".....BBBBBLLLLBBBBB.....",
+        "......BBBBLLLLBBBB......"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "octo",
+      "label": "Bubble Octopus",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........BBBBBBBB........",
+        "......BBABBBBBBABB......",
+        "....BBBBBBBBBBBBBBBB....",
+        "...BBBABBBBBBBBBBABBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBABBBBBBBBBBBBABB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BLB.BB.BB.BB.BLB....",
+        "....BL..LB.BB.BL..LB....",
+        "....BB..BB....BB..BB...."
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "none",
+      "floating": true
+    },
+    {
+      "id": "unicorn",
+      "label": "Star Unicorn",
+      "art": [
+        "...........YY...........",
+        "...........yY...........",
+        "..........YYYY..........",
+        "..........YYyY..........",
+        "....AB....YYYY....BA....",
+        "...BAABBBBAAAABBBBAAB...",
+        "...BABBBBAABBAABBBBAB...",
+        "..AABBBBBBBBBBBBBBBBAA..",
+        "..AABBBBBBBBBBBBBBBBAA..",
+        "..AABBBBBBBBBBBBBBBBAA..",
+        "..AABBBBBBBBBBBBBBBBAA..",
+        "...ABBBBBBBBBBBBBBBBA...",
+        "..AABBBBBBBBBBBBBBBBAA..",
+        "..AAABBBBBBBBBBBBBBAAA..",
+        "...AABBBBLLLLLLBBBBAA...",
+        "...AABBBLLLLLLLLBBBAA...",
+        "....ABBBLLLLLLLLBBBA....",
+        "......BBBLLLLLLBBB......",
+        "......BBBBLLLLBBBB......",
+        ".......BBBLLLLBBB......."
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "turtle",
+      "label": "Garden Turtle",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        ".........BBBBBB.........",
+        "........BBBBBBBB........",
+        ".......BHBBBBBBBB.......",
+        ".......HBBBBBBBBB.......",
+        ".....AABBBBBBBBBBAA.....",
+        "...AAAABBBBBBBBBBAAAA...",
+        "..AAAAABBBBBBBBBBAAAAA..",
+        "..AADDABBBBBBBBBBADDAA..",
+        "..AADAABBBBBBBBBBAADAA..",
+        "..AAAAAABBBBBBBBAAAAAA..",
+        "..ADDAAAABBBBBBAAAADDA..",
+        "..ADAAAAAAAAAAAAAAAADA..",
+        "...AAAAAAADAADAAAAAAA...",
+        "....AAAAAAADDAAAAAAA....",
+        ".....AADDAAAAAADDAA....."
+      ],
+      "eyeC0": 9,
+      "eyeY": 9,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "bat",
+      "label": "Velvet Bat",
+      "art": [
+        "........................",
+        "........................",
+        ".....B............B.....",
+        "....BAB..........BAB....",
+        "....BAAB........BAAB....",
+        "....BBBBB......BBBBB....",
+        ".......BBBBBBBBBB.......",
+        ".AAAABBBBBBBBBBBBBBAAAA.",
+        "AAAADBBBBBBBBBBBBBBDAAAA",
+        "ADAAABBBBBBBBBBBBBBAAADA",
+        ".AADABBBBBBBBBBBBBBADAA.",
+        "AADAABBBBBBBBBBBBBBAADAA",
+        ".AAAABBBBBBBBBBBBBBAAAA.",
+        "ADAAABBBBBBBBBBBBBBAAADA",
+        ".AAAA.BBBBBBBBBBBB.AAAA.",
+        "..AAA.BBBBWBBWBBBB.AAA..",
+        "...AA.BBBLLLLLLBBB.AA...",
+        "......BBBLLLLLLBBB......",
+        ".......BBBLLLLBBB.......",
+        "........BBLLLLBB........"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "legs",
+      "floating": true
+    }
+  ],
+  "pets": [
+    {
+      "id": "ember",
+      "name": "Ember",
+      "species": "dragon",
+      "title": "The Pocket Dragon",
+      "bio": "Breathes tiny flames, hoards shiny buttons and naps on warm laptops.",
+      "traits": [
+        "Fiery",
+        "Brave",
+        "Toasty"
+      ],
+      "stats": {
+        "energy": 86,
+        "focus": 44,
+        "chaos": 72,
+        "charm": 84
+      },
+      "palette": {
+        "body": "#FF9E64",
+        "belly": "#FFE8C2",
+        "accent": "#D6455A",
+        "cheek": "#FF7A6B"
+      },
+      "accessory": "none",
+      "personalityId": "chaotic",
+      "quotes": [
+        "tiny flame, big dreams",
+        "my hoard: 3 buttons",
+        "warm laptops > treasure",
+        "roar! ...tiny roar",
+        "smoke signals: hi!"
+      ],
+      "petQuotes": [
+        "*happy puff of smoke*",
+        "hehe, that tickles!",
+        "roar of approval!"
+      ],
+      "feedQuotes": [
+        "*crunch* crispy!",
+        "yum! extra toasty!"
+      ],
+      "onPetAction": "fire-breath",
+      "onFeedAction": "eat",
+      "actionQuotes": {
+        "fire-breath": [
+          "INHALE... FIRE!",
+          "little dragon, big flame!"
+        ],
+        "sleep": [
+          "zzz... warm rock..."
+        ],
+        "grumpy": [
+          "hmph. tiny steam."
+        ]
+      },
+      "pixelEdits": {
+        "10,13": "#C65D21",
+        "13,13": "#C65D21"
+      }
+    },
+    {
+      "id": "vix",
+      "name": "Vix",
+      "species": "fox",
+      "title": "The Tale Weaver",
+      "bio": "Collects stories the way others collect snacks, and always knows a shortcut.",
+      "traits": [
+        "Clever",
+        "Curious",
+        "Dramatic"
+      ],
+      "stats": {
+        "energy": 72,
+        "focus": 62,
+        "chaos": 56,
+        "charm": 94
+      },
+      "palette": {
+        "body": "#FFA85C",
+        "belly": "#FFF3E0",
+        "accent": "#E8563F",
+        "cheek": "#FF8FA3"
+      },
+      "accessory": "none",
+      "personalityId": "sassy",
+      "quotes": [
+        "once upon a snack...",
+        "i know a shortcut!",
+        "tail wag = true story",
+        "shhh, plotting a tale",
+        "is that a story?"
+      ],
+      "petQuotes": [
+        "*tail-thump approval*",
+        "for me? tell mine next!",
+        "hehe, nice ears you have."
+      ],
+      "feedQuotes": [
+        "*happy chomp*",
+        "a plot twist! snacks!"
+      ],
+      "onPetAction": "pounce",
+      "onFeedAction": "eat",
+      "actionQuotes": {
+        "pounce": [
+          "POUNCE! got the story!"
+        ],
+        "think": [
+          "...and then what happened?"
+        ],
+        "wave": [
+          "hello, dear reader!"
+        ]
+      },
+      "pixelEdits": {
+        "11,13": "#7A3B2E",
+        "12,13": "#7A3B2E"
+      }
+    },
+    {
+      "id": "hoot",
+      "name": "Hoot",
+      "species": "owl",
+      "title": "The Night Librarian",
+      "bio": "Reads the moon like a book, alphabetizes stars and hoots only in footnotes.",
+      "traits": [
+        "Wise",
+        "Nocturnal",
+        "Precise"
+      ],
+      "stats": {
+        "energy": 42,
+        "focus": 96,
+        "chaos": 14,
+        "charm": 76
+      },
+      "palette": {
+        "body": "#8B7BC7",
+        "belly": "#EFE7FF",
+        "accent": "#FFD166",
+        "cheek": "#FF9EBB"
+      },
+      "accessory": "glasses",
+      "personalityId": "workaholic",
+      "quotes": [
+        "chapter 12: nap time",
+        "the moon is a bookmark",
+        "hoot. footnote.",
+        "indexing my dreams",
+        "quiet... reading..."
+      ],
+      "petQuotes": [
+        "*soft hoot of thanks*",
+        "bookmarked. forever.",
+        "*happy blink*"
+      ],
+      "feedQuotes": [
+        "*polite nibble*",
+        "snack, filed under S."
+      ],
+      "onPetAction": "night-hoot",
+      "onFeedAction": "eat",
+      "actionQuotes": {
+        "night-hoot": [
+          "HOOOT! (volume II)",
+          "hoot hoot!"
+        ],
+        "typing": [
+          "indexing... almost done"
+        ],
+        "think": [
+          "what chapter are we in?"
+        ]
+      }
+    },
+    {
+      "id": "waddle",
+      "name": "Waddle",
+      "species": "penguin",
+      "title": "The Icecap Comedian",
+      "bio": "Waddles everywhere like it owns the ice, slips on purpose for applause.",
+      "traits": [
+        "Goofy",
+        "Bold",
+        "Chilly"
+      ],
+      "stats": {
+        "energy": 82,
+        "focus": 30,
+        "chaos": 88,
+        "charm": 92
+      },
+      "palette": {
+        "body": "#4A5D8F",
+        "belly": "#FFFFFF",
+        "accent": "#FF9E3D",
+        "cheek": "#FF9E7D"
+      },
+      "accessory": "bow",
+      "personalityId": "chaotic",
+      "quotes": [
+        "waddle waddle waddle",
+        "ice is my dancefloor",
+        "belly slide! GO!",
+        "i meant to fall. comedy!",
+        "brrr-illiant!"
+      ],
+      "petQuotes": [
+        "*belly-laugh flop*",
+        "encore petting!",
+        "hee! waddle tickles!"
+      ],
+      "feedQuotes": [
+        "FISH?! best day!",
+        "*happy slide munch*"
+      ],
+      "onPetAction": "waddle",
+      "onFeedAction": "eat",
+      "actionQuotes": {
+        "waddle": [
+          "left foot! right foot! FLIP!"
+        ],
+        "play": [
+          "belly slide, GO!"
+        ],
+        "dance": [
+          "waddle disco!"
+        ]
+      }
+    },
+    {
+      "id": "gilly",
+      "name": "Gilly",
+      "species": "axolotl",
+      "title": "The Bubble Philosopher",
+      "bio": "Thinks in bubbles, naps in pond weed and believes every leaf is a tiny hat.",
+      "traits": [
+        "Dreamy",
+        "Gentle",
+        "Bubbly"
+      ],
+      "stats": {
+        "energy": 34,
+        "focus": 66,
+        "chaos": 24,
+        "charm": 97
+      },
+      "palette": {
+        "body": "#FFB8D9",
+        "belly": "#FFF0F7",
+        "accent": "#FF6B9D",
+        "cheek": "#FF6B9D"
+      },
+      "accessory": "none",
+      "personalityId": "shy",
+      "quotes": [
+        "bubble... bubble...",
+        "the leaf is a hat",
+        "thinking... slowly...",
+        "pond thoughts are soft",
+        "five more bubbles..."
+      ],
+      "petQuotes": [
+        "*wiggly gill happy*",
+        "bubble heart for you",
+        "so soft... thank you"
+      ],
+      "feedQuotes": [
+        "*tiny gulps* bubble yum",
+        "snack bubbles!"
+      ],
+      "onPetAction": "bubble-swim",
+      "onFeedAction": "eat",
+      "actionQuotes": {
+        "bubble-swim": [
+          "*blows a bubble*",
+          "up, up, bubble!"
+        ],
+        "sleep": [
+          "zzz... pond weed hat..."
+        ],
+        "think": [
+          "do bubbles dream?"
+        ]
+      }
+    },
+    {
+      "id": "shroomi",
+      "name": "Shroomi",
+      "species": "mushling",
+      "title": "The Spore Poet",
+      "bio": "Grows poems under its cap and rains tiny sparkles whenever it feels understood.",
+      "traits": [
+        "Poetic",
+        "Shy",
+        "Cozy"
+      ],
+      "stats": {
+        "energy": 30,
+        "focus": 72,
+        "chaos": 18,
+        "charm": 93
+      },
+      "palette": {
+        "body": "#FFE9D2",
+        "belly": "#FFF8EE",
+        "accent": "#FF5D73",
+        "cheek": "#FF8FA3"
+      },
+      "accessory": "none",
+      "personalityId": "shy",
+      "quotes": [
+        "a poem: rain. soft.",
+        "growing feelings...",
+        "spores are tiny stars",
+        "under my cap: ideas",
+        "the forest hums..."
+      ],
+      "petQuotes": [
+        "*cap wiggle of joy*",
+        "you found a poem!",
+        "that warmed my stem"
+      ],
+      "feedQuotes": [
+        "*happy nibble* sprout yum",
+        "tastes like spring"
+      ],
+      "onPetAction": "spore-spin",
+      "onFeedAction": "eat",
+      "actionQuotes": {
+        "spore-spin": [
+          "*cap spin!* spores!",
+          "twirl, little poem!"
+        ],
+        "think": [
+          "what do spores dream of?"
+        ],
+        "love": [
+          "you are sunshine..."
+        ]
+      }
+    },
+    {
+      "id": "inky",
+      "name": "Inky",
+      "species": "octo",
+      "title": "The Tentacle Virtuoso",
+      "bio": "Conducts the whole habitat with eight arms and apologizes to the furniture.",
+      "traits": [
+        "Expressive",
+        "Bouncy",
+        "Artistic"
+      ],
+      "stats": {
+        "energy": 78,
+        "focus": 52,
+        "chaos": 82,
+        "charm": 90
+      },
+      "palette": {
+        "body": "#B794F6",
+        "belly": "#EFE6FF",
+        "accent": "#FF7AC6",
+        "cheek": "#FF7AC6"
+      },
+      "accessory": "none",
+      "personalityId": "chaotic",
+      "quotes": [
+        "eight arms, zero plans!",
+        "wiggle = applause",
+        "i hug everything!",
+        "ink! no wait. hug!",
+        "tempo, tempo!"
+      ],
+      "petQuotes": [
+        "*all-arm hug!*",
+        "best conductor ever!",
+        "wiggle wiggle!"
+      ],
+      "feedQuotes": [
+        "*eight snacks at once*",
+        "encore! more yum!"
+      ],
+      "onPetAction": "inky-wiggle",
+      "onFeedAction": "eat",
+      "actionQuotes": {
+        "inky-wiggle": [
+          "wiggle wiggle WIGGLE!"
+        ],
+        "dance": [
+          "tentacle disco!"
+        ],
+        "play": [
+          "eight balls at once!"
+        ]
+      }
+    },
+    {
+      "id": "lumen",
+      "name": "Lumen",
+      "species": "unicorn",
+      "title": "The Starlight Dreamer",
+      "bio": "Files taxes by starlight, prances over puddles and leaves glitter in every hoofprint.",
+      "traits": [
+        "Dreamy",
+        "Kind",
+        "Sparkly"
+      ],
+      "stats": {
+        "energy": 60,
+        "focus": 58,
+        "chaos": 22,
+        "charm": 98
+      },
+      "palette": {
+        "body": "#C9B8F2",
+        "belly": "#FFFFFF",
+        "accent": "#FF8FAB",
+        "cheek": "#FF9EC4"
+      },
+      "accessory": "none",
+      "personalityId": "sweetheart",
+      "quotes": [
+        "the stars say hi",
+        "glitter is my handwriting",
+        "dream big, nap bigger",
+        "prance first, ask later",
+        "moonlight tastes sweet"
+      ],
+      "petQuotes": [
+        "*sparkle nuzzle*",
+        "you glow, human",
+        "best hoofprint day!"
+      ],
+      "feedQuotes": [
+        "star-sugar! yum!",
+        "*happy prance munch*"
+      ],
+      "onPetAction": "star-prance",
+      "onFeedAction": "happy",
+      "actionQuotes": {
+        "star-prance": [
+          "*prance!* glitter trail!"
+        ],
+        "love": [
+          "you are starlight too"
+        ],
+        "sleep": [
+          "zzz... among stars..."
+        ]
+      },
+      "pixelEdits": {
+        "9,15": "#B07A9B",
+        "14,15": "#B07A9B"
+      }
+    },
+    {
+      "id": "shelly",
+      "name": "Shelly",
+      "species": "turtle",
+      "title": "The Patient Gardener",
+      "bio": "Measures life in lettuce, wins every staring contest and carries its house like a promise.",
+      "traits": [
+        "Patient",
+        "Cozy",
+        "Steady"
+      ],
+      "stats": {
+        "energy": 26,
+        "focus": 52,
+        "chaos": 12,
+        "charm": 91
+      },
+      "palette": {
+        "body": "#A8D86B",
+        "belly": "#F4FFD9",
+        "accent": "#2F9E77",
+        "cheek": "#FF9E7D"
+      },
+      "accessory": "none",
+      "personalityId": "sleepy",
+      "quotes": [
+        "slowly is a speed",
+        "lettuce o'clock?",
+        "my house goes everywhere",
+        "patience, tiny friend",
+        "*contented hum*"
+      ],
+      "petQuotes": [
+        "*slow happy blink*",
+        "home is where you pet",
+        "thank you. slowly."
+      ],
+      "feedQuotes": [
+        "crunch crunch... lovely",
+        "lettuce! my favourite"
+      ],
+      "onPetAction": "shell-spin",
+      "onFeedAction": "eat",
+      "actionQuotes": {
+        "shell-spin": [
+          "*shell spin!* wheee (slowly)",
+          "home, but spinning!"
+        ],
+        "sleep": [
+          "zzz... my cozy house..."
+        ],
+        "think": [
+          "what is hurry?"
+        ]
+      }
+    },
+    {
+      "id": "nyx",
+      "name": "Nyx",
+      "species": "bat",
+      "title": "The Velvet Acrobat",
+      "bio": "Swoops through moonbeams collecting echoes, compliments and moth-shaped confetti.",
+      "traits": [
+        "Nocturnal",
+        "Daring",
+        "Fancy"
+      ],
+      "stats": {
+        "energy": 90,
+        "focus": 36,
+        "chaos": 76,
+        "charm": 86
+      },
+      "palette": {
+        "body": "#6C5B9E",
+        "belly": "#DCD2FF",
+        "accent": "#B794F6",
+        "cheek": "#FF9EBB"
+      },
+      "accessory": "none",
+      "personalityId": "sassy",
+      "quotes": [
+        "echo... echo... me!",
+        "moonbeams are runways",
+        "swoop first! ask later!",
+        "velvet > everything",
+        "did someone say upside-down?"
+      ],
+      "petQuotes": [
+        "*delighted squeak!*",
+        "flattery works. keep it.",
+        "*happy flutter*"
+      ],
+      "feedQuotes": [
+        "*crisp chomp!* midnight snack",
+        "yum! encore!"
+      ],
+      "onPetAction": "swoop",
+      "onFeedAction": "eat",
+      "actionQuotes": {
+        "swoop": [
+          "SWOOP! nailed the landing!"
+        ],
+        "wave": [
+          "hello from upside-down!"
+        ],
+        "play": [
+          "moth confetti! catch!"
+        ]
+      }
+    }
+  ],
+  "customActions": [
+    {
+      "id": "fire-breath",
+      "name": "Fire Breath",
+      "icon": "zap",
+      "description": "A tiny dragon inhale, then the puffball flame.",
+      "fps": 6,
+      "loop": true,
+      "moveSpeed": 0,
+      "frames": [
+        {
+          "id": "fire-breath-1",
+          "dy": 1,
+          "leg": "sit",
+          "eye": "focus",
+          "mouth": "flat",
+          "armL": "down",
+          "armR": "down"
+        },
+        {
+          "id": "fire-breath-2",
+          "dy": 0,
+          "leg": "stand",
+          "eye": "wide",
+          "mouth": "o",
+          "armL": "out",
+          "armR": "out",
+          "emote": "question"
+        },
+        {
+          "id": "fire-breath-3",
+          "dy": -1,
+          "leg": "tuck",
+          "eye": "happy",
+          "mouth": "open",
+          "armL": "up",
+          "armR": "up",
+          "emote": "spark",
+          "overrides": {
+            "14,14": "r",
+            "15,14": "R",
+            "16,15": "Y",
+            "17,15": "R",
+            "18,14": "y",
+            "19,15": "Y",
+            "20,14": "y"
+          }
+        },
+        {
+          "id": "fire-breath-4",
+          "dy": 0,
+          "leg": "stand",
+          "eye": "happy",
+          "mouth": "open",
+          "armL": "out",
+          "armR": "out",
+          "emote": "sparkle",
+          "overrides": {
+            "14,14": "R",
+            "16,15": "y",
+            "18,14": "Y",
+            "20,15": "r"
+          }
+        },
+        {
+          "id": "fire-breath-5",
+          "dy": 1,
+          "leg": "sit",
+          "eye": "closed",
+          "mouth": "smile",
+          "armL": "down",
+          "armR": "down",
+          "emote": "steam"
+        }
+      ]
+    },
+    {
+      "id": "pounce",
+      "name": "Pounce",
+      "icon": "footprints",
+      "description": "Fox crouch, wiggle, and a brave little leap.",
+      "fps": 7,
+      "loop": true,
+      "moveSpeed": 16,
+      "frames": [
+        {
+          "id": "pounce-1",
+          "dy": 1,
+          "leg": "sit",
+          "eye": "focus",
+          "mouth": "flat",
+          "earMood": "droop"
+        },
+        {
+          "id": "pounce-2",
+          "dy": 1,
+          "dx": -1,
+          "leg": "sit",
+          "eye": "focus",
+          "mouth": "flat"
+        },
+        {
+          "id": "pounce-3",
+          "dy": -3,
+          "leg": "tuck",
+          "eye": "wide",
+          "mouth": "open",
+          "armL": "up",
+          "armR": "up"
+        },
+        {
+          "id": "pounce-4",
+          "dy": -1,
+          "leg": "tuck",
+          "eye": "happy",
+          "mouth": "open",
+          "emote": "sparkle"
+        },
+        {
+          "id": "pounce-5",
+          "dy": 0,
+          "leg": "stand",
+          "eye": "happy",
+          "mouth": "cat"
+        }
+      ]
+    },
+    {
+      "id": "night-hoot",
+      "name": "Night Hoot",
+      "icon": "moon",
+      "description": "Two solemn hoots and one proud head-tilt.",
+      "fps": 2,
+      "loop": true,
+      "moveSpeed": 0,
+      "frames": [
+        {
+          "id": "night-hoot-1",
+          "dy": 0,
+          "leg": "stand",
+          "eye": "normal",
+          "mouth": "o",
+          "emote": "note"
+        },
+        {
+          "id": "night-hoot-2",
+          "dy": -1,
+          "leg": "stand",
+          "eye": "happy",
+          "mouth": "open",
+          "emote": "note"
+        },
+        {
+          "id": "night-hoot-3",
+          "dy": 0,
+          "dx": 1,
+          "leg": "stand",
+          "eye": "normal",
+          "mouth": "flat",
+          "emote": "question"
+        },
+        {
+          "id": "night-hoot-4",
+          "dy": -1,
+          "leg": "stand",
+          "eye": "wink",
+          "mouth": "o",
+          "emote": "note"
+        }
+      ]
+    },
+    {
+      "id": "waddle",
+      "name": "Waddle",
+      "icon": "footprints",
+      "description": "Side-to-side penguin waddle with a belly flop at the end.",
+      "fps": 8,
+      "loop": true,
+      "moveSpeed": 10,
+      "frames": [
+        {
+          "id": "waddle-1",
+          "dx": -2,
+          "dy": 0,
+          "leg": "left",
+          "armL": "out",
+          "armR": "down",
+          "eye": "happy",
+          "mouth": "cat"
+        },
+        {
+          "id": "waddle-2",
+          "dx": 0,
+          "dy": -1,
+          "leg": "tuck",
+          "armL": "out",
+          "armR": "out",
+          "eye": "happy",
+          "mouth": "open"
+        },
+        {
+          "id": "waddle-3",
+          "dx": 2,
+          "dy": 0,
+          "leg": "right",
+          "armL": "down",
+          "armR": "out",
+          "eye": "wink",
+          "mouth": "cat"
+        },
+        {
+          "id": "waddle-4",
+          "dx": 0,
+          "dy": -1,
+          "leg": "tuck",
+          "armL": "up",
+          "armR": "up",
+          "eye": "happy",
+          "mouth": "open",
+          "emote": "sparkle"
+        },
+        {
+          "id": "waddle-5",
+          "dy": 1,
+          "leg": "sit",
+          "eye": "happy",
+          "mouth": "smile"
+        }
+      ]
+    },
+    {
+      "id": "bubble-swim",
+      "name": "Bubble Swim",
+      "icon": "sparkles",
+      "description": "A slow float upward, blowing bubbles.",
+      "fps": 3,
+      "loop": true,
+      "moveSpeed": 6,
+      "frames": [
+        {
+          "id": "bubble-swim-1",
+          "dy": 0,
+          "leg": "tuck",
+          "eye": "normal",
+          "mouth": "o",
+          "overrides": {
+            "18,9": "T",
+            "19,8": "W"
+          }
+        },
+        {
+          "id": "bubble-swim-2",
+          "dy": -2,
+          "leg": "tuck",
+          "eye": "happy",
+          "mouth": "smile",
+          "overrides": {
+            "19,7": "T",
+            "18,6": "W",
+            "20,9": "T"
+          }
+        },
+        {
+          "id": "bubble-swim-3",
+          "dy": -4,
+          "leg": "tuck",
+          "eye": "closed",
+          "mouth": "smile",
+          "armL": "up",
+          "armR": "up",
+          "overrides": {
+            "18,5": "W",
+            "20,6": "T",
+            "19,4": "W"
+          }
+        },
+        {
+          "id": "bubble-swim-4",
+          "dy": -2,
+          "leg": "tuck",
+          "eye": "happy",
+          "mouth": "open",
+          "overrides": {
+            "20,5": "T"
+          }
+        },
+        {
+          "id": "bubble-swim-5",
+          "dy": 0,
+          "leg": "stand",
+          "eye": "normal",
+          "mouth": "smile"
+        }
+      ]
+    },
+    {
+      "id": "spore-spin",
+      "name": "Spore Spin",
+      "icon": "sparkles",
+      "description": "A slow cap-spin that shakes loose glitter spores.",
+      "fps": 5,
+      "loop": true,
+      "moveSpeed": 0,
+      "frames": [
+        {
+          "id": "spore-spin-1",
+          "dx": -2,
+          "dy": 0,
+          "leg": "left",
+          "eye": "happy",
+          "mouth": "cat",
+          "armL": "up",
+          "armR": "out",
+          "emote": "sparkle"
+        },
+        {
+          "id": "spore-spin-2",
+          "dx": 0,
+          "dy": -2,
+          "leg": "tuck",
+          "eye": "closed",
+          "mouth": "open",
+          "armL": "up",
+          "armR": "up",
+          "emote": "sparkle"
+        },
+        {
+          "id": "spore-spin-3",
+          "dx": 2,
+          "dy": 0,
+          "leg": "right",
+          "eye": "happy",
+          "mouth": "cat",
+          "armL": "out",
+          "armR": "up",
+          "emote": "sparkle"
+        },
+        {
+          "id": "spore-spin-4",
+          "dx": 0,
+          "dy": -2,
+          "leg": "tuck",
+          "eye": "wink",
+          "mouth": "open",
+          "armL": "up",
+          "armR": "up",
+          "emote": "spark"
+        }
+      ]
+    },
+    {
+      "id": "inky-wiggle",
+      "name": "Inky Wiggle",
+      "icon": "music",
+      "description": "All tentacles, all rhythm, zero conductor required.",
+      "fps": 7,
+      "loop": true,
+      "moveSpeed": 0,
+      "frames": [
+        {
+          "id": "inky-wiggle-1",
+          "dx": -2,
+          "dy": 0,
+          "eye": "happy",
+          "mouth": "cat",
+          "emote": "note"
+        },
+        {
+          "id": "inky-wiggle-2",
+          "dx": 0,
+          "dy": -2,
+          "eye": "wink",
+          "mouth": "open",
+          "emote": "note"
+        },
+        {
+          "id": "inky-wiggle-3",
+          "dx": 2,
+          "dy": 0,
+          "eye": "happy",
+          "mouth": "cat",
+          "emote": "note"
+        },
+        {
+          "id": "inky-wiggle-4",
+          "dx": 0,
+          "dy": -2,
+          "eye": "closed",
+          "mouth": "open",
+          "emote": "sparkle"
+        },
+        {
+          "id": "inky-wiggle-5",
+          "dx": 0,
+          "dy": 0,
+          "eye": "happy",
+          "mouth": "smile",
+          "emote": "hearts"
+        }
+      ]
+    },
+    {
+      "id": "star-prance",
+      "name": "Star Prance",
+      "icon": "star",
+      "description": "A prance, a twirl and a glitter landing.",
+      "fps": 6,
+      "loop": true,
+      "moveSpeed": 12,
+      "frames": [
+        {
+          "id": "star-prance-1",
+          "dy": 0,
+          "leg": "left",
+          "eye": "happy",
+          "mouth": "smile",
+          "armL": "out",
+          "armR": "down",
+          "emote": "sparkle"
+        },
+        {
+          "id": "star-prance-2",
+          "dy": -3,
+          "leg": "tuck",
+          "eye": "happy",
+          "mouth": "open",
+          "armL": "up",
+          "armR": "up",
+          "emote": "sparkle"
+        },
+        {
+          "id": "star-prance-3",
+          "dy": -1,
+          "dx": 1,
+          "leg": "right",
+          "eye": "wink",
+          "mouth": "cat",
+          "armL": "up",
+          "armR": "out",
+          "emote": "spark"
+        },
+        {
+          "id": "star-prance-4",
+          "dy": -3,
+          "leg": "tuck",
+          "eye": "wide",
+          "mouth": "open",
+          "armL": "up",
+          "armR": "up",
+          "emote": "sparkle"
+        },
+        {
+          "id": "star-prance-5",
+          "dy": 0,
+          "leg": "stand",
+          "eye": "happy",
+          "mouth": "smile"
+        }
+      ]
+    },
+    {
+      "id": "shell-spin",
+      "name": "Shell Spin",
+      "icon": "star",
+      "description": "A turtle-speed spin in its own portable house.",
+      "fps": 4,
+      "loop": true,
+      "moveSpeed": 0,
+      "frames": [
+        {
+          "id": "shell-spin-1",
+          "dx": -2,
+          "dy": 0,
+          "leg": "left",
+          "eye": "normal",
+          "mouth": "smile"
+        },
+        {
+          "id": "shell-spin-2",
+          "dx": 0,
+          "dy": -1,
+          "leg": "tuck",
+          "eye": "happy",
+          "mouth": "open",
+          "emote": "sparkle"
+        },
+        {
+          "id": "shell-spin-3",
+          "dx": 2,
+          "dy": 0,
+          "leg": "right",
+          "eye": "wink",
+          "mouth": "cat"
+        },
+        {
+          "id": "shell-spin-4",
+          "dx": 0,
+          "dy": -1,
+          "leg": "tuck",
+          "eye": "closed",
+          "mouth": "open",
+          "emote": "sparkle"
+        },
+        {
+          "id": "shell-spin-5",
+          "dx": 0,
+          "dy": 1,
+          "leg": "sit",
+          "eye": "happy",
+          "mouth": "smile"
+        }
+      ]
+    },
+    {
+      "id": "swoop",
+      "name": "Swoop",
+      "icon": "zap",
+      "description": "Down-swoop, loop-the-moon, and a velvet landing.",
+      "fps": 7,
+      "loop": true,
+      "moveSpeed": 8,
+      "frames": [
+        {
+          "id": "swoop-1",
+          "dy": 1,
+          "leg": "stand",
+          "eye": "wide",
+          "mouth": "open",
+          "emote": "sparkle"
+        },
+        {
+          "id": "swoop-2",
+          "dy": -4,
+          "leg": "tuck",
+          "eye": "happy",
+          "mouth": "open",
+          "armL": "up",
+          "armR": "up"
+        },
+        {
+          "id": "swoop-3",
+          "dy": -5,
+          "leg": "tuck",
+          "eye": "happy",
+          "mouth": "cat",
+          "emote": "sparkle"
+        },
+        {
+          "id": "swoop-4",
+          "dy": -1,
+          "leg": "tuck",
+          "eye": "wink",
+          "mouth": "open"
+        },
+        {
+          "id": "swoop-5",
+          "dy": 0,
+          "leg": "stand",
+          "eye": "happy",
+          "mouth": "smile",
+          "emote": "hearts"
+        }
+      ]
+    }
+  ]
+}

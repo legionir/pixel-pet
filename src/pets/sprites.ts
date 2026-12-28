@@ -757,15 +757,16 @@ function drawFace(
   eyeStyle: EyeStyle,
   mouthStyle: MouthStyle,
   blink: boolean,
+  look?: { dx: number; dy: number },
 ) {
   const meta = SPECIES_META[species];
   const visor = meta.visor;
   const darkEyes = species === 'panda';
   const fg = visor ? 'L' : darkEyes ? 'W' : 'E';
   const notch = visor ? 'S' : darkEyes ? 'E' : 'W';
-  const c0 = meta.eyeC0;
+  const c0 = meta.eyeC0 + (look?.dx ?? 0);
   const c1 = c0 + 1;
-  const ey = meta.eyeY;
+  const ey = meta.eyeY + (look?.dy ?? 0);
   const sym = (x: number, y: number, tok: string) => local.symSet(x, y, tok);
 
   const effEye = blink && (eyeStyle === 'normal' || eyeStyle === 'wide') ? 'closed' : eyeStyle;
@@ -1259,6 +1260,8 @@ export interface RenderOptions {
   blink?: boolean;
   skipPixelEdits?: boolean;
   skipFrameOverrides?: boolean;
+  /** Shift the eyes (and blush) by these pixels — used for Codex v2 look-direction frames. */
+  eyeLook?: { dx: number; dy: number };
 }
 
 export function renderPetBuffer(
@@ -1279,7 +1282,7 @@ export function renderPetBuffer(
 
   const local = buildSpeciesLocal(species, earMood, leg, armL, armR, tick);
   if (CUSTOM_SPECIES.get(species)?.face !== false) {
-    drawFace(local, species, frame.eye ?? 'normal', frame.mouth ?? meta.defaultMouth, opts.blink ?? false);
+    drawFace(local, species, frame.eye ?? 'normal', frame.mouth ?? meta.defaultMouth, opts.blink ?? false, opts.eyeLook);
   }
 
   if (frame.prop === 'hammer') drawHardHat(local);

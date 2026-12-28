@@ -369,22 +369,19 @@ export function ActionLab({
             ))}
           </div>
 
-          {/* Model selector */}
+          {/* Model selector — a dropdown, so 70+ pets don't stretch the page sideways */}
           <div className="flex items-center gap-1.5 rounded-xl border-2 border-ink bg-card px-2.5 py-1 shadow-[2px_2px_0_#2A2433]">
-            <span className="text-xs font-bold text-ink-soft mr-1">Preview model:</span>
-            {pets.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => {
-                  onSelectPet(p.id);
-                  playSfx('click');
-                }}
-                className={`rounded-lg px-2 py-0.5 font-pixel text-sm font-bold transition ${p.id === modelPet.id ? 'bg-pinky text-ink' : 'hover:bg-paper text-ink-soft'}`}
-              >
-                {p.name}
-              </button>
-            ))}
+            <span className="text-xs font-bold text-ink-soft whitespace-nowrap">Preview model:</span>
+            <select
+              aria-label="Preview model pet"
+              value={modelPet.id}
+              onChange={(e) => { onSelectPet(e.target.value); playSfx('click'); }}
+              className="max-w-[180px] rounded-lg border-2 border-ink bg-white px-2 py-1 text-sm font-bold"
+            >
+              {pets.map((p) => (
+                <option key={p.id} value={p.id}>{p.name}</option>
+              ))}
+            </select>
           </div>
         </div>
 
@@ -565,21 +562,16 @@ export function ActionLab({
               {/* Model picker */}
               <div>
                 <div className="text-xs font-bold text-ink-soft mb-1.5">Test how it looks on each species:</div>
-                <div className="flex items-center gap-1 rounded-xl border-2 border-ink bg-paper p-1 justify-between">
+                <select
+                  aria-label="Test model pet"
+                  value={modelPet.id}
+                  onChange={(e) => { onSelectPet(e.target.value); playSfx('click'); }}
+                  className="w-full rounded-xl border-2 border-ink bg-white px-2.5 py-2 text-sm font-bold shadow-[2px_2px_0_#2A2433]"
+                >
                   {pets.map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => {
-                        onSelectPet(p.id);
-                        playSfx('click');
-                      }}
-                      className={`flex-1 rounded-lg py-1 font-pixel text-xs font-bold transition ${p.id === modelPet.id ? 'bg-pinky text-ink' : 'hover:bg-white'}`}
-                    >
-                      {p.name}
-                    </button>
+                    <option key={p.id} value={p.id}>{p.name} — {p.title}</option>
                   ))}
-                </div>
+                </select>
               </div>
 
               {/* FPS */}

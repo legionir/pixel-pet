@@ -1,7 +1,6 @@
 {
-  "name": "pixel-pet",
-  "private": true,
-  "version": "2.1.0",
+  "name": "@legionir/pixel-pet",
+  "version": "2.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +8,9 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "build:lib": "vite build --config vite.lib.config.ts",
-    "build:all": "vite build && vite build --config vite.lib.config.ts && node scripts/copy-lib.mjs"
+    "build:all": "vite build && vite build --config vite.lib.config.ts && node scripts/copy-lib.mjs",
+    "build:types": "tsc -p tsconfig.lib.json",
+    "prepublishOnly": "npm run build:lib && npm run build:types"
   },
   "dependencies": {
     "clsx": "2.1.1",
@@ -33,6 +34,39 @@
   "module": "lib/pixel-pet.js",
   "files": [
     "lib",
-    "docs"
-  ]
+    "types"
+  ],
+  "description": "Animated pixel-pet engine and companions for web apps and Codex desktop \u2014 framework-free ESM/UMD bundles, a <pixel-pet> web component, sprite-sheet/atlas exports and a shareable pack JSON format.",
+  "license": "MIT",
+  "author": "legionir",
+  "homepage": "https://legionir.github.io/pixel-pet/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/legionir/pixel-pet.git"
+  },
+  "bugs": {
+    "url": "https://github.com/legionir/pixel-pet/issues"
+  },
+  "keywords": [
+    "pixel-pet",
+    "sprite",
+    "pixel-art",
+    "codex",
+    "desktop-pet",
+    "web-component",
+    "animation",
+    "companion"
+  ],
+  "types": "types/lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/lib/index.d.ts",
+      "import": "./lib/pixel-pet.js",
+      "require": "./lib/pixel-pet.umd.js",
+      "default": "./lib/pixel-pet.js"
+    },
+    "./pixel-pet.js": "./lib/pixel-pet.js",
+    "./pixel-pet.umd.js": "./lib/pixel-pet.umd.js",
+    "./package.json": "./package.json"
+  }
 }

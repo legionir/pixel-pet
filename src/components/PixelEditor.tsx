@@ -11,10 +11,12 @@ interface BrushToken {
 export const BRUSH_TOKENS: BrushToken[] = [
   { token: 'B', label: 'Body' },
   { token: 'D', label: 'Shade' },
+  { token: 'H', label: 'Highlight' },
   { token: 'L', label: 'Belly' },
   { token: 'A', label: 'Accent' },
   { token: 'C', label: 'Blush' },
   { token: 'O', label: 'Outline' },
+  { token: 'E', label: 'Eye ink' },
   { token: 'W', label: 'White' },
   { token: 'S', label: 'Screen' },
   { token: 'G', label: 'Metal' },
@@ -26,6 +28,14 @@ export const BRUSH_TOKENS: BrushToken[] = [
   { token: 'N', label: 'Wood' },
 ];
 
+export interface CanvasOverlay {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  stroke: string;
+}
+
 interface PixelEditorProps {
   palette: PetPalette;
   baseMatrix: (string | null)[][];
@@ -34,6 +44,7 @@ interface PixelEditorProps {
   title?: string;
   hint?: string;
   compact?: boolean;
+  overlays?: CanvasOverlay[];
 }
 
 export function PixelEditor({
@@ -44,6 +55,7 @@ export function PixelEditor({
   title,
   hint,
   compact = false,
+  overlays,
 }: PixelEditorProps) {
   const [tool, setTool] = useState<'brush' | 'eraser' | 'fill' | 'picker'>('brush');
   const [tok, setTok] = useState<string>('A');
@@ -233,6 +245,20 @@ export function PixelEditor({
                 }),
               )}
               {showGrid && <path d={gridPath} stroke="rgba(42,36,51,0.10)" strokeWidth={0.06} />}
+              {overlays?.map((o, i) => (
+                <rect
+                  key={i}
+                  x={o.x}
+                  y={o.y}
+                  width={o.w}
+                  height={o.h}
+                  fill="none"
+                  stroke={o.stroke}
+                  strokeWidth={0.22}
+                  strokeDasharray="0.55 0.35"
+                  pointerEvents="none"
+                />
+              ))}
               {hoverCell && (
                 <g>
                   <rect x={hoverCell[0]} y={hoverCell[1]} width={1} height={1} fill="rgba(255,212,59,0.55)" stroke="#2A2433" strokeWidth={0.12} />

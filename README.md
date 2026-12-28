@@ -34,6 +34,8 @@ The engine is also published as a framework-free bundle, so you (or an AI agent)
 | CDN mirror | https://cdn.jsdelivr.net/gh/legionir/pixel-pet@main/lib/pixel-pet.umd.js |
 | Playground (paste a pack, preview all pets) | https://legionir.github.io/pixel-pet/examples/playground.html |
 | Example pack (frog species + pet + action) | [`examples/frog-pack.json`](examples/frog-pack.json) |
+| Ten new pets pack (dragon, fox, owl, penguin, axolotl, mushroom, octopus, unicorn, turtle, bat — 10 custom species + 10 signature actions) | [`examples/ten-new-pets-pack.json`](examples/ten-new-pets-pack.json) |
+| From-zips pack (60 characters merged from the six uploaded zip packs, ids prefixed `z1-`–`z6-`; auto-loaded into the app roster & gallery) | [`examples/from-zips-pack.json`](examples/from-zips-pack.json) |
 
 ```html
 <div id="pet"></div>
@@ -43,15 +45,47 @@ The engine is also published as a framework-free bundle, so you (or an AI agent)
 </script>
 ```
 
+Or drop a pet into any page as a web component (auto-registered when the bundle loads):
+
+```html
+<script src="https://legionir.github.io/pixel-pet/lib/pixel-pet.umd.js"></script>
+<pixel-pet pet="biscuit" action="dance" size="160"></pixel-pet>
+<pixel-pet pet="ember" action="happy" src="./my-pack.json" static frame="2"></pixel-pet>
+```
+
+Attributes: `pet`, `action`, `size`, `facing="-1"`, `shadow="false"`, `static`, `frame`, `src` (pack JSON URL, loaded with `loadPack`). From JS you can also call `PixelPet.definePixelPetElement()` explicitly, or `import { definePixelPetElement } from '@legionir/pixel-pet'`.
+
 Import a pack into the app with **Code / Export → Import .json Pack** or **paste JSON**. Rebuild the bundle with `npm run build:lib` (`npm run build:all` builds app + bundle + docs into `dist/`).
 
 ## Using it
 
-- **Habitat** – click a pet to boop it, click the floor to send the selected pet there, or steer with ← → / A D. *Snack* drops a treat, *Play* and *Nap* fix needs, *Party!* gets everyone dancing. Toggle *Personality AI* to let pets decide for themselves.
-- **Gallery** – every pet side by side. Pick an action per pet or for everyone at once.
-- **Customize** – 1‑click color themes, accessories, personality sliders and a pixel paint editor.
+- **Habitat** – the room. Click a pet to boop it, click the floor to send the selected pet there, or steer with ← → / A D. *Snack* drops a treat, *Play* and *Nap* fix needs, *Party!* gets everyone dancing. Toggle *Personality AI* to let pets decide for themselves. The room starts empty: use the room picker below the stage (or the house button on any pet/profile) to invite characters in or move them out (persisted).
+- **Pets** – every pet side by side. Click a pet to open its full profile: details, stats, palette, species art, every action with live preview, frame strip and PNG downloads (sprite sheet + portrait); from there jump into Customize, the Action Lab or the room.
+- **Studio** – paint a brand-new 24×24 character from scratch (body art + face paint over the auto face, eye position/spacing presets, limbs, mouth style, palette, stats) and save it straight into the roster.
+- **Customize** – part of the pet profile flow (open it from a pet's profile): 1‑click color themes, accessories, personality sliders and a pixel paint editor.
 - **Action Lab** – remix or create actions frame by frame (eyes, mouth, arms, legs, props, emotes, hand‑painted pixels) and export PNG sprite sheets.
 - **Code / Export** – export/import JSON packs of pets and custom actions.
+
+## Codex desktop pets
+
+Any pet can be installed in the **Codex desktop app** as a custom companion:
+
+1. Open the pet's profile (Pets page → click a pet) — or save one in the Studio — and press **Codex pack**.
+2. Unzip `<pet-id>-codex-pet.zip` anywhere and copy the `<pet-id>` folder into your Codex pets directory (`~/.codex/pets/` on macOS/Linux, `%USERPROFILE%\.codex\pets\` on Windows; `$CODEX_HOME/pets/` if configured) so `pet.json` and `spritesheet.webp` sit directly inside it.
+3. In Codex open **Settings → Pets**, press Refresh if needed, select the pet and wake it with `/pet`.
+
+The pack uses the Codex v2 atlas contract: transparent `spritesheet.webp`, 1536×2288 (8×11 cells of 192×208), rows = idle · running-right · running-left · waving · jumping · failed · waiting · running · review · 16 look directions (clockwise from up, row 0 col 6 = neutral frame), mapped from this engine's actions (idle/run mirrored/wave/happy/sad/sleep/typing/think) with eyes shifted per direction.
+
+## Publishing to npm (maintainer, not yet published)
+
+The package is prepared as `@legionir/pixel-pet` (the unscoped name `pixel-pet` is taken on npm; publishing the scope needs an npm account/org named `legionir` — rename the `name` field in `package.json` if yours differs):
+
+```bash
+npm run build:lib     # ESM + UMD bundles into lib/
+npm run build:types   # .d.ts into types/
+npm pack --dry-run    # preview the tarball (12 files, ~51 kB)
+npm publish --access public   # rebuilds via prepublishOnly first
+```
 
 ## Customizing in code (everything is data)
 
