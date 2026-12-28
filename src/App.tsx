@@ -12,6 +12,7 @@ import { CodeModal } from './components/CodeModal';
 import { Guide } from './components/Guide';
 import { CharacterStudio } from './components/CharacterStudio';
 import { RoomPicker } from './components/RoomPicker';
+import { PetPlayground } from './components/PetPlayground';
 import zipPackRaw from '../examples/from-zips-pack.json';
 import { PixelHeart } from './components/uiBits';
 import { playSfx, setSoundMuted } from './utils/sound';
@@ -422,13 +423,30 @@ export default function App() {
               onSelectPet={setSelectedPetId}
               scene={scene}
               onSceneChange={setScene}
-              bond={bond}
               onBondChange={handleBondChange}
               command={habitatCommand}
-              onEditSelected={() => setView('customize')}
             />
             <div className="mt-6">
-              <RoomPicker pets={pets} allActions={allActions} roomIds={habitatIdSet} onToggleRoom={toggleHabitat} onSetRoom={setHabitatIds} />
+              <RoomPicker
+                pets={pets}
+                allActions={allActions}
+                roomIds={habitatIdSet}
+                onToggleRoom={toggleHabitat}
+                onSetRoom={setHabitatIds}
+                onCustomize={(id) => {
+                  setSelectedPetId(id);
+                  setView('customize');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                onMakeAction={(id) => {
+                  setSelectedPetId(id);
+                  setView('actions');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            </div>
+            <div className="mt-6">
+              <PetPlayground pets={pets} roomIds={habitatIdSet} allActions={allActions} />
             </div>
           </>
           )}

@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Heart, Cookie, Sparkles, Sun, Moon, Flower2, Gamepad2, Palette, Bot, Hand, Wand2, BedDouble, Keyboard } from 'lucide-react';
+import { Cookie, Sparkles, Sun, Moon, Flower2, Gamepad2, Bot, Wand2 } from 'lucide-react';
 import type { ActionDef, PetNeeds, PetSpec, SceneId } from '../pets/types';
-import { chooseAutonomousAction, describeCurrentAction, quoteFor } from '../pets/pets';
-import { applyNeedDelta, BOOP_BONUS, defaultNeeds, moodLabel, sanitizeNeeds, tickNeeds, TREAT_BONUS, urgentNeed } from '../pets/needs';
+import { chooseAutonomousAction, quoteFor } from '../pets/pets';
+import { applyNeedDelta, BOOP_BONUS, defaultNeeds, sanitizeNeeds, tickNeeds, TREAT_BONUS, urgentNeed } from '../pets/needs';
 import { PetSprite } from './PetSprite';
 import { SceneBackground, SCENE_INFO } from './Scenes';
-import { PixelHeart, StatMeter } from './uiBits';
+import { PixelHeart } from './uiBits';
 import { playActionSfx, playSfx } from '../utils/sound';
 
 export interface HabitatCommand {
@@ -22,10 +22,8 @@ interface HabitatProps {
   onSelectPet: (id: string) => void;
   scene: SceneId;
   onSceneChange: (s: SceneId) => void;
-  bond: Record<string, number>;
   onBondChange: (id: string, delta: number) => void;
   command: HabitatCommand | null;
-  onEditSelected: () => void;
 }
 
 interface SimPet {
@@ -104,14 +102,11 @@ export function Habitat({
   onSelectPet,
   scene,
   onSceneChange,
-  bond,
   onBondChange,
   command,
-  onEditSelected,
 }: HabitatProps) {
   const [simPets, setSimPets] = useState<SimPet[]>(() => buildInitialSim(pets));
   const [autoMode, setAutoMode] = useState(true);
-  const [targetAll, setTargetAll] = useState(false);
   const [treats, setTreats] = useState<Treat[]>([]);
   const [effects, setEffects] = useState<FloatFx[]>([]);
   const [clickMark, setClickMark] = useState<{ id: number; x: number } | null>(null);
@@ -495,7 +490,7 @@ export function Habitat({
           <div className="relative rounded-2xl border-2 border-ink bg-[#FFFDF8]/95 px-6 py-5 text-center shadow-[4px_4px_0_#2A2433]">
             <p className="font-pixel text-2xl font-bold">🎈 The room is empty… for now!</p>
             <p className="mx-auto mt-2 max-w-md text-sm font-semibold leading-relaxed text-ink-soft">
-              Click any character in the room picker below and they'll move in instantly. Click again any time to move them out.
+              Click any character below to open their profile — or tap “Add to room” and they'll move in instantly.
             </p>
           </div>
         </div>
@@ -503,11 +498,6 @@ export function Habitat({
     );
   }
 
-  const selectedPet = pets.find((p) => p.id === selectedPetId) ?? pets[0];
-  const selectedSim = simPets.find((s) => s.id === selectedPet.id) ?? simPets[0];
-  const selNeeds = needs[selectedPet.id] ?? defaultNeeds(selectedPet);
-  const selMood = moodLabel(selNeeds);
-  const currentSelectedAction = actionMap[selectedSim?.actionId ?? 'idle'] ?? allActions[0];
   const isNight = scene === 'night';
   const shadowColor = isNight ? 'rgba(10,8,25,0.5)' : 'rgba(42,36,51,0.18)';
 
@@ -523,7 +513,7 @@ export function Habitat({
             </span>
             <div>
               <h2 className="font-pixel text-xl font-bold leading-none">Live Pet Habitat</h2>
-              <p className="text-xs text-ink-soft mt-0.5">Click a pet to boop · Click the floor to send {pets.find((p) => p.id === selectedPetId)?.name ?? 'your pet'} there!</p>
+              <p className="text-xs text-ink-soft mt-0.5">Click a pet to boop · Click the floor to send {pets.find((p) => p.id === selectedPetId)?.name ?? 'your pet'} there · Profiles open from the picker below</p>
             </div>
           </div>
 
@@ -550,6 +540,23 @@ export function Habitat({
                 );
               })}
             </div>
+
+            <button
+              type="button"
+              onClick={dropSnack}
+              className="pixel-btn px-3 py-1.5 text-xs font-bold bg-[#FFF3C4]"
+              title="Drop a snack for the selected pet"
+            >
+              <Cookie size={14} /> Snack
+            </button>
+            <button
+              type="button"
+              onClick={partyAll}
+              className="pixel-btn px-3 py-1.5 text-xs font-bold bg-[#D9FBF3]"
+              title="Everyone dances!"
+            >
+              <Sparkles size={14} /> Party!
+            </button>
 
             {/* Auto AI toggle */}
             <button
@@ -699,169 +706,6 @@ export function Habitat({
         </div>
       </div>
 
-      {/* Control Deck below stage */}
-      <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-5 items-start">
-        {/* Selected Pet Spotlight */}
-        <div className="pixel-card p-4 space-y-4">
-          <div className="flex items-start gap-3">
-            <div className="rounded-xl border-2 border-ink bg-paper flex items-center justify-center overflow-hidden shrink-0" style={{ width: 84, height: 90 }}>
-              <PetSprite pet={selectedPet} action={currentSelectedAction} size={70} showShadow={false} />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="font-pixel text-2xl font-bold leading-none">{selectedPet.name}</h3>
-                <span className="rounded-md border border-ink bg-butter/60 px-1.5 py-0.5 text-[10px] font-bold">{selectedPet.title}</span>
-              </div>
-              <p className="mt-1 text-xs font-semibold text-ink-soft">
-                {currentSelectedAction.category === 'builtin'
-                  ? describeCurrentAction(selectedSim?.actionId ?? 'idle')
-                  : `Doing ${currentSelectedAction.name}!`}
-              </p>
-              <div className="mt-2 flex items-center gap-1.5">
-                <PixelHeart size={16} />
-                <span className="text-xs font-bold">Bond Lv. {bond[selectedPet.id] ?? 0}</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    playSfx('click');
-                    onEditSelected();
-                  }}
-                  className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-ink underline decoration-pinky decoration-2 underline-offset-2 hover:text-pinky"
-                >
-                  <Palette size={12} /> Customize
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <p className="text-xs leading-relaxed text-ink-soft bg-paper rounded-lg p-2.5 border border-ink/15">{selectedPet.bio}</p>
-
-          <div className="flex flex-wrap gap-1.5">
-            {selectedPet.traits.map((t) => (
-              <span key={t} className="rounded-full border border-ink/40 bg-white px-2 py-0.5 text-[11px] font-semibold text-ink">
-                {t}
-              </span>
-            ))}
-          </div>
-
-          {/* Mini personality stats */}
-          <div className="grid grid-cols-2 gap-x-5 gap-y-3 rounded-xl border-2 border-ink/15 bg-paper/70 p-3">
-            <StatMeter compact label="Energy" value={selectedPet.stats.energy} color="#FF8A5B" />
-            <StatMeter compact label="Focus" value={selectedPet.stats.focus} color="#5B8DEF" />
-            <StatMeter compact label="Chaos" value={selectedPet.stats.chaos} color="#B794F6" />
-            <StatMeter compact label="Charm" value={selectedPet.stats.charm} color="#FF6B93" />
-          </div>
-
-          {/* Needs (Tamagotchi mode) */}
-          <div className="rounded-xl border-2 border-ink bg-[#FFFDF8] p-3 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="font-pixel text-base font-bold leading-none">Needs</span>
-              <span className="rounded-md border-2 border-ink bg-butter px-2 py-0.5 text-[11px] font-bold">
-                {selMood.emoji} {selMood.label}
-              </span>
-            </div>
-            <StatMeter compact label="Fullness" value={Math.round(selNeeds.fullness)} color={selNeeds.fullness < 25 ? '#FF5D73' : '#FF8A3D'} />
-            <StatMeter compact label="Energy" value={Math.round(selNeeds.energy)} color={selNeeds.energy < 25 ? '#FF5D73' : '#52C77A'} />
-            <StatMeter compact label="Joy" value={Math.round(selNeeds.joy)} color={selNeeds.joy < 25 ? '#FF5D73' : '#FF6B93'} />
-            <p className="text-[11px] leading-snug text-ink-soft">Needs drift while pets play. Snacks fill tummies, naps recharge, boops & play spark joy.</p>
-          </div>
-
-          {/* Quick interactions */}
-          <div className="grid grid-cols-3 gap-2.5">
-            <button type="button" onClick={() => boopPet(selectedPet.id)} className="pixel-btn flex-col py-2.5 px-1 gap-1 bg-[#FFE3EC]">
-              <Heart size={22} strokeWidth={2.5} className="text-[#FF3D7F]" />
-              <span className="font-pixel text-base font-bold">Boop</span>
-            </button>
-            <button type="button" onClick={dropSnack} className="pixel-btn flex-col py-2.5 px-1 gap-1 bg-[#FFF3C4]">
-              <Cookie size={22} strokeWidth={2.5} className="text-[#B97C4C]" />
-              <span className="font-pixel text-base font-bold">Snack</span>
-            </button>
-            <button type="button" onClick={() => commandPet('play', false)} className="pixel-btn flex-col py-2.5 px-1 gap-1 bg-[#E4F1FF]">
-              <Gamepad2 size={22} strokeWidth={2.5} className="text-[#3B7DD8]" />
-              <span className="font-pixel text-base font-bold">Play</span>
-            </button>
-            <button type="button" onClick={() => commandPet('sleep', false)} className="pixel-btn flex-col py-2.5 px-1 gap-1 bg-[#EEE6FF]">
-              <BedDouble size={22} strokeWidth={2.5} className="text-[#7C5CD6]" />
-              <span className="font-pixel text-base font-bold">Nap</span>
-            </button>
-            <button type="button" onClick={partyAll} className="col-span-2 pixel-btn flex-col py-2.5 px-1 gap-1 bg-[#D9FBF3]">
-              <Sparkles size={22} strokeWidth={2.5} className="text-[#0F9B8E]" />
-              <span className="font-pixel text-base font-bold">Party!</span>
-            </button>
-          </div>
-          <p className="hidden sm:flex items-center gap-1.5 text-[11px] text-ink-soft">
-            <Keyboard size={13} /> Tip: use ← → or A / D to steer {selectedPet.name}.
-          </p>
-        </div>
-
-        {/* Action Command Deck */}
-        <div className="pixel-card p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 className="font-pixel text-xl font-bold leading-tight">Action Command Pad</h3>
-              <p className="text-xs text-ink-soft">Trigger any built-in or custom action on the spot.</p>
-            </div>
-
-            <div className="flex items-center rounded-xl border-2 border-ink bg-paper p-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setTargetAll(false);
-                  playSfx('click');
-                }}
-                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${!targetAll ? 'bg-ink text-white' : 'text-ink hover:bg-white'}`}
-              >
-                Only {selectedPet.name}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setTargetAll(true);
-                  playSfx('click');
-                }}
-                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${targetAll ? 'bg-pinky text-ink' : 'text-ink hover:bg-white'}`}
-              >
-                All {pets.length} Pets!
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
-            {allActions.map((a) => {
-              const isCustom = a.category === 'custom';
-              return (
-                <button
-                  key={a.id}
-                  type="button"
-                  onClick={() => commandPet(a.id, targetAll)}
-                  title={`${a.name} — ${a.description}`}
-                  className={`relative flex flex-col items-center justify-between rounded-xl border-2 border-ink px-1 pt-1 pb-1.5 transition-all hover:-translate-y-0.5 active:translate-y-0.5 ${
-                    isCustom
-                      ? 'bg-[#FFF0D4] shadow-[3px_3px_0_#2A2433]'
-                      : 'bg-paper shadow-[2px_2px_0_#2A2433] hover:bg-[#FFF6E5]'
-                  }`}
-                >
-                  {isCustom && (
-                    <span className="absolute top-1 right-1 rounded bg-butter px-1 font-silk text-[8px] font-bold border border-ink leading-tight">NEW</span>
-                  )}
-                  <PetSprite pet={selectedPet} action={a} size={48} showShadow={false} />
-                  <span className="font-pixel text-sm font-bold leading-tight text-ink line-clamp-1 max-w-full truncate px-0.5">{a.name}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-paper px-3 py-2 text-xs text-ink-soft border border-ink/10">
-            <span className="flex items-center gap-1.5">
-              <Hand size={13} className="text-ink" />
-              {targetAll
-                ? `Every pet will perform this action together for ~8 seconds (or stroll if it moves)!`
-                : `${selectedPet.name} loves ${selectedPet.traits[0].toLowerCase()} vibes — pets return to personality instincts after ~8s.`}
-            </span>
-            <span className="font-semibold">{allActions.filter((a) => a.category === 'custom').length} custom action(s)</span>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
