@@ -142,8 +142,11 @@ npm run build:types
 
 ## Gravity and DOM platforms
 
-The Habitat tab includes **Try it: drag the pet onto the page**, with gravity,
-mouse/touch dragging, jumping, walking and ordinary DIVs as one-way platforms.
+The independent **Playground** page (`#/playground`) contains **Try it: drag the pet onto the page**,
+with adjustable gravity, mouse/touch flick-to-throw, wall/platform rebound, jumping,
+walking and ordinary DIVs as solid objects or one-way platforms. Center support prevents
+pets balancing on transparent sprite corners. All resting bodies share a contact baseline
+and world-facing direction respects each species’ source art.
 Use the same framework-free `createEnvironment(container, options)` API to attach
 an existing renderer; it supplies `addPet`, surface discovery, landing events,
 pause/resume and cleanup. Pet handles provide `walk`, `jump`, `moveTo`, `impulse`
@@ -152,3 +155,6 @@ and `getState`. `createPhysicsWorld` exposes the deterministic non-DOM layer.
 Try the [standalone HTML example](examples/environment.html) (serve the repository over HTTP).
 See [Environment integration](docs/ENVIRONMENTS.md) for a complete ready-to-use
 example, React/DOM ownership rules, units, lifecycle, and physics limitations.
+
+The separate **API** page (`#/api`) renders the [complete public API reference](docs/API.md),
+including every public method, configuration option, event, lifecycle rule, and examples.

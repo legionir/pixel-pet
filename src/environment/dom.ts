@@ -1,10 +1,16 @@
-import { createPhysicsWorld, type PhysicsBody, type PhysicsEvent, type PhysicsOptions, type BodyPatch } from './physics';
+import { estimateReleaseVelocity, validateThrow, type ThrowOptions, type MotionSample } from './velocity';
+import { createPhysicsWorld, type PhysicsBody, type PhysicsEvent, type PhysicsOptions, type BodyPatch, type PhysicsSettings } from './physics';
 
-export interface EnvironmentEvent extends PhysicsEvent { surface: HTMLElement | null }
+export interface EnvironmentEvent extends Omit<PhysicsEvent, 'type'> {
+  type: PhysicsEvent['type'] | 'grab' | 'release' | 'throw';
+  surface: HTMLElement | null;
+  body: PhysicsBody;
+}
 export interface EnvironmentOptions extends Omit<PhysicsOptions, 'width' | 'height'> {
   /** Scoped to the container. Call refresh() or wait one frame after DOM changes. */
   surfaces?: string | Iterable<HTMLElement>;
   autoStart?: boolean;
+  throwing?: Partial<ThrowOptions>;
   onEvent?: (event: EnvironmentEvent) => void;
 }
 export interface EnvironmentPetOptions {
@@ -26,7 +32,7 @@ export interface EnvironmentPet {
   destroy(): void;
 }
 
-/** DOM adapter for local, axis-aligned, one-way platforms (their top edges).
+/** DOM adapter for local axis-aligned solid DIVs or one-way platforms.
  * Pets must be direct children of a positioned container. No global handlers,
  * framework dependency, DOM reparenting, or ownership of animation players.
  */
@@ -39,6 +45,7 @@ export function createEnvironment(container: HTMLElement, options: EnvironmentOp
   let lastTime: number | null = null;
   let serial = 0;
   let source = typeof options.surfaces === 'string' || !options.surfaces ? options.surfaces ?? '[data-pet-surface]' : Array.from(options.surfaces);
+  let throwing = validateThrow(options.throwing ?? {});
   const pets = new Map<string, { element: HTMLElement; update?: EnvironmentPetOptions['onUpdate']; cleanup: () => void }>();
   const surfaceIds = new WeakMap<HTMLElement, string>();
   let surfaceElements = new Map<string, HTMLElement>();
@@ -84,7 +91,10 @@ export function createEnvironment(container: HTMLElement, options: EnvironmentOp
     refresh();
     const events = world.step(seconds);
     draw();
-    for (const event of events) options.onEvent?.({ ...event, surface: event.surfaceId ? surfaceElements.get(event.surfaceId) ?? null : null });
+    for (const event of events) {
+      const body = world.getBody(event.bodyId);
+      if (body) options.onEvent?.({ ...event, body, surface: event.surfaceId ? surfaceElements.get(event.surfaceId) ?? null : null });
+    }
     return events;
   };
   const tick = (time: number) => {
@@ -102,9 +112,13 @@ export function createEnvironment(container: HTMLElement, options: EnvironmentOp
     step,
     start,
     pause,
+    configure(patch: Partial<PhysicsSettings>) { assertLive(); world.configure(patch); },
+    getSettings() { return world.getSettings(); },
+    setThrowing(patch: Partial<ThrowOptions>) { assertLive(); throwing = validateThrow({ ...throwing, ...patch }); },
+    getThrowing() { return { ...throwing }; },
     setGravity(value: number) { assertLive(); world.setGravity(value); },
     setSurfaces(value: string | Iterable<HTMLElement>) { assertLive(); source = typeof value === 'string' ? value : Array.from(value); refresh(); },
-    getSurface(id: string) { return surfaceElements.get(id) ?? null; },
+    getSurface(id: string | null) { return id ? surfaceElements.get(id) ?? null : null; },
     addPet(element: HTMLElement, opts: EnvironmentPetOptions): EnvironmentPet {
       assertLive();
       if (element.parentElement !== container) throw new Error('Pet element must be a direct child of the environment container');
@@ -116,6 +130,17 @@ export function createEnvironment(container: HTMLElement, options: EnvironmentOp
       Object.assign(element.style, { position: 'absolute', left: '0', top: '0', width: `${b.width}px`, height: `${b.height}px`, touchAction: 'none', userSelect: 'none' });
       let pointer: number | null = null;
       let grab = { x: 0, y: 0 };
+      let samples: MotionSample[] = [];
+      const notify = (type: 'grab' | 'release' | 'throw') => {
+        const body = world.getBody(id);
+        if (!body) return;
+        options.onEvent?.({ type, bodyId: id, surfaceId: body.surfaceId, surface: body.surfaceId ? surfaceElements.get(body.surfaceId) ?? null : null, body });
+      };
+      const sample = (time: number) => {
+        const state = world.getBody(id)!;
+        samples.push({ x: state.x, y: state.y, time });
+        samples = samples.filter((p) => time - p.time <= 250);
+      };
       const patch = (value: BodyPatch) => { assertLive(); world.setBody(id, value); draw(); };
       const point = (e: PointerEvent) => {
         const g = geometry();
@@ -128,19 +153,27 @@ export function createEnvironment(container: HTMLElement, options: EnvironmentOp
         pointer = e.pointerId; grab = { x: p.x - state.x, y: p.y - state.y };
         try { element.setPointerCapture(pointer); } catch { /* synthetic events */ }
         patch({ dragging: true, vx: 0, vy: 0, walkSpeed: null });
+        samples = []; sample(e.timeStamp); notify('grab');
       };
       const move = (e: PointerEvent) => {
         if (e.pointerId !== pointer) return;
         e.preventDefault();
-        const p = point(e);
-        world.setBody(id, { x: p.x - grab.x, y: p.y - grab.y });
-        world.step(0); draw();
+        const batch = e.getCoalescedEvents?.() ?? [];
+        for (const event of batch.length ? batch : [e]) {
+          const p = point(event);
+          world.setBody(id, { x: p.x - grab.x, y: p.y - grab.y });
+          step(0); sample(event.timeStamp);
+        }
       };
       const up = (e: PointerEvent) => {
         if (e.pointerId !== pointer) return;
         const previous = pointer; pointer = null;
         try { element.releasePointerCapture(previous!); } catch { /* already released */ }
-        patch({ dragging: false, vx: 0, vy: 0 });
+        const velocity = e.type === 'pointerup' ? estimateReleaseVelocity(samples, e.timeStamp, throwing) : { vx: 0, vy: 0 };
+        patch({ dragging: false, ...velocity });
+        notify('release');
+        if (velocity.vx || velocity.vy) notify('throw');
+        samples = [];
       };
       if (opts.draggable !== false) {
         element.addEventListener('pointerdown', down);

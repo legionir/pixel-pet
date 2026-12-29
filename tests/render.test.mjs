@@ -16,7 +16,8 @@ test('canvas and SVG integrations use every authored frame, palette edits and lo
     const matrix = engine.renderPetMatrix(pet.species, pet.accessory, pet.pixelEdits, action.frames[frame], frame, frame);
     const expected = matrix.flatMap((row, y) => row.flatMap((token, x) => {
       const color = engine.resolveColor(token, map);
-      return color ? [[x, y, 1, 1, color]] : [];
+      const geometry = engine.spritePresentation(pet.species, 1);
+      return color ? [[geometry.flip ? 23 - x : x, y + geometry.groundOffsetY, 1, 1, color]] : [];
     }));
     assert.deepEqual(drawn, expected);
   }
@@ -83,4 +84,45 @@ test('library players and web components switch authored timing and frames with 
   } finally {
     dom.window.close();
   }
+});
+
+test('all catalog bodies have a stable standing baseline and source-aware world facing', () => {
+  for (const species of new Set(engine.listPets().map((p) => p.species))) {
+    const geometry = engine.getSpriteGeometry(species);
+    assert.equal(geometry.groundRow + geometry.groundOffsetY, 21, species);
+    if (!engine.SPECIES_META[species].floating) {
+      const idle = engine.resolveSpeciesAction(species, engine.getAction('idle'));
+      const neutral = { ...idle.frames[0], dx: 0, dy: 0, emote: 'none', prop: 'none' };
+      const matrix = engine.renderPetMatrix(species, 'none', undefined, neutral, 0, 0);
+      const renderedFoot = matrix.findLastIndex((row) => row.some(Boolean)) - 4;
+      assert.equal(renderedFoot + geometry.groundOffsetY, 21, `${species} visible pixels touch the common ground`);
+    }
+    assert.equal(engine.spritePresentation(species, 1).flip, geometry.nativeFacing === -1);
+    assert.equal(engine.spritePresentation(species, -1).flip, geometry.nativeFacing === 1);
+  }
+  for (const species of ['neko', 'mochi', 'kitty', 'tabby', 'critter-snail', 'critter-kiwi', 'critter-seahorse']) {
+    assert.equal(engine.spritePresentation(species, 1).flip, true, `${species} faces left in source art`);
+  }
+  for (const species of ['critter-hedgehog', 'critter-toucan', 'critter-flamingo']) {
+    assert.equal(engine.spritePresentation(species, 1).flip, false, `${species} faces right in source art`);
+  }
+  const byte = engine.renderSVG('byte', 'walk', 0, { facing: 1 });
+  assert.match(byte, /scale\(-1,1\)/, 'right-moving Byte mirrors its left-authored source');
+  assert.doesNotMatch(engine.renderSVG('byte', 'walk', 0, { facing: -1 }), /scale\(-1,1\)/);
+  engine.defineSpecies({ id: 'geometry-check', label: 'Geometry Check', art: ['.....BB.................'], limbs: 'none', autoOutline: false, face: false, nativeFacing: -1 });
+  assert.equal(engine.getSpriteGeometry('geometry-check').groundOffsetY, 21);
+  engine.defineSpecies({ id: 'geometry-check', label: 'Geometry Check', art: ['.....BB.................'], limbs: 'none', autoOutline: false, face: false, nativeFacing: 1, groundRow: 5 });
+  assert.equal(engine.getSpriteGeometry('geometry-check').groundOffsetY, 16, 'redefinition invalidates geometry cache');
+  assert.equal(engine.spritePresentation('geometry-check', 1).flip, false);
+  engine.removeSpecies('geometry-check');
+  assert.ok(engine.validateSpecies({ id: 'bad-facing', nativeFacing: 0 }).some((e) => e.includes('nativeFacing')));
+  assert.ok(engine.validateSpecies({ id: 'bad-ground', groundRow: NaN }).some((e) => e.includes('groundRow')));
+  assert.deepEqual(engine.validateSpecies(null), ['species must be an object']);
+});
+
+test('the dedicated API page documents every runtime export and individual environment methods', () => {
+  const reference = readFileSync(new URL('../docs/API.md', import.meta.url), 'utf8');
+  for (const name of Object.keys(engine)) assert.ok(reference.includes(name), `${name} is documented`);
+  const world = engine.createPhysicsWorld({ width: 100, height: 100 });
+  for (const name of Object.keys(world)) assert.ok(reference.includes(name), `world.${name} is documented`);
 });

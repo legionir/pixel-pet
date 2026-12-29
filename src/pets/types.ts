@@ -173,6 +173,10 @@ export type SceneId = 'lab' | 'night' | 'meadow' | 'arcade';
  * (unless face: false). Feet stand on y = 20, so the body usually spans y = 4..19.
  */
 export interface CustomSpeciesDef {
+  /** Direction of the unmirrored art. 1 = right/front (default), -1 = left. */
+  nativeFacing?: 1 | -1;
+  /** Optional standing contact row (inclusive). Auto-detected from resting body otherwise. */
+  groundRow?: number;
   id: string;
   label: string;
   /** Pixel art rows (24 chars). Tokens: B body, D shade, H highlight, L belly, A accent, C cheek,

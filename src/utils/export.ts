@@ -1,5 +1,5 @@
 import type { ActionDef, PetPack, PetSpec } from '../pets/types';
-import { getCustomSpecies, getSpeciesAnimationIds, resolveSpeciesAction, renderPetBuffer } from '../pets/sprites';
+import { getCustomSpecies, getSpeciesAnimationIds, resolveSpeciesAction, renderPetBuffer, spritePresentation } from '../pets/sprites';
 import { buildTokenMap, resolveColor } from '../pets/color';
 
 export function downloadBlob(blob: Blob, filename: string) {
@@ -27,6 +27,7 @@ export function exportSpriteSheetPNG(pet: PetSpec, action: ActionDef, scale = 8)
   ctx.imageSmoothingEnabled = false;
 
   const tokenMap = buildTokenMap(pet.palette);
+  const presentation = spritePresentation(pet.species, 1);
 
   frames.forEach((f, i) => {
     const buf = renderPetBuffer(pet.species, pet.accessory, pet.pixelEdits, f, i, i * 2, { blink: false });
@@ -37,7 +38,7 @@ export function exportSpriteSheetPNG(pet: PetSpec, action: ActionDef, scale = 8)
         const col = resolveColor(t, tokenMap);
         if (!col) continue;
         ctx.fillStyle = col;
-        ctx.fillRect((i * 24 + x) * scale, (y + 4) * scale, scale, scale);
+        ctx.fillRect((i * 24 + (presentation.flip ? 23 - x : x)) * scale, (y + 4 + presentation.groundOffsetY) * scale, scale, scale);
       }
     }
   });
@@ -62,6 +63,7 @@ export function exportPortraitPNG(pet: PetSpec, action: ActionDef, scale = 12) {
   if (!ctx) return;
   ctx.imageSmoothingEnabled = false;
   const tokenMap = buildTokenMap(pet.palette);
+  const presentation = spritePresentation(pet.species, 1);
   const buf = renderPetBuffer(pet.species, pet.accessory, pet.pixelEdits, f, 0, 0, { blink: false });
   for (let y = -4; y <= 22; y++) {
     for (let x = 0; x < 24; x++) {
@@ -70,7 +72,7 @@ export function exportPortraitPNG(pet: PetSpec, action: ActionDef, scale = 12) {
       const col = resolveColor(t, tokenMap);
       if (!col) continue;
       ctx.fillStyle = col;
-      ctx.fillRect(x * scale, (y + 4) * scale, scale, scale);
+      ctx.fillRect((presentation.flip ? 23 - x : x) * scale, (y + 4 + presentation.groundOffsetY) * scale, scale, scale);
     }
   }
   canvas.toBlob((blob) => {

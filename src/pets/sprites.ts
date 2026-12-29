@@ -336,8 +336,10 @@ const ART_TOKENS = new Set('BDHLACOWSGgYyRrTPFNE'.split(''));
 
 /** Validate a custom species. Returns a list of problems (empty = valid). */
 export function validateSpecies(def: Partial<CustomSpeciesDef>): string[] {
-  const errs: string[] = [];
   if (!def || typeof def !== 'object') return ['species must be an object'];
+  const errs: string[] = [];
+  if (def.nativeFacing !== undefined && def.nativeFacing !== 1 && def.nativeFacing !== -1) errs.push('nativeFacing must be 1 or -1');
+  if (def.groundRow !== undefined && (!Number.isInteger(def.groundRow) || def.groundRow < -4 || def.groundRow > 23)) errs.push('groundRow must be an integer from -4 to 23');
   if (!def.id || typeof def.id !== 'string' || !/^[a-z0-9_-]{2,32}$/.test(def.id)) errs.push('id must be 2-32 chars of a-z 0-9 _ -');
   if (def.id && BUILTIN_SPECIES.includes(def.id)) errs.push(`id "${def.id}" is a built-in species`);
   const check = (rows: unknown, name: string) => {
@@ -479,6 +481,7 @@ function buildPixelArtLocal(art: PixelArtFrame): PixelBuffer {
 export function defineSpecies(def: CustomSpeciesDef): CustomSpeciesDef {
   const errs = validateSpecies(def);
   if (errs.length) throw new Error(`Invalid species: ${errs.join('; ')}`);
+  geometryCache.delete(def.id);
   const clean: CustomSpeciesDef = { ...def, label: def.label || def.id };
   CUSTOM_SPECIES.set(def.id, clean);
   SPECIES_META[def.id] = {
@@ -499,6 +502,7 @@ export function getCustomSpecies(): CustomSpeciesDef[] {
 }
 
 export function removeSpecies(id: string) {
+  geometryCache.delete(id);
   if (CUSTOM_SPECIES.delete(id)) delete SPECIES_META[id];
 }
 
@@ -1516,6 +1520,36 @@ export function renderPetBuffer(
 
   if (!opts.skipFrameOverrides && frame.overrides) out.applyOverrides(frame.overrides);
   return out;
+}
+
+/** Direction audit: these source bodies face left; all other catalog bodies face right
+ * or front. Imported definitions can override nativeFacing without changing their art. */
+const LEFT_FACING = new Set(['mochi', 'neko', 'tabby', 'kitty', 'lop', 'fox', 'foxette',
+  'critter-snail', 'critter-kiwi', 'critter-seahorse']);
+const geometryCache = new Map<string, { groundOffsetY: number; nativeFacing: 1 | -1; groundRow: number }>();
+/** Presentation metadata; raw authored matrices and editor/export source art stay unchanged. */
+export function getSpriteGeometry(species: PetSpecies) {
+  species = resolveSpecies(species);
+  let geometry = geometryCache.get(species);
+  if (!geometry) {
+    const definition = CUSTOM_SPECIES.get(species);
+    const idle = definition?.pixelArt;
+    // Measure the same fitted, outlined resting body that the renderer actually draws.
+    // Raw local art can exceed the viewBox and be nudged/resampled during composition.
+    const reference = renderPetBuffer(species, 'none', undefined, { id: 'geometry-reference',
+      eye: 'normal', leg: 'stand', ...(idle ? { sprite: { rows: idle.animations.idle.frames[0], palette: idle.palette, paletteSlots: idle.paletteSlots } } : {}) }, 0, 0);
+    const hover = SPECIES_META[species].hoverBase + (species === 'bloop' ? -1 : 0);
+    const groundRow = definition?.groundRow ?? (pixelBounds(reference)?.maxY ?? 21) - hover;
+    geometry = { groundRow, groundOffsetY: 21 - groundRow,
+      nativeFacing: definition?.nativeFacing ?? (LEFT_FACING.has(species) ? -1 : 1) };
+    geometryCache.set(species, geometry);
+  }
+  return { ...geometry };
+}
+/** facing is a world direction, not an instruction to blindly mirror every species. */
+export function spritePresentation(species: PetSpecies, facing: 1 | -1 = 1) {
+  const geometry = getSpriteGeometry(species);
+  return { ...geometry, flip: facing !== geometry.nativeFacing };
 }
 
 export function renderPetMatrix(

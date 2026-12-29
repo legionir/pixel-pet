@@ -159,6 +159,45 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
       assert.ok(container.querySelector('.gallery-code-guide').textContent.includes('Tune the needs'));
     });
 
+    await t.test('PNG and Codex exports preserve the shared visible baseline and world-facing directions', async () => {
+      const { buildCodexAtlas } = await server.ssrLoadModule('/src/utils/codexExport.ts');
+      const { exportSpriteSheetPNG } = await server.ssrLoadModule('/src/utils/export.ts');
+      const sprites = await server.ssrLoadModule('/src/pets/sprites.ts');
+      const { buildTokenMap, resolveColor } = await server.ssrLoadModule('/src/pets/color.ts');
+      const { BUILTIN_ACTIONS } = await server.ssrLoadModule('/src/pets/actions.ts');
+      const prototype = dom.window.HTMLCanvasElement.prototype;
+      const oldContext = prototype.getContext, oldBlob = prototype.toBlob;
+      let drawn = [];
+      const context = { fillStyle: '', fillRect(x,y,w,h) { drawn.push([x,y,w,h,this.fillStyle]); } };
+      prototype.getContext = () => context;
+      prototype.toBlob = (callback, type) => callback(new Blob(['image'], { type }));
+      const normalize = (pixels) => pixels.map((p) => JSON.stringify(p)).sort();
+      const expected = (pet, actionId, facing, scale, ox, oy) => {
+        const selectedId = actionId === 'run' ? ['run','walk'].find((id) => sprites.getSpeciesActionInfo(pet.species, BUILTIN_ACTIONS.find((a) => a.id === id)).kind === 'authored') ?? 'run' : actionId;
+        const action = sprites.resolveSpeciesAction(pet.species, BUILTIN_ACTIONS.find((a) => a.id === selectedId));
+        const matrix = sprites.renderPetMatrix(pet.species, pet.accessory, pet.pixelEdits, action.frames[0], 0, 0, {blink:false});
+        const presentation = sprites.spritePresentation(pet.species, facing), colors = buildTokenMap(pet.palette);
+        return matrix.flatMap((row,y) => row.flatMap((token,x) => {
+          const color = resolveColor(token,colors), ty=y+presentation.groundOffsetY;
+          return color && ty>=0 && ty<27 ? [[ox+(presentation.flip?23-x:x)*scale,oy+ty*scale,scale,scale,color]] : [];
+        }));
+      };
+      try {
+        for (const id of ['byte','pip','char_skipper']) {
+          const pet = saved().pets.find((p) => p.id === id);
+          drawn=[]; await buildCodexAtlas(pet, BUILTIN_ACTIONS);
+          for (const [row,action,facing] of [[0,'idle',1],[1,'run',1],[2,'run',-1]]) {
+            const cell = drawn.filter(([x,y])=>x<192 && y>=row*208 && y<(row+1)*208);
+            assert.deepEqual(normalize(cell),normalize(expected(pet,action,facing,7,12,row*208+19)),`${id} atlas row ${row}`);
+          }
+          drawn=[]; prototype.toBlob=()=>{};
+          exportSpriteSheetPNG(pet,BUILTIN_ACTIONS.find((a)=>a.id==='idle'),1);
+          assert.deepEqual(normalize(drawn.filter(([x,y])=>x<24 && y>=0 && y<27)),normalize(expected(pet,'idle',1,1,0,0)));
+          prototype.toBlob=(callback,type)=>callback(new Blob(['image'],{type}));
+        }
+      } finally { prototype.getContext=oldContext; prototype.toBlob=oldBlob; }
+    });
+
     await t.test('favorites are local, filterable, and safe to remove from an open profile', async () => {
       await click(button('Add Lulu to favorites'));
       assert.deepEqual(JSON.parse(localStorage.getItem('bitbuddy-favorite-ids-v1')), ['boba-lulu']);
@@ -309,14 +348,20 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
       await click(button('Habitat'));
       assert.doesNotMatch(container.textContent, /ZIP [1-6]|uploaded zip/i);
       assert.ok(container.textContent.includes('All characters'));
+      assert.equal(container.querySelector('#pet-playground'), null, 'physics demo has its own page');
+      await click(button('Playground'));
+      assert.equal(dom.window.location.hash, '#/playground');
       const playground = container.querySelector('#pet-playground');
-      assert.ok(playground, 'drag demo remains available even in an empty room');
+      assert.ok(playground, 'playground works without room members');
       assert.equal(playground.querySelectorAll('[data-pet-zone]').length, 5);
-      const roomHeading = [...container.querySelectorAll('h2, h3')].find((el) => el.textContent.includes('All characters'));
-      assert.ok(playground.compareDocumentPosition(roomHeading) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING,
-        'physics playground is promoted above the long room picker');
       assert.ok(playground.querySelector('[data-pet-drag][tabindex="0"]'));
-      assert.match(playground.textContent, /createEnvironment/);
+      assert.match(playground.textContent, /Physics settings/);
+      assert.equal(playground.querySelectorAll('#drag-demo-pet option').length, 237);
+      await click(button('API'));
+      assert.equal(dom.window.location.hash, '#/api');
+      assert.ok(container.querySelector('[aria-label="Complete API reference"]'));
+      for (const text of ['estimateReleaseVelocity', 'setThrowing', 'wallRestitution', 'getSpriteGeometry', 'loadPack', 'destroy()', 'renderToCanvas']) assert.ok(container.textContent.includes(text));
+      assert.ok(container.querySelectorAll('pre code').length > 20, 'API examples are readable code blocks');
       await click(button('Pets'));
     });
     await act(async () => root.unmount());
@@ -373,6 +418,8 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
       const anchor = speech.closest('[data-habitat-pet]');
       assert.equal(anchor.dataset.habitatPet, 'mochi');
       assert.ok(anchor.querySelector('svg[aria-label="My Mochi"]'));
+      const floors = [...container.querySelectorAll('[data-habitat-pet]')].map((el) => el.style.bottom);
+      assert.equal(new Set(floors).size, 1, 'depth lanes do not make standing pets float at different heights');
       assert.match(anchor.style.transition, /left 120ms linear/);
       assert.equal(speech.classList.contains('animate-pop'), false, 'pop cannot override the positioning transform');
       assert.ok(speech.querySelector('.animate-pop'));

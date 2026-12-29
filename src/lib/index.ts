@@ -33,6 +33,8 @@ import {
   defineSpecies,
   getCustomSpecies,
   matrixToPaths,
+  getSpriteGeometry,
+  spritePresentation,
   removeSpecies,
   renderPetMatrix,
   resolveSpeciesAction,
@@ -70,6 +72,8 @@ export {
   getSpeciesPreviewAction,
   getSpeciesActionInfo,
   matrixToPaths,
+  getSpriteGeometry,
+  spritePresentation,
   buildTokenMap,
   resolveColor,
   chooseAutonomousAction,
@@ -196,7 +200,7 @@ export function loadPack(pack: PetPack): { species: number; pets: number; action
 export interface RenderOpts {
   /** Width in CSS px (height = size * 27/24). Default 120. */
   size?: number;
-  /** 1 = face right (default), -1 = mirrored. */
+  /** World direction: 1 = right (default), -1 = left; source art orientation is respected. */
   facing?: 1 | -1;
   shadow?: boolean;
   blink?: boolean;
@@ -226,7 +230,8 @@ export function renderSVG(pet: PetSpec | string, action: ActionDef | string = 'i
   const paths = matrixToPaths(matrix, p.palette, VIEWBOX_Y_MIN);
   const size = opts.size ?? 120;
   const h = (size * VIEWBOX_HEIGHT) / 24;
-  const flip = opts.facing === -1 ? ' transform="translate(24,0) scale(-1,1)"' : '';
+  const presentation = spritePresentation(p.species, opts.facing ?? 1);
+  const flip = ` transform="translate(0 ${presentation.groundOffsetY})${presentation.flip ? ' translate(24,0) scale(-1,1)' : ''}"`;
   const shadow = opts.shadow === false ? '' : '<rect x="5" y="22" width="14" height="1" fill="rgba(42,36,51,0.17)"/>';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${h}" viewBox="0 ${VIEWBOX_Y_MIN} 24 ${VIEWBOX_HEIGHT}" shape-rendering="crispEdges" style="overflow:visible">${shadow}<g${flip}>${paths
     .map((x) => `<path d="${x.d}" fill="${x.color}"/>`)
@@ -247,6 +252,7 @@ export function renderToCanvas(
   const idx = a.loop ? ((frameIndex % frames.length) + frames.length) % frames.length : Math.max(0, Math.min(frames.length - 1, frameIndex));
   const matrix = renderPetMatrix(p.species, p.accessory, p.pixelEdits, frames[idx], idx, frameIndex, { eyeLook: opts.eyeLook });
   const map = buildTokenMap(p.palette);
+  const presentation = spritePresentation(p.species, opts.facing ?? 1);
   const s = opts.scale ?? 4;
   const ox = opts.x ?? 0;
   const oy = opts.y ?? 0;
@@ -254,9 +260,9 @@ export function renderToCanvas(
     row.forEach((tok, c) => {
       const col = resolveColor(tok, map);
       if (!col) return;
-      const cx = opts.facing === -1 ? 23 - c : c;
+      const cx = presentation.flip ? 23 - c : c;
       ctx.fillStyle = col;
-      ctx.fillRect(ox + cx * s, oy + r * s, s, s);
+      ctx.fillRect(ox + cx * s, oy + (r + presentation.groundOffsetY) * s, s, s);
     }),
   );
 }
@@ -354,7 +360,7 @@ export function mount(
  *   <pixel-pet pet="ember" action="happy" src="./my-pack.json" size="120"></pixel-pet>
  *
  * Attributes: pet (id, default "mochi"), action (default "idle"), size (px width,
- * default 120), facing ("-1" mirrors), shadow ("false" hides the floor shadow),
+ * default 120), facing ("-1" faces left), shadow ("false" hides the floor shadow),
  * static (render one frame instead of animating), frame (frame index for static),
  * src (URL of a pack JSON to loadPack() before rendering).
  * The element is also auto-registered when this module loads in a browser.
@@ -442,3 +448,9 @@ export { createEnvironment } from '../environment/dom';
 export type { EnvironmentOptions, EnvironmentEvent, EnvironmentPetOptions, EnvironmentPet, PetEnvironment } from '../environment/dom';
 export { createPhysicsWorld, WORLD_FLOOR } from '../environment/physics';
 export type { Rect, PhysicsSurface, PhysicsBody, PhysicsOptions, PhysicsEvent, BodyPatch, PhysicsWorld } from '../environment/physics';
+
+export { estimateReleaseVelocity, DEFAULT_THROW } from '../environment/velocity';
+export type { MotionSample, ThrowOptions } from '../environment/velocity';
+export type { PhysicsSettings } from '../environment/physics';
+
+export type { PetNeeds, PetPalette, PetSpecies, PixelOverrides } from '../pets/types';

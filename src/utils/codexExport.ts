@@ -1,5 +1,5 @@
 import type { ActionDef, PetSpec } from '../pets/types';
-import { renderPetBuffer, resolveSpeciesAction, getSpeciesActionInfo } from '../pets/sprites';
+import { renderPetBuffer, resolveSpeciesAction, getSpeciesActionInfo, spritePresentation } from '../pets/sprites';
 import { buildTokenMap, resolveColor } from '../pets/color';
 import { downloadBlob } from './export';
 
@@ -83,17 +83,21 @@ export async function buildCodexAtlas(pet: PetSpec, allActions: ActionDef[]): Pr
     action = resolveSpeciesAction(pet.species, action);
     const frames = action.frames.length > 0 ? action.frames : [{ id: 'f', eye: 'normal' as const }];
     const fi = ((frameIndex % frames.length) + frames.length) % frames.length;
-    const buf = renderPetBuffer(pet.species, pet.accessory, pet.pixelEdits, frames[fi], fi, tick, { blink: false, eyeLook });
+    const presentation = spritePresentation(pet.species, facing);
+    const localLook = eyeLook && { dx: presentation.flip ? -eyeLook.dx : eyeLook.dx, dy: eyeLook.dy };
+    const buf = renderPetBuffer(pet.species, pet.accessory, pet.pixelEdits, frames[fi], fi, tick, { blink: false, eyeLook: localLook });
     const ox = col * CELL_W + offX;
     const oy = row * CELL_H + offY;
     for (let y = -4; y <= 22; y++) {
+      const targetY = y + presentation.groundOffsetY;
+      if (targetY < -4 || targetY > 22) continue; // Never bleed into a neighboring atlas cell.
       for (let x = 0; x < 24; x++) {
-        const t = buf.get(facing === 1 ? x : 23 - x, y);
+        const t = buf.get(presentation.flip ? 23 - x : x, y);
         if (!t) continue;
         const colr = resolveColor(t, tokenMap);
         if (!colr) continue;
         ctx.fillStyle = colr;
-        ctx.fillRect(ox + x * SCALE, oy + (y + 4) * SCALE, SCALE, SCALE);
+        ctx.fillRect(ox + x * SCALE, oy + (targetY + 4) * SCALE, SCALE, SCALE);
       }
     }
   };

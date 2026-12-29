@@ -220,3 +220,97 @@ test('surface discovery refreshes additions/visibility; coordinates include bord
     env.destroy();
   } finally { f.dom.window.close(); }
 });
+
+test('center support prevents transparent-corner edge balance in both collision modes', () => {
+  for (const collision of ['one-way', 'solid']) {
+    const world = setup({ collision });
+    world.setBody('pet', { x: 10, y: 108 }); // right edge overlaps card by 10px, center at 30 is outside
+    const events = advance(world, 120);
+    assert.notEqual(world.getBody('pet').surfaceId, 'card', collision);
+    assert.equal(world.getBody('pet').surfaceId, WORLD_FLOOR, collision);
+    assert.equal(events.some((e) => e.type === 'land' && e.surfaceId === 'card'), false);
+  }
+  const legacy = setup({ support: 'overlap' });
+  legacy.setBody('pet', { x: 10, y: 108 }); advance(legacy);
+  assert.equal(legacy.getBody('pet').surfaceId, 'card', 'permissive overlap is an explicit opt-in');
+});
+
+test('solid side and underside collisions rebound without tunnelling', () => {
+  const world = setup({ collision: 'solid', gravity: 0, wallRestitution: 0.75, friction: 0 });
+  world.setSurfaces([{ id: 'wall', x: 200, y: 60, width: 3, height: 280 }]);
+  world.setBody('pet', { x: 0, y: 100, vx: 2200 });
+  const events = advance(world, 15);
+  assert.ok(events.some((e) => e.type === 'wall' && e.surfaceId === 'wall'));
+  assert.ok(world.getBody('pet').vx < 0);
+  world.setSurfaces([{ id: 'ceiling', x: 0, y: 100, width: 400, height: 3 }]);
+  world.setBody('pet', { x: 75, y: 240, vx: 0, vy: -2000 });
+  const upward = advance(world, 12);
+  assert.ok(upward.some((e) => e.type === 'hit' && e.surfaceId === 'ceiling'));
+  assert.ok(world.getBody('pet').vy > 0);
+});
+
+test('live configuration is validated atomically; air drag, bounce and snapshots are effective', () => {
+  const world = setup();
+  world.configure({ gravity: 0, friction: 0, airDrag: 2, wallRestitution: 0.8, collision: 'solid' });
+  world.setSurfaces([]); world.setBody('pet', { x: 80, y: 100, vx: 100 });
+  world.step(0.25);
+  assert.ok(Math.abs(world.getBody('pet').vx - 100 * Math.exp(-0.5)) < 0.001);
+  const before = world.getSettings();
+  assert.throws(() => world.configure({ gravity: -1, restitution: 0.9 }));
+  assert.deepEqual(world.getSettings(), before);
+  assert.throws(() => world.configure({ restitution: 1.1 }));
+  before.gravity = 999;
+  assert.equal(world.getSettings().gravity, 0);
+  world.configure({ airDrag: 0 });
+  world.setBody('pet', { x: 358, vx: 200 }); world.step(0.1);
+  assert.equal(world.getBody('pet').vx, -160);
+});
+
+test('release velocity follows actual recent gesture speed, direction, cap and stationary/cancel behavior', async () => {
+  const { estimateReleaseVelocity } = await import('../lib/pixel-pet.js');
+  const gesture = (duration) => [{ x: 10, y: 90, time: 0 }, { x: 50, y: 70, time: duration }];
+  const slow = estimateReleaseVelocity(gesture(80), 80);
+  const fast = estimateReleaseVelocity(gesture(20), 20);
+  assert.ok(Math.hypot(fast.vx, fast.vy) > Math.hypot(slow.vx, slow.vy));
+  assert.ok(fast.vx > 0 && fast.vy < 0);
+  assert.deepEqual(estimateReleaseVelocity(gesture(20), 200), { vx: 0, vy: 0 });
+  assert.deepEqual(estimateReleaseVelocity(gesture(20), 20, { enabled: false }), { vx: 0, vy: 0 });
+  assert.deepEqual(estimateReleaseVelocity([{ x: 10, y: 90, time: 0 }, { x: 10, y: 90, time: 20 }], 20), { vx: 0, vy: 0 });
+  const capped = estimateReleaseVelocity(gesture(10), 10, { maxSpeed: 600 });
+  assert.ok(Math.abs(Math.hypot(capped.vx, capped.vy) - 600) < 0.001);
+  assert.throws(() => estimateReleaseVelocity([], 0, { sampleWindow: 1 }));
+});
+
+test('DOM mouse/touch release throws with measured velocity, while cancel does not; settings are live', () => {
+  const f = fixture();
+  try {
+    const events = [];
+    const env = f.win.PixelPet.createEnvironment(f.stage, { autoStart: false, gravity: 0, onEvent: (e) => events.push(e) });
+    const pet = env.addPet(f.el, { width: 40, height: 40, x: 50, y: 10 });
+    const pointer = (type, x, y, time, pointerType = 'mouse') => {
+      const event = new f.win.Event(type, { bubbles: true, cancelable: true });
+      Object.assign(event, { clientX: x, clientY: y, pointerId: 1, pointerType, button: 0 });
+      Object.defineProperty(event, 'timeStamp', { value: time });
+      f.el.dispatchEvent(event);
+    };
+    for (const input of ['mouse', 'touch']) {
+      pet.moveTo(50, 10);
+      pointer('pointerdown', 130, 60, 0, input);
+      pointer('pointermove', 170, 60, 20, input);
+      pointer('pointermove', 210, 60, 40, input);
+      pointer('pointerup', 210, 60, 45, input);
+      assert.ok(pet.getState().vx > 800);
+      assert.ok(events.some((e) => e.type === 'throw' && e.body.vx > 800));
+      const x = pet.getState().x; env.step(0.05); assert.ok(pet.getState().x > x);
+    }
+    pointer('pointerdown', 210, 60, 100);
+    pointer('pointermove', 230, 60, 120);
+    pointer('pointercancel', 230, 60, 125);
+    assert.equal(pet.getState().vx, 0);
+    env.setThrowing({ enabled: false }); assert.equal(env.getThrowing().enabled, false);
+    env.configure({ collision: 'solid', wallRestitution: 0.5 }); assert.equal(env.getSettings().collision, 'solid');
+    assert.equal(Object.hasOwn(env.getSettings(), 'onEvent'), false);
+    assert.throws(() => env.setThrowing({ maxSpeed: -1 }));
+    env.destroy();
+  } finally { f.dom.window.close(); }
+});

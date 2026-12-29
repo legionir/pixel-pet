@@ -1,13 +1,13 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import type { ActionDef, PetSpec } from '../pets/types';
-import { resolveSpeciesAction, renderPetMatrix, matrixToPaths, VIEWBOX_Y_MIN } from '../pets/sprites';
+import { resolveSpeciesAction, renderPetMatrix, matrixToPaths, VIEWBOX_Y_MIN, spritePresentation } from '../pets/sprites';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export interface PetSpriteProps {
   pet: PetSpec;
   action: ActionDef;
   size?: number; // width in px (height = size * 27/24)
-  facing?: 1 | -1; // -1 = natural left orientation (tail trails right), 1 = mirrored right
+  facing?: 1 | -1; // 1 = world right, -1 = world left (species-aware)
   playing?: boolean;
   frameIndex?: number; // used when playing === false
   showShadow?: boolean;
@@ -64,6 +64,7 @@ export const PetSprite = memo(function PetSprite({
 
   const paths = useMemo(() => matrixToPaths(matrix, pet.palette, VIEWBOX_Y_MIN), [matrix, pet.palette]);
 
+  const presentation = spritePresentation(pet.species, facing);
   const height = (size * 27) / 24;
   const dy = frame.dy ?? 0;
   const shadowW = Math.max(6, Math.round(14 + dy * 1.3));
@@ -85,7 +86,7 @@ export const PetSprite = memo(function PetSprite({
           <rect x={shadowX + 2} y={21} width={Math.max(2, shadowW - 4)} height={1} fill={shadowColor} />
         </g>
       )}
-      <g transform={facing === -1 ? 'translate(24, 0) scale(-1, 1)' : undefined}>
+      <g data-sprite-body data-facing={facing} data-native-facing={presentation.nativeFacing} transform={`translate(0 ${presentation.groundOffsetY})${presentation.flip ? ' translate(24,0) scale(-1,1)' : ''}`}>
         {paths.map((p) => (
           <path key={p.color} d={p.d} fill={p.color} />
         ))}

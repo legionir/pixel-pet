@@ -171,7 +171,8 @@ export function Habitat({
   const petSize = Math.round((stageW < 480 ? (pets.length > 6 ? 76 : 72) : stageW < 760 ? 92 : 116) * crowd);
   const k = petSize / 116;
   kRef.current = k;
-  const laneBottom = (lane: number) => Math.round(LANE_BOTTOM[lane] * k);
+  // Depth changes stacking, not standing height: all pets share the same floor.
+  const laneBottom = (_lane: number) => Math.round(28 + 4 * k);
 
   // Persist needs every few seconds
   useEffect(() => {
@@ -656,7 +657,7 @@ export function Habitat({
                   <PetSprite pet={spec} action={act} size={petSize} facing={s.dir} showShadow={true} shadowColor={shadowColor} />
                 </div>
                 {/* Tiny name tag */}
-                <div className="mx-auto mt-1 flex w-fit items-center justify-center rounded-md border px-1.5 py-0.5 font-pixel text-[11px] font-bold leading-none shadow-sm"
+                <div className="pointer-events-none absolute left-1/2 top-full mt-1 w-max max-w-[130px] -translate-x-1/2 truncate rounded-md border px-1.5 py-0.5 text-center font-pixel text-[11px] font-bold leading-none shadow-sm"
                   style={{
                     backgroundColor: selected ? '#FF6B93' : isNight ? 'rgba(30,26,55,0.85)' : 'rgba(255,253,248,0.9)',
                     color: selected ? '#2A2433' : isNight ? '#EAE6FF' : '#2A2433',

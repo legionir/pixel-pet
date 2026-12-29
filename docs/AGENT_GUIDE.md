@@ -79,6 +79,8 @@ Recolor any of them with `palette` and decorate with `pixelEdits` — that is of
 | `face` | bool, default `true` | eyes, mouth and blush are drawn automatically; set `false` if you draw the face yourself |
 | `eyeC0`, `eyeY` | numbers, default 8 and 11 | left eye occupies columns `eyeC0..eyeC0+1`, rows `eyeY..eyeY+2`; the right eye mirrors at `23-x`. Blush sits 2 px left/below. Mouth is always around row 14, columns 9–14 |
 | `defaultMouth` | `smile cat open o sad flat yum` | |
+| `nativeFacing` | 1 or -1, default right/front | Direction of unmirrored art: use -1 for left-facing bodies. World-facing renderers mirror as needed. |
+| `groundRow` | optional integer -4…23 | Resting contact row; otherwise measured from the fitted resting body. Display aligns standing feet without changing source artwork. |
 | `floating` | bool | hovers and bobs like `bloop` |
 
 **Grid & layout rules**
@@ -237,3 +239,5 @@ import * as PixelPet from 'https://legionir.github.io/pixel-pet/lib/pixel-pet.js
 ## 8. Prompt template
 
 > Using the PixelPet agent guide (https://raw.githubusercontent.com/legionir/pixel-pet/main/docs/AGENT_GUIDE.md), create a pack with **N** new characters: _[describe them]_. Use built-in species where they fit; otherwise design a custom species as 24-column pixel art following §4. Give each pet a palette, stats, personality, quotes and `actionQuotes`, plus one signature custom action. Return only the JSON pack.
+
+Complete runtime methods, physics settings and per-method examples are on the separate [API reference](API.md) page (app: `#/api`). The physical Playground is at `#/playground`.

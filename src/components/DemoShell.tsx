@@ -9,6 +9,8 @@ import {
   Copy,
   Download,
   Flower2,
+  Gamepad2,
+  FileCode2,
   Heart,
   Home,
   LayoutGrid,
@@ -24,7 +26,7 @@ import { PetSprite } from './PetSprite';
 import { downloadJSON } from '../utils/export';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-export type DemoView = 'habitat' | 'gallery' | 'customize' | 'actions' | 'guide' | 'studio';
+export type DemoView = 'habitat' | 'gallery' | 'customize' | 'actions' | 'guide' | 'studio' | 'playground' | 'api';
 
 interface DemoShellProps {
   children: ReactNode;
@@ -56,9 +58,11 @@ const PARADE_IDS = [
 const NAV = [
   { id: 'gallery', label: 'Pets', Icon: LayoutGrid },
   { id: 'habitat', label: 'Habitat', Icon: Home },
+  { id: 'playground', label: 'Playground', Icon: Gamepad2 },
   { id: 'studio', label: 'Studio', Icon: Brush },
   { id: 'actions', label: 'Action Lab', Icon: Wand2 },
   { id: 'guide', label: 'Guide', Icon: BookOpen },
+  { id: 'api', label: 'API', Icon: FileCode2 },
 ] as const;
 
 export function DemoShell({
@@ -259,7 +263,10 @@ export function DemoShell({
                 aria-current={view === id || (id === 'gallery' && view === 'customize') ? 'page' : undefined}
                 onClick={() => onViewChange(id)}
               >
-                <Icon size={17} /> {label}
+                <Icon size={17} /> {id === 'playground' || id === 'actions' ? <>
+                  <span className="nav-label-long">{label}</span>
+                  <span className="nav-label-short">{id === 'playground' ? 'Play' : 'Actions'}</span>
+                </> : label}
                 {id === 'habitat' && roomCount > 0 && <span className="nav-room-count">{roomCount}</span>}
               </button>
             ))}

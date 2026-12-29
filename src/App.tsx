@@ -9,6 +9,7 @@ import { ActionLab } from './components/ActionLab';
 import { Gallery } from './components/Gallery';
 import { CodeModal } from './components/CodeModal';
 import { Guide } from './components/Guide';
+import { ApiReference } from './components/ApiReference';
 import { CharacterStudio } from './components/CharacterStudio';
 import { RoomPicker } from './components/RoomPicker';
 import { PetDragDemo } from './components/PetDragDemo';
@@ -215,7 +216,21 @@ export default function App() {
     }
   });
 
-  const [view, setView] = useState<DemoView>('gallery');
+  const readView = (): DemoView => {
+    const candidate = window.location.hash.replace(/^#\//, '');
+    return ['gallery', 'habitat', 'customize', 'actions', 'guide', 'studio', 'playground', 'api'].includes(candidate) ? candidate as DemoView : 'gallery';
+  };
+  const [view, updateView] = useState<DemoView>(readView);
+  const setView = (next: DemoView) => {
+    updateView(next);
+    if (window.location.hash !== `#/${next}`) window.history.pushState(null, '', `#/${next}`);
+  };
+  useEffect(() => {
+    const restore = () => updateView(readView());
+    window.addEventListener('hashchange', restore);
+    window.addEventListener('popstate', restore);
+    return () => { window.removeEventListener('hashchange', restore); window.removeEventListener('popstate', restore); };
+  }, []);
   const [selectedPetId, setSelectedPetId] = useState<string>('mochi');
   const [muted, setMuted] = useState(false);
   const [showCode, setShowCode] = useState(false);
@@ -405,9 +420,6 @@ export default function App() {
               command={habitatCommand}
             />
             <div className="mt-6">
-              <PetDragDemo pets={pets} roomIds={habitatIdSet} allActions={allActions} />
-            </div>
-            <div className="mt-6">
               <RoomPicker
                 pets={pets}
                 allActions={allActions}
@@ -428,6 +440,9 @@ export default function App() {
             </div>
           </>
         )}
+
+        {view === 'playground' && <PetDragDemo pets={pets} allActions={allActions} />}
+        {view === 'api' && <ApiReference />}
 
         {view === 'gallery' && (
           <Gallery

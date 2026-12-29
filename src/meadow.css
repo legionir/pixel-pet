@@ -1162,3 +1162,17 @@
   .meadow-action-select { min-width: 0; }
   .meadow-action-select > span, .meadow-action-select > svg { display: none; }
 }
+
+/* Independent playground and API pages remain reachable on narrow screens. */
+@media (max-width: 800px) {
+  .meadow-nav { min-width: 0; max-width: 100%; overflow-x: auto; justify-content: flex-start; }
+  .meadow-nav-item { flex: 0 0 auto; min-width: 63px; }
+}
+
+.nav-label-short { display: none; }
+@media (max-width: 520px) {
+  .meadow-nav { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: visible; gap: 2px; }
+  .meadow-nav-item { min-width: 0; width: 100%; padding-inline: 0; font-size: 8px; }
+  .nav-label-long { display: none; }
+  .nav-label-short { display: inline; }
+}
