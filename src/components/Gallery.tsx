@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Play, Pause, BookOpen, Home } from 'lucide-react';
+import { useMemo, useState, type CSSProperties } from 'react';
+import { ArrowRight, Heart, Home, Pause, Play, Search, SlidersHorizontal, X } from 'lucide-react';
 import type { ActionDef, PetSpec } from '../pets/types';
 import { getRosterIdleAction } from '../pets/pets';
-import { BUILTIN_ACTIONS } from '../pets/actions';
+import { BUILTIN_SPECIES } from '../pets/sprites';
+import { CATALOG_PETS } from '../pets/catalog';
 import { PetSprite } from './PetSprite';
 import { PetDialog } from './PetDialog';
-import { ActionIconGlyph, StatMeter } from './uiBits';
-import { playActionSfx, playSfx } from '../utils/sound';
+import { playSfx } from '../utils/sound';
 
 interface GalleryProps {
   pets: PetSpec[];
@@ -15,241 +15,347 @@ interface GalleryProps {
   onMakeAction?: (petId: string) => void;
   habitatIds: Set<string>;
   onToggleHabitat: (petId: string) => void;
+  favoriteIds: Set<string>;
+  onToggleFavorite: (petId: string) => void;
 }
 
-const BUILTIN_ACTION_ID_SET = new Set(BUILTIN_ACTIONS.map((a) => a.id));
-
-const GUIDE: { title: string; file: string; code: string }[] = [
-  {
-    title: '① New action',
-    file: 'src/pets/actions.ts → BUILTIN_ACTIONS',
-    code: `{
-  id: 'juggle',
-  name: 'Juggle',
-  icon: 'star',
-  category: 'builtin',
-  description: 'Juggles a beach ball!',
-  fps: 6,            // frames per second
-  loop: true,
-  moveSpeed: 0,      // >0 = walks around the habitat
-  frames: [
-    { id: 'j1', dy: 0,  armL: 'up', prop: 'ball', eye: 'happy' },
-    { id: 'j2', dy: -2, armR: 'up', prop: 'ball', emote: 'sparkle' },
-  ],
-},`,
-  },
-  {
-    title: '② New pet',
-    file: 'src/pets/pets.ts → DEFAULT_PETS',
-    code: `{
-  id: 'nori',
-  species: 'neko',          // mochi neko chick bloop mecha tabby kitty pup lop panda
-  name: 'Nori',
-  title: 'The Explorer',
-  bio: 'Collects shiny things.',
-  traits: ['Curious', 'Playful'],
-  stats: { energy: 80, focus: 40, chaos: 60, charm: 85 },
-  palette: { body: '#9FD0BD', belly: '#F4FFF9',
-             accent: '#2A8FD0', cheek: '#FF9FC8' },
-  accessory: 'flower',
-  personalityId: 'chaotic',
-  quotes: ['ooh shiny!'], petQuotes: ['hehe'], feedQuotes: ['fish!'],
-  actionQuotes: { play: ['catch!'], sleep: ['zzz...'] },
-  onPetAction: 'happy', onFeedAction: 'eat',
-},`,
-  },
-  {
-    title: '③ Tune the needs',
-    file: 'src/pets/needs.ts → NEED_EFFECTS',
-    code: `// change per second while an action plays
-juggle: { fullness: -0.3, energy: -0.5, joy: 1.2 },
-
-// instant bonuses
-BOOP_BONUS  = { joy: 9 }
-TREAT_BONUS = { fullness: 28, joy: 4 }`,
-  },
+type Filter = 'all' | 'custom' | 'classic' | 'favorites';
+const FILTERS = [
+  ['all', 'All pets'],
+  ['custom', 'Custom species'],
+  ['classic', 'Classic species'],
+  ['favorites', 'Favorites'],
+] as const;
+const FEATURED = [
+  'boba-lulu',
+  'cacto-tighi',
+  'mush-gholi',
+  'jelly-noora',
+  'dumpli-gerdoo',
+  'star-sooso',
+  'moon-mahtab',
+  'drago-jeragheh',
+  'axo-labkhand',
+  'snail-kahkeshan',
+  'mimi-moss',
+  'pippa-puff',
 ];
+const PAGE_SIZE = 30;
+const FACTORY_IDS = new Set(CATALOG_PETS.map((pet) => pet.id));
 
-const PARTS: { label: string; values: string }[] = [
-  { label: 'Eyes', values: 'normal · wide · happy · closed · sad · heart · wink · focus' },
-  { label: 'Mouth', values: 'smile · cat · open · o · sad · flat · yum · beak' },
-  { label: 'Arms / Legs', values: 'down · up · out · wave · hold  /  stand · left · right · tuck · sit' },
-  { label: 'Props & Emotes', values: 'laptop · hammer · coffee · onigiri · book · gamepad · flower · ball  /  hearts · tear · zzz · note · spark · sparkle · code · steam · question' },
-];
-
-export function Gallery({ pets, allActions, onCustomize, onMakeAction, habitatIds, onToggleHabitat }: GalleryProps) {
-  const [overrides, setOverrides] = useState<Record<string, string>>({});
+export function Gallery({
+  pets,
+  allActions,
+  onCustomize,
+  onMakeAction,
+  habitatIds,
+  onToggleHabitat,
+  favoriteIds,
+  onToggleFavorite,
+}: GalleryProps) {
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<Filter>('all');
   const [playing, setPlaying] = useState(true);
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-
-  const actionById = (id: string) => allActions.find((a) => a.id === id) ?? allActions[0];
-
-  const setAll = (actionId: string) => {
-    playActionSfx(actionId);
-    setOverrides(Object.fromEntries(pets.map((p) => [p.id, actionId])));
+  const [actionId, setActionId] = useState('personality');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const actionMap = useMemo(() => new Map(allActions.map((action) => [action.id, action])), [allActions]);
+  const shown = useMemo(() => {
+    const search = query.trim().toLowerCase();
+    const featuredOrder = new Map(FEATURED.map((id, index) => [id, index]));
+    // Newly painted/imported pets stay visible without paging through the factory roster.
+    const order = new Map(
+      pets.map((pet, index) => [
+        pet.id,
+        FACTORY_IDS.has(pet.id) ? (featuredOrder.get(pet.id) ?? FEATURED.length) : -1 - index,
+      ]),
+    );
+    return pets
+      .filter((pet) => {
+        const isClassic = BUILTIN_SPECIES.includes(pet.species);
+        if (filter === 'classic' && !isClassic) return false;
+        if (filter === 'custom' && isClassic) return false;
+        if (filter === 'favorites' && !favoriteIds.has(pet.id)) return false;
+        return (
+          !search ||
+          [pet.name, pet.title, pet.bio, pet.id, pet.species, ...pet.traits]
+            .join(' ')
+            .toLowerCase()
+            .includes(search)
+        );
+      })
+      .sort((a, b) => (order.get(a.id) ?? FEATURED.length) - (order.get(b.id) ?? FEATURED.length));
+  }, [pets, query, filter, favoriteIds]);
+  const selectedIndex = shown.findIndex((pet) => pet.id === selectedId);
+  const clearFilters = () => {
+    setQuery('');
+    setFilter('all');
+    setVisibleCount(PAGE_SIZE);
   };
 
   return (
-    <div className="space-y-6">
-      {/* Everyone bar */}
-      <div className="pixel-card p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-pixel text-2xl font-bold leading-none">All Pets</h2>
-            <p className="text-xs text-ink-soft mt-1">
-              {pets.length} pets · {habitatIds.size} in the room. Click any pet to open its full profile — details,
-              every action and its images (frames, sprite sheet, portrait). The house button invites them into the room.
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <button type="button" onClick={() => { playSfx('click'); setPlaying((p) => !p); }} className="pixel-btn px-3 py-1.5 text-xs font-bold bg-white">
-              {playing ? <Pause size={14} /> : <Play size={14} />} {playing ? 'Pause' : 'Play'}
-            </button>
-            <button type="button" onClick={() => { playSfx('click'); setOverrides({}); }} className="pixel-btn px-3 py-1.5 text-xs font-bold bg-minty">
-              Personality default
-            </button>
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-xs font-bold">Everyone:</span>
-          {allActions.map((a) => (
-            <button
-              key={a.id}
-              type="button"
-              onClick={() => setAll(a.id)}
-              className={`inline-flex items-center gap-1 rounded-lg border-2 border-ink px-2 py-1 text-xs font-bold shadow-[2px_2px_0_#2A2433] hover:-translate-y-0.5 transition ${a.category === 'custom' ? 'bg-[#FFF0D4]' : 'bg-paper'}`}
-            >
-              <ActionIconGlyph icon={a.icon} size={13} /> {a.name}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Pet cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-        {pets.map((p, petIndex) => {
-          const actionId = overrides[p.id] ?? getRosterIdleAction(p);
-          const act = actionById(actionId);
-          const inHabitat = habitatIds.has(p.id);
-          const referencedActions = new Set([p.onPetAction, p.onFeedAction, ...Object.keys(p.actionQuotes ?? {})]);
-          const petActions = allActions.filter((a) => BUILTIN_ACTION_ID_SET.has(a.id) || referencedActions.has(a.id));
-          const zipMatch = p.id.match(/^z(\d)-/);
-          const zipLabel = zipMatch ? `ZIP ${zipMatch[1]}` : null;
-          return (
-            <div key={p.id} className="pixel-card overflow-hidden">
-              <div
-                onClick={() => setSelectedIndex(petIndex)}
-                title={`View ${p.name} — spotlight, actions & frames`}
-                className="relative flex cursor-pointer items-center justify-center border-b-2 border-ink hover:brightness-[1.03] transition"
-                style={{ backgroundImage: `linear-gradient(180deg, ${p.palette.body} 0%, #FFFDF8 100%)`, minHeight: 190 }}
-              >
-                <PetSprite pet={p} action={act} size={150} playing={playing} />
-                <span className="absolute left-2 top-2 rounded-md border-2 border-ink bg-white px-2 py-0.5 text-[11px] font-bold">
-                  {act.name}
-                </span>
-                {zipLabel && (
-                  <span
-                    title={`${p.species} — from uploaded zip pack ${zipLabel.slice(-1)}`}
-                    className="absolute right-2 top-2 rounded-md border-2 border-ink bg-ink px-2 py-0.5 font-silk text-[9px] font-bold tracking-wider text-white"
-                  >
-                    {zipLabel}
-                  </span>
-                )}
-              </div>
-              <div className="p-4 space-y-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <h3 className="font-pixel text-2xl font-bold leading-none">{p.name}</h3>
-                    <p className="text-xs font-bold text-pinky mt-1">{p.title}</p>
-                  </div>
-                  <div className="flex gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      title={inHabitat ? 'Lives in the Habitat — click to move out' : 'Add to the Habitat'}
-                      aria-label={inHabitat ? `Remove ${p.name} from the habitat` : `Add ${p.name} to the habitat`}
-                      onClick={() => { playSfx('click'); onToggleHabitat(p.id); }}
-                      className={`pixel-btn px-2 py-1 text-xs font-bold ${inHabitat ? 'bg-minty' : 'bg-white text-ink-soft'}`}
-                    >
-                      <Home size={14} />
-                    </button>
-                    <button type="button" onClick={() => onCustomize(p.id)} className="pixel-btn px-2.5 py-1 text-xs font-bold bg-butter">
-                      Customize
-                    </button>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {p.traits.map((t) => (
-                    <span key={t} className="rounded-full border border-ink/40 bg-white px-2 py-0.5 text-[11px] font-semibold">{t}</span>
-                  ))}
-                </div>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                  <StatMeter compact label="Energy" value={p.stats.energy} color="#FF8A5B" />
-                  <StatMeter compact label="Focus" value={p.stats.focus} color="#5B8DEF" />
-                  <StatMeter compact label="Chaos" value={p.stats.chaos} color="#B794F6" />
-                  <StatMeter compact label="Charm" value={p.stats.charm} color="#FF6B93" />
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {petActions.map((a) => (
-                    <button
-                      key={a.id}
-                      type="button"
-                      onClick={() => {
-                        playActionSfx(a.id);
-                        setOverrides((o) => ({ ...o, [p.id]: a.id }));
-                      }}
-                      className={`rounded-md border-2 border-ink px-1.5 py-0.5 text-[11px] font-bold transition ${a.id === actionId ? 'bg-ink text-white' : 'bg-paper hover:bg-white'}`}
-                    >
-                      {a.name}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {selectedIndex !== null && pets[selectedIndex] && (
-        <PetDialog
-          pets={pets}
-          index={selectedIndex}
-          allActions={allActions}
-          onClose={() => setSelectedIndex(null)}
-          onNavigate={(n) => setSelectedIndex(((n % pets.length) + pets.length) % pets.length)}
-          onCustomize={(id) => { setSelectedIndex(null); onCustomize(id); }}
-          onMakeAction={onMakeAction ? (id) => { setSelectedIndex(null); onMakeAction(id); } : undefined}
-          inHabitat={habitatIds.has(pets[selectedIndex].id)}
-          onToggleHabitat={onToggleHabitat}
-        />
-      )}
-
-      {/* Make it yours */}
-      <section className="space-y-4">
-        <div className="text-center">
-          <h2 className="font-pixel text-3xl font-bold flex items-center justify-center gap-2"><BookOpen size={26} /> Make it yours</h2>
-          <p className="text-sm text-ink-soft mt-1 max-w-2xl mx-auto">
-            No code needed: click a pet for its profile, recolor & hand-paint via <b>Customize</b> (from the profile), build moves in <b>Action Lab</b>, share packs via <b>Code / Export</b>.
-            Prefer code? Everything is plain data — add an entry and the buttons, gallery and autopilot pick it up automatically. Want an AI agent to invent new characters (even new body shapes)? Give it docs/AGENT_GUIDE.md from the repo and import the JSON pack it returns via Code / Export.
+    <div className="meadow-gallery">
+      <div className="gallery-heading">
+        <div>
+          <p className="meadow-eyebrow">THE LOCALS</p>
+          <h2>
+            Meet the meadow<span>.</span>
+          </h2>
+          <p>
+            {pets.length} pets · {habitatIds.size} in the room. Click a companion to get to know them.
           </p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          {GUIDE.map((g) => (
-            <div key={g.title} className="min-w-0 rounded-2xl border-2 border-ink bg-[#2B2233] text-[#F4E9FF] shadow-[5px_5px_0_#2A2433] overflow-hidden">
-              <div className="border-b-2 border-ink bg-butter px-3 py-1.5 text-sm font-bold text-ink">{g.title}</div>
-              <div className="px-3 pt-2 text-[11px] text-[#BFAFD6] font-mono">// {g.file}</div>
-              <pre className="overflow-x-auto p-3 font-mono text-[12px] leading-relaxed">{g.code}</pre>
-            </div>
+        <button
+          type="button"
+          className="gallery-help"
+          aria-expanded={guideOpen}
+          aria-controls="gallery-tips"
+          onClick={() => setGuideOpen((open) => !open)}
+        >
+          New here? <ArrowRight size={15} />
+        </button>
+      </div>
+      {guideOpen && (
+        <div id="gallery-tips" className="gallery-tips">
+          <b>A little field guide.</b> Open any pet to boop or feed them, try every action, copy their JSON,
+          or download PNG and Codex packs. Use the house to invite them to your Habitat, the heart to save a
+          local favorite, or Customize to change their look. Studio and Action Lab are for making something
+          entirely your own.
+        </div>
+      )}
+
+      <div className="gallery-toolbar">
+        <label className="meadow-search">
+          <Search size={18} />
+          <span className="sr-only">Search pets</span>
+          <input
+            type="search"
+            placeholder="Find a name, a species, a little personality…"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setVisibleCount(PAGE_SIZE);
+            }}
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('');
+                setVisibleCount(PAGE_SIZE);
+              }}
+              aria-label="Clear search"
+            >
+              <X size={15} />
+            </button>
+          )}
+        </label>
+        <label className="meadow-action-select">
+          <SlidersHorizontal size={16} />
+          <span>Everyone</span>
+          <select
+            value={actionId}
+            aria-label="Action for all pets"
+            onChange={(event) => setActionId(event.target.value)}
+          >
+            <option value="personality">Their own personalities</option>
+            {allActions.map((action) => (
+              <option key={action.id} value={action.id}>
+                {action.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button
+          type="button"
+          className="meadow-icon-btn gallery-pause"
+          title={playing ? 'Pause pet animations' : 'Play pet animations'}
+          aria-label={playing ? 'Pause pet animations' : 'Play pet animations'}
+          aria-pressed={!playing}
+          onClick={() => setPlaying((value) => !value)}
+        >
+          {playing ? <Pause size={17} /> : <Play size={17} />}
+        </button>
+      </div>
+      <div className="gallery-filter-row">
+        <div className="gallery-filters" role="group" aria-label="Filter pets">
+          {FILTERS.map(([id, label]) => (
+            <button
+              type="button"
+              key={id}
+              className="meadow-filter"
+              aria-label={label}
+              aria-pressed={filter === id}
+              onClick={() => {
+                setFilter(id);
+                setVisibleCount(PAGE_SIZE);
+              }}
+            >
+              {id === 'favorites' && <Heart size={13} />}
+              {label}
+              {id === 'favorites' && favoriteIds.size > 0 && <span>{favoriteIds.size}</span>}
+            </button>
           ))}
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {PARTS.map((part) => (
-            <div key={part.label} className="rounded-xl border-2 border-ink bg-card p-3">
-              <div className="text-sm font-bold">{part.label}</div>
-              <div className="mt-1 text-[11px] leading-relaxed text-ink-soft">{part.values}</div>
-            </div>
-          ))}
+        <p className="gallery-results" role="status">
+          {shown.length === pets.length
+            ? `${shown.length} little personalities`
+            : `${shown.length} of ${pets.length} companions`}
+        </p>
+      </div>
+
+      {shown.length === 0 ? (
+        <div className="meadow-empty">
+          <FlowerPlaceholder />
+          <h3>
+            {filter === 'favorites' ? 'A little room for your favorites.' : 'No little friends found here.'}
+          </h3>
+          <p>
+            {filter === 'favorites'
+              ? 'Tap a heart on any pet to keep them close. Favorites stay on this device.'
+              : 'Try another name, species, or trait. Your next companion is out there.'}
+          </p>
+          <button type="button" className="meadow-btn meadow-btn-dark" onClick={clearFilters}>
+            Show all pets <ArrowRight size={16} />
+          </button>
         </div>
-      </section>
+      ) : (
+        <>
+          <ul className="meadow-pets" aria-label="Pet companions">
+            {shown.slice(0, visibleCount).map((pet) => {
+              const current =
+                actionMap.get(actionId === 'personality' ? getRosterIdleAction(pet) : actionId) ??
+                allActions[0];
+              const inRoom = habitatIds.has(pet.id);
+              const isFavorite = favoriteIds.has(pet.id);
+              return (
+                <li key={pet.id}>
+                  <article
+                    data-pet-id={pet.id}
+                    className="meadow-pet-card"
+                    style={{ '--pet': pet.palette.body } as CSSProperties}
+                  >
+                    <button
+                      type="button"
+                      className="meadow-tile"
+                      onClick={() => {
+                        playSfx('click');
+                        setSelectedId(pet.id);
+                      }}
+                      title={`View ${pet.name} — spotlight, actions & frames`}
+                      aria-label={`View ${pet.name} details`}
+                    >
+                      <span className="tile-species">
+                        {BUILTIN_SPECIES.includes(pet.species) ? 'CLASSIC' : 'CUSTOM'}
+                      </span>
+                      {inRoom && (
+                        <span className="tile-in-room">
+                          <Home size={12} /> IN YOUR ROOM
+                        </span>
+                      )}
+                      <div className="tile-sprite">
+                        <PetSprite pet={pet} action={current} size={112} playing={playing} />
+                      </div>
+                      <span className="meadow-tile-name" role="heading" aria-level={3}>
+                        {pet.name}
+                      </span>
+                      <span className="meadow-tile-title">{pet.title}</span>
+                      <span className="tile-trait">{pet.traits.slice(0, 2).join(' · ')}</span>
+                    </button>
+                    <div className="meadow-tile-footer">
+                      <button type="button" className="tile-customize" onClick={() => onCustomize(pet.id)}>
+                        Customize <ArrowRight size={12} />
+                      </button>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          className="tile-icon"
+                          aria-label={
+                            inRoom ? `Remove ${pet.name} from the habitat` : `Add ${pet.name} to the habitat`
+                          }
+                          aria-pressed={inRoom}
+                          title={inRoom ? 'Lives in the Habitat — click to move out' : 'Add to the Habitat'}
+                          onClick={() => {
+                            playSfx('click');
+                            onToggleHabitat(pet.id);
+                          }}
+                        >
+                          <Home size={15} />
+                        </button>
+                        <button
+                          type="button"
+                          className="tile-icon tile-heart"
+                          aria-label={`${isFavorite ? 'Remove' : 'Add'} ${pet.name} ${isFavorite ? 'from' : 'to'} favorites`}
+                          aria-pressed={isFavorite}
+                          title={isFavorite ? 'Remove favorite' : 'Save favorite on this device'}
+                          onClick={() => onToggleFavorite(pet.id)}
+                        >
+                          <Heart size={15} fill={isFavorite ? 'currentColor' : 'none'} />
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
+          {visibleCount < shown.length && (
+            <div className="gallery-load-more">
+              <p>
+                {Math.min(visibleCount, shown.length)} of {shown.length} companions. There is always someone
+                new to meet.
+              </p>
+              <button
+                type="button"
+                className="meadow-btn"
+                onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+              >
+                Meet {Math.min(PAGE_SIZE, shown.length - visibleCount)} more <ArrowDownIcon />
+              </button>
+              <button
+                type="button"
+                className="gallery-show-all"
+                onClick={() => setVisibleCount(shown.length)}
+              >
+                Show everyone
+              </button>
+            </div>
+          )}
+        </>
+      )}
+      {selectedIndex >= 0 && (
+        <PetDialog
+          pets={shown}
+          index={selectedIndex}
+          allActions={allActions}
+          onClose={() => setSelectedId(null)}
+          onNavigate={(index) => setSelectedId(shown[index].id)}
+          onCustomize={(id) => {
+            setSelectedId(null);
+            onCustomize(id);
+          }}
+          onMakeAction={onMakeAction}
+          inHabitat={habitatIds.has(shown[selectedIndex].id)}
+          onToggleHabitat={onToggleHabitat}
+          isFavorite={favoriteIds.has(shown[selectedIndex].id)}
+          onToggleFavorite={(id) => {
+            onToggleFavorite(id);
+            if (filter === 'favorites' && favoriteIds.has(id)) setSelectedId(null);
+          }}
+        />
+      )}
     </div>
+  );
+}
+
+function ArrowDownIcon() {
+  return <ArrowRight size={16} style={{ transform: 'rotate(90deg)' }} />;
+}
+function FlowerPlaceholder() {
+  return (
+    <span className="empty-pixel-flower" aria-hidden="true">
+      ✳
+    </span>
   );
 }

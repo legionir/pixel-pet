@@ -31,6 +31,7 @@ Return **one JSON object** (no comments, no trailing commas):
 }
 ```
 
+- Use English for all names, titles, biographies, traits, dialogue, species labels and action descriptions.
 - A pet may use a **built-in species** or one defined in the same pack.
 - Ids are lowercase `a-z 0-9 _ -`. Do not reuse built-in ids unless you mean to override that pet.
 - Built-in pet ids: `mochi byte pip bloop dot tora biscuit clover bamboo momo peep`.

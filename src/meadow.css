@@ -1,0 +1,1150 @@
+/* Pixel Meadow: the green, stepped-corner demo, backed by the full pet lab. */
+.meadow-wrap {
+  width: min(1200px, calc(100% - 64px));
+  margin-inline: auto;
+}
+.demo-shell {
+  min-height: 100vh;
+}
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 300;
+  padding: 12px 20px;
+  color: white;
+  background: var(--color-ink);
+  border-radius: 8px;
+  transform: translateY(-160%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+.meadow-hero {
+  overflow: hidden;
+  background: var(--color-meadow);
+}
+.meadow-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 82px;
+  gap: 16px;
+  border-bottom: 1px solid #2a243319;
+}
+.meadow-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.brand-flower {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #435b37;
+}
+.brand-divider {
+  margin: 0 12px;
+  color: #6c7f60;
+  font-weight: 400;
+}
+.brand-caption {
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 450;
+  color: #4e6045;
+}
+.meadow-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.meadow-github:hover {
+  text-decoration: underline;
+}
+.meadow-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 19px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #fffef9;
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 650;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.meadow-btn:hover {
+  background: #f8f3df;
+  transform: translateY(-1px);
+}
+.meadow-btn:active {
+  transform: translateY(1px);
+}
+.meadow-btn-small {
+  min-height: 36px;
+  padding-inline: 13px;
+  font-size: 12px;
+  background: #f5fceac9;
+}
+.meadow-btn-dark {
+  background: var(--color-ink);
+  color: white;
+}
+.meadow-btn-dark:hover {
+  background: #44394e;
+}
+.meadow-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  color: #44563b;
+}
+.meadow-icon-btn:hover {
+  background: #ffffff70;
+}
+.meadow-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 41px;
+  padding-bottom: 24px;
+  gap: 40px;
+}
+.meadow-intro-copy {
+  min-width: 0;
+}
+.meadow-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 10px/1.6 var(--font-sans);
+  letter-spacing: 0.13em;
+  color: #506447;
+}
+.meadow-live-dot {
+  width: 6px;
+  height: 6px;
+  background: #547c41;
+  box-shadow: 0 0 0 3px #547c4119;
+}
+.meadow-intro h1 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 10px 0 14px;
+  font: 600 clamp(52px, 6.9vw, 94px)/0.98 var(--font-pixel);
+  letter-spacing: -0.05em;
+}
+.hero-pixel-spark {
+  font-family: ui-monospace, monospace;
+  font-size: 0.53em;
+  font-weight: 400;
+  color: #5b803e;
+  transform: rotate(8deg);
+}
+.meadow-description {
+  max-width: 570px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #46513f;
+}
+.meadow-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  margin-top: 23px;
+}
+.meadow-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 9px;
+  color: #36492c;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 5px;
+}
+.meadow-download:hover {
+  background: #ffffff55;
+}
+.meadow-export-note {
+  margin-top: 12px;
+  color: #596951;
+  font-size: 10px;
+}
+.meadow-field-note {
+  position: relative;
+  width: 220px;
+  flex: 0 0 220px;
+  min-height: 232px;
+  margin-right: 20px;
+  padding: 17px 20px 18px;
+  background: #f9fceee6;
+  transform: rotate(4deg);
+  box-shadow: 6px 7px 0 #62814a1a;
+}
+.meadow-field-note::before {
+  content: '';
+  position: absolute;
+  width: 67px;
+  height: 19px;
+  background: #eeeac1b0;
+  top: -9px;
+  left: 74px;
+  transform: rotate(-9deg);
+}
+.field-note-tag {
+  font:
+    9px/1.5 ui-monospace,
+    monospace;
+  color: #63745b;
+  letter-spacing: 0.04em;
+}
+.field-note-pet {
+  display: flex;
+  justify-content: center;
+  margin-block: 3px;
+}
+.meadow-field-note p {
+  font: 500 21px/1.1 var(--font-pixel);
+  letter-spacing: -0.03em;
+}
+.meadow-field-note p span {
+  color: #557647;
+}
+.field-note-rule {
+  margin-block: 10px;
+  border-top: 1px dashed #adbca1;
+}
+.field-note-caption {
+  display: block;
+  max-width: 140px;
+  font-size: 9px;
+  line-height: 1.6;
+  color: #65715b;
+}
+.field-note-heart {
+  position: absolute;
+  bottom: 20px;
+  right: 18px;
+  color: #a65761;
+  transform: rotate(-8deg);
+}
+.meadow-census {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-top: 13px;
+  font-size: 11px;
+  color: #58684d;
+}
+.meadow-census b {
+  font-weight: 800;
+  color: #34482b;
+}
+.meadow-census > i {
+  height: 12px;
+  border-left: 1px solid #76926369;
+}
+.parade-control {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 0 6px 10px;
+  font-size: 10px;
+  color: #4b633f;
+}
+.meadow-parade {
+  position: relative;
+  height: 124px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+        90deg,
+        var(--color-grass) 0 8px,
+        transparent 8px 24px,
+        var(--color-grass) 24px 40px,
+        transparent 40px 48px
+      )
+      0 99px / 100% 8px no-repeat,
+    linear-gradient(var(--color-grass), var(--color-grass)) 0 107px / 100% 17px no-repeat;
+}
+.parade-track {
+  display: flex;
+  width: max-content;
+  padding-top: 10px;
+  animation: meadow-stroll 65s linear infinite;
+}
+.parade-group {
+  display: flex;
+  gap: 72px;
+  flex-shrink: 0;
+  padding-right: 72px;
+}
+.parade-sprite {
+  width: 88px;
+  flex-shrink: 0;
+}
+.is-paused .parade-track {
+  animation-play-state: paused;
+}
+@keyframes meadow-stroll {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.parade-flower {
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 8px;
+  background: #557d3d;
+}
+.parade-flower::before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  left: 0;
+  top: -4px;
+  background: #ffe9a7;
+  box-shadow:
+    -4px 0 #fff6db,
+    4px 0 #fff6db,
+    0 -4px #fff6db,
+    0 4px #fff6db;
+}
+.flower-one {
+  left: 12%;
+}
+.flower-two {
+  left: 57%;
+}
+.flower-three {
+  left: 87%;
+}
+.flower-two::before {
+  background: #d85d77;
+  box-shadow:
+    -4px 0 #ffd2dc,
+    4px 0 #ffd2dc,
+    0 -4px #ffd2dc,
+    0 4px #ffd2dc;
+}
+.meadow-nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #fbfdf7f5;
+  border-bottom: 1px solid #e3e9dc;
+  backdrop-filter: blur(12px);
+}
+.meadow-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 68px;
+}
+.meadow-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.meadow-nav-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 0 16px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6a6b62;
+  white-space: nowrap;
+}
+.meadow-nav-item:hover {
+  background: #edf2e6;
+  color: var(--color-ink);
+}
+.meadow-nav-item[aria-current='page'] {
+  background: var(--color-ink);
+  color: white;
+}
+.nav-room-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  background: #ffffff33;
+  border-radius: 4px;
+  padding-inline: 3px;
+  font-size: 9px;
+}
+.meadow-nav-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #7b8072;
+}
+.meadow-nav-note > span {
+  width: 5px;
+  height: 5px;
+  background: #6f9d52;
+  border-radius: 50%;
+}
+.meadow-workspace {
+  padding-block: 38px 64px;
+  scroll-margin-top: 80px;
+  min-height: 420px;
+  outline: none;
+}
+.gallery-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+.gallery-heading .meadow-eyebrow {
+  font-size: 9px;
+}
+.gallery-heading h2 {
+  margin-block: 3px 7px;
+  font: 500 38px/1.05 var(--font-pixel);
+  letter-spacing: -0.035em;
+}
+.gallery-heading h2 span {
+  color: #6b944f;
+}
+.gallery-heading > div > p:last-child {
+  font-size: 12px;
+  color: #74776b;
+  line-height: 1.6;
+}
+.gallery-help {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #59654e;
+  padding: 5px 0 5px 10px;
+  white-space: nowrap;
+}
+.gallery-help:hover {
+  color: #2d4820;
+  text-decoration: underline;
+}
+.gallery-tips {
+  padding: 16px 20px;
+  background: #edf5e5;
+  border-left: 3px solid #8bb86c;
+  border-radius: 0 7px 7px 0;
+  margin-bottom: 20px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #4f6043;
+}
+.gallery-toolbar {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) auto auto;
+  gap: 9px;
+}
+.meadow-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 46px;
+  padding-inline: 15px;
+  background: #edf2e8;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #7b8471;
+}
+.meadow-search input {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  font-size: 12px;
+  color: var(--color-ink);
+  outline: none;
+}
+.meadow-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+.meadow-search input::placeholder {
+  color: #7a8271;
+}
+.meadow-search > button {
+  display: grid;
+  place-items: center;
+  padding: 5px;
+}
+.meadow-search:focus-within {
+  border-color: #70865c;
+  box-shadow: 0 0 0 2px #70865c29;
+}
+.meadow-action-select {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  background: #edf2e8;
+  padding-inline: 13px 10px;
+  border-radius: 7px;
+  color: #738068;
+}
+.meadow-action-select > span {
+  font-size: 11px;
+}
+.meadow-action-select select {
+  max-width: 180px;
+  min-width: 0;
+  height: 46px;
+  font: 550 11px var(--font-sans);
+  color: #35452c;
+  background: transparent;
+}
+.meadow-action-select option {
+  background: white;
+}
+.gallery-pause {
+  width: 46px;
+  height: 46px;
+  background: #edf2e8;
+}
+.gallery-pause:hover {
+  background: #e1ebd7;
+}
+.gallery-filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-block: 15px 21px;
+}
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.meadow-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 12px;
+  background: transparent;
+  color: #727b68;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.meadow-filter:hover {
+  background: #edf2e8;
+}
+.meadow-filter[aria-pressed='true'] {
+  background: #e7efdf;
+  border-color: #cfddc4;
+  color: #384e2a;
+}
+.meadow-filter > span {
+  margin-left: 2px;
+  font-size: 9px;
+}
+.gallery-results {
+  font-size: 10px;
+  color: #7e8576;
+  text-align: right;
+  white-space: nowrap;
+}
+.meadow-pets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 17px;
+  list-style: none;
+}
+.meadow-pets > li {
+  min-width: 0;
+  display: flex;
+}
+.meadow-pet-card {
+  --s: 5px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--pet) 15%, white);
+  clip-path: polygon(
+    0 calc(2 * var(--s)),
+    var(--s) calc(2 * var(--s)),
+    var(--s) var(--s),
+    calc(2 * var(--s)) var(--s),
+    calc(2 * var(--s)) 0,
+    calc(100% - 2 * var(--s)) 0,
+    calc(100% - 2 * var(--s)) var(--s),
+    calc(100% - var(--s)) var(--s),
+    calc(100% - var(--s)) calc(2 * var(--s)),
+    100% calc(2 * var(--s)),
+    100% calc(100% - 2 * var(--s)),
+    calc(100% - var(--s)) calc(100% - 2 * var(--s)),
+    calc(100% - var(--s)) calc(100% - var(--s)),
+    calc(100% - 2 * var(--s)) calc(100% - var(--s)),
+    calc(100% - 2 * var(--s)) 100%,
+    calc(2 * var(--s)) 100%,
+    calc(2 * var(--s)) calc(100% - var(--s)),
+    var(--s) calc(100% - var(--s)),
+    var(--s) calc(100% - 2 * var(--s)),
+    0 calc(100% - 2 * var(--s))
+  );
+}
+.meadow-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  width: 100%;
+  padding: 28px 12px 17px;
+  text-align: center;
+  background: color-mix(in oklab, var(--pet) 31%, white);
+  transition: background 0.16s;
+}
+.meadow-tile:hover {
+  background: color-mix(in oklab, var(--pet) 49%, white);
+}
+.meadow-tile:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 4px #536b40;
+}
+.tile-species {
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  font:
+    8px ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+  opacity: 0.53;
+}
+.tile-in-room {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: absolute;
+  right: 12px;
+  top: 11px;
+  font:
+    7px ui-monospace,
+    monospace;
+  color: #465b39;
+}
+.tile-sprite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 126px;
+  width: 100%;
+  margin-bottom: 3px;
+  transition: transform 0.18s;
+}
+.meadow-tile:hover .tile-sprite {
+  transform: translateY(-5px);
+}
+.meadow-tile-name {
+  display: block;
+  font: 500 26px/1.1 var(--font-pixel);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.meadow-tile-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  margin-top: 3px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #595861;
+}
+.tile-trait {
+  margin-top: 8px;
+  color: #6c6a74;
+  font-size: 9px;
+}
+.meadow-tile-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 11px 8px;
+  gap: 3px;
+}
+.tile-customize {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  color: #645f6b;
+  padding-block: 5px;
+}
+.tile-customize:hover {
+  color: var(--color-ink);
+}
+.tile-icon {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 5px;
+  color: #7d7a82;
+}
+.tile-icon:hover {
+  background: #ffffff9c;
+}
+.tile-icon[aria-pressed='true'] {
+  color: #4d7439;
+  background: #ffffff9c;
+}
+.tile-heart[aria-pressed='true'] {
+  color: #bd4661;
+}
+.gallery-load-more {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 34px;
+}
+.gallery-load-more > p {
+  color: #7c8273;
+  font-size: 11px;
+  text-align: center;
+}
+.gallery-load-more .meadow-btn {
+  border-color: #dce4d4;
+}
+.gallery-show-all {
+  font-size: 10px;
+  color: #5c6f4e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.meadow-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 60px 20px;
+  text-align: center;
+  background: #f0f5e9;
+  border-radius: 8px;
+}
+.empty-pixel-flower {
+  font-size: 36px;
+  color: #6c8e53;
+}
+.meadow-empty h3 {
+  font: 500 28px var(--font-pixel);
+}
+.meadow-empty p {
+  max-width: 400px;
+  font-size: 12px;
+  color: #657259;
+  line-height: 1.7;
+}
+.meadow-profile {
+  border: 1px solid #d2ddc8;
+  box-shadow: 0 20px 80px #16210b2e;
+  border-radius: 10px;
+}
+.meadow-profile > .sticky {
+  border-bottom: 1px solid #e1e8d9;
+}
+.meadow-profile-stage {
+  border-color: #d8e1cf;
+}
+.meadow-invitation {
+  background: #e9f2de;
+  border-block: 1px solid #dee9d2;
+}
+.invitation-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 35px;
+}
+.invitation-inner h2 {
+  margin-top: 7px;
+  font: 500 30px/1.2 var(--font-pixel);
+  letter-spacing: -0.03em;
+}
+.invitation-inner > div > p:last-child {
+  margin-top: 8px;
+  color: #6a775d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.meadow-footer {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.meadow-footer > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 17px var(--font-pixel);
+  color: #5a6e4b;
+}
+.footer-byline {
+  margin-left: 3px;
+  font: 10px var(--font-sans);
+  color: #8b9282;
+}
+.meadow-footer > p {
+  display: flex;
+  gap: 15px;
+  color: #818979;
+  font-size: 10px;
+}
+.meadow-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #647655;
+}
+.meadow-toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  z-index: 250;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 14px 20px;
+  border-radius: 8px;
+  background: var(--color-ink);
+  color: white;
+  font-size: 12px;
+  box-shadow: 0 4px 20px #2a243329;
+}
+
+@media (min-width: 1440px) {
+  .meadow-intro {
+    padding-top: 48px;
+    padding-bottom: 32px;
+  }
+}
+@media (max-width: 1080px) {
+  .meadow-pets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .meadow-nav-note {
+    display: none;
+  }
+  .meadow-field-note {
+    margin-right: 5px;
+    width: 200px;
+    flex-basis: 200px;
+  }
+}
+@media (max-width: 800px) {
+  .meadow-wrap {
+    width: calc(100% - 40px);
+  }
+  .brand-caption,
+  .brand-divider {
+    display: none;
+  }
+  .meadow-field-note {
+    display: none;
+  }
+  .meadow-intro {
+    padding-top: 30px;
+  }
+  .meadow-intro h1 {
+    font-size: 66px;
+  }
+  .meadow-pets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+  }
+  .gallery-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .meadow-search {
+    grid-column: 1 / -1;
+  }
+  .meadow-action-select select {
+    flex: 1;
+    max-width: none;
+  }
+  .gallery-filter-row {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .gallery-results {
+    width: 100%;
+    text-align: left;
+  }
+  .invitation-inner {
+    align-items: start;
+    flex-direction: column;
+  }
+  .meadow-footer {
+    align-items: start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    padding-block: 22px;
+  }
+}
+@media (max-width: 520px) {
+  .meadow-wrap {
+    width: calc(100% - 32px);
+  }
+  .meadow-topbar {
+    min-height: 66px;
+    gap: 8px;
+  }
+  .brand-flower {
+    width: 26px;
+  }
+  .meadow-brand {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .meadow-github {
+    display: none;
+  }
+  .meadow-btn-small {
+    font-size: 10px;
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  .meadow-intro h1 {
+    font-size: clamp(43px, 12vw, 62px);
+    gap: 10px;
+  }
+  .meadow-eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+  .meadow-description {
+    font-size: 13px;
+  }
+  .meadow-hero-actions {
+    gap: 7px;
+    margin-top: 18px;
+  }
+  .meadow-hero-actions .meadow-btn {
+    padding-inline: 13px;
+    min-height: 42px;
+    font-size: 11px;
+  }
+  .meadow-download {
+    padding: 5px 2px;
+    font-size: 10px;
+  }
+  .meadow-export-note {
+    font-size: 9px;
+  }
+  .meadow-census {
+    position: relative;
+    font-size: 9px;
+    gap: 9px;
+    padding-bottom: 21px;
+  }
+  .meadow-census > i {
+    height: 9px;
+  }
+  .parade-control {
+    position: absolute;
+    bottom: -8px;
+    right: 0;
+    font-size: 9px;
+    z-index: 1;
+  }
+  .meadow-nav-inner {
+    min-height: 62px;
+  }
+  .meadow-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 2px;
+  }
+  .meadow-nav-item {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+    padding: 5px 2px;
+    font-size: 9px;
+    min-height: 48px;
+  }
+  .nav-room-count {
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    min-width: 14px;
+    height: 14px;
+    font-size: 8px;
+  }
+  .meadow-nav-item svg {
+    width: 14px;
+    height: 14px;
+  }
+  .meadow-workspace {
+    padding-top: 26px;
+    padding-bottom: 38px;
+    scroll-margin-top: 73px;
+  }
+  .gallery-heading {
+    position: relative;
+    display: block;
+    margin-bottom: 18px;
+  }
+  .gallery-heading h2 {
+    font-size: 30px;
+  }
+  .gallery-heading > div > p:last-child {
+    max-width: 230px;
+    font-size: 10px;
+  }
+  .gallery-help {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    font-size: 9px;
+    margin-top: 0;
+    gap: 4px;
+  }
+  .meadow-search {
+    padding-inline: 11px;
+  }
+  .meadow-search input {
+    font-size: 11px;
+  }
+  .meadow-filter {
+    padding-inline: 9px;
+    min-height: 33px;
+    font-size: 9px;
+  }
+  .gallery-filters {
+    gap: 3px;
+  }
+  .meadow-pets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .meadow-tile {
+    padding-inline: 9px;
+    padding-bottom: 14px;
+  }
+  .tile-sprite {
+    height: 121px;
+  }
+  .meadow-tile-name {
+    font-size: 24px;
+  }
+  .meadow-tile-title {
+    min-height: 34px;
+    font-size: 9px;
+  }
+  .tile-trait {
+    font-size: 8px;
+  }
+  .tile-in-room {
+    font-size: 0;
+  }
+  .meadow-tile-footer {
+    padding-inline: 9px;
+    gap: 1px;
+  }
+  .tile-icon {
+    width: 25px;
+  }
+  .tile-customize {
+    font-size: 8px;
+    gap: 2px;
+  }
+  .tile-customize svg {
+    width: 10px;
+  }
+  .invitation-inner h2 {
+    font-size: 27px;
+  }
+  .meadow-footer > p {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 9px;
+  }
+}
+@media (max-width: 350px) {
+  .meadow-nav-item {
+    padding-inline: 2px;
+    gap: 3px;
+  }
+  .brand-flower {
+    display: none;
+  }
+  .gallery-help {
+    display: none;
+  }
+  .meadow-filter {
+    padding-inline: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .parade-track {
+    animation: none;
+  }
+  .meadow-tile:hover .tile-sprite {
+    transform: none;
+  }
+}

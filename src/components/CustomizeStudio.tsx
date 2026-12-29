@@ -1,7 +1,8 @@
 import { useMemo, useState, useEffect } from 'react';
 import { Shuffle, RotateCcw, Download, Sparkles, Sliders, Palette, Paintbrush, Check, Heart, MessageSquare } from 'lucide-react';
 import type { AccessoryId, PetPalette, PetSpec, PetStats } from '../pets/types';
-import { DEFAULT_PETS, PERSONALITIES } from '../pets/pets';
+import { PERSONALITIES } from '../pets/pets';
+import { CATALOG_PETS } from '../pets/catalog';
 import { ACCESSORY_LIST } from '../pets/sprites';
 import { PALETTE_THEMES, BRUSH_SWATCHES, shadeHex } from '../pets/color';
 import { PetSprite } from './PetSprite';
@@ -102,7 +103,7 @@ export function CustomizeStudio({
     window.setTimeout(() => setToast((t) => (t === msg ? null : t)), 2400);
   };
 
-  const defaultPet = DEFAULT_PETS.find((d) => d.id === pet.id) ?? pet;
+  const defaultPet = CATALOG_PETS.find((d) => d.id === pet.id) ?? pet;
   const isFactory = JSON.stringify(pet) === JSON.stringify(defaultPet);
 
   const baseForPaint = useMemo(() => getPetLocalBaseMatrix(pet.species, pet.accessory, undefined, true), [pet.species, pet.accessory]);

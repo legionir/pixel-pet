@@ -4,9 +4,7 @@ import { BUILTIN_ACTIONS as ENGINE_ACTIONS } from '../pets/actions';
 import { SPECIES_META } from '../pets/sprites';
 import { playSfx } from '../utils/sound';
 
-const PROMPT_FA = `با استفاده از راهنمای پیکسل‌پت (https://raw.githubusercontent.com/legionir/pixel-pet/main/docs/AGENT_GUIDE.md)، یک پک با N شخصیت جدید بساز: [توضیحشان بده]. هرجا گونه‌ی آماده جور نبود، گونه‌ی جدید را با پیکسل‌آرت ۲۴ ستونی طبق بخش ۴ طراحی کن. به هر شخصیت پالت رنگ، آمار، شخصیت، جمله‌ها و actionQuotes بده، به‌علاوه یک اکشن امضای اختصاصی. لازم نیست گونه‌ها واقعی باشند. فقط JSON پک را برگردان.`;
-
-const PROMPT_EN = `Using the PixelPet agent guide (https://raw.githubusercontent.com/legionir/pixel-pet/main/docs/AGENT_GUIDE.md), create a pack with N new characters: [describe them]. Use built-in species where they fit; otherwise design a custom species as 24-column pixel art following §4. Give each pet a palette, stats, personality, quotes and actionQuotes, plus one signature custom action. Species do not have to be real. Return only the JSON pack.`;
+const PROMPT_EN = `Using the PixelPet agent guide (https://raw.githubusercontent.com/legionir/pixel-pet/main/docs/AGENT_GUIDE.md), create a pack with N new characters: [describe them]. Use built-in species where they fit; otherwise design a custom species as 24-column pixel art following §4. Give each pet a palette, stats, personality, quotes and actionQuotes, plus one signature custom action. Species do not have to be real. Use English for every name, title, description, trait and speech line. Return only the JSON pack.`;
 
 const LINKS: { label: string; href: string }[] = [
   { label: 'Agent guide (raw)', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/docs/AGENT_GUIDE.md' },
@@ -16,6 +14,7 @@ const LINKS: { label: string; href: string }[] = [
   { label: 'CDN mirror (jsDelivr)', href: 'https://cdn.jsdelivr.net/gh/legionir/pixel-pet@main/lib/pixel-pet.umd.js' },
   { label: 'Frog example pack', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/examples/frog-pack.json' },
   { label: 'Ten new pets pack (agent)', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/examples/ten-new-pets-pack.json' },
+  { label: 'New pets pack (105 pets, English)', href: 'https://legionir.github.io/pixel-pet/examples/new-pets-pack.json' },
   { label: 'From-zips pack (60 pets)', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/examples/from-zips-pack.json' },
 ];
 
@@ -48,16 +47,16 @@ const TOKENS: [string, string, string][] = [
 ];
 
 export function Guide() {
-  const [copied, setCopied] = useState<'fa' | 'en' | null>(null);
+  const [copied, setCopied] = useState(false);
 
-  const copy = async (text: string, which: 'fa' | 'en') => {
+  const copy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
       playSfx('click');
-      setCopied(which);
-      window.setTimeout(() => setCopied(null), 1600);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
     } catch {
-      setCopied(null);
+      setCopied(false);
     }
   };
 
@@ -82,18 +81,12 @@ export function Guide() {
             <Terminal size={20} /> Prompt template (§8)
           </h3>
           <div className="flex gap-2">
-            <button type="button" onClick={() => copy(PROMPT_FA, 'fa')} className="pixel-btn px-3 py-1.5 text-xs font-bold bg-card">
-              {copied === 'fa' ? <Check size={14} /> : <Copy size={14} />} Copy فارسی
-            </button>
-            <button type="button" onClick={() => copy(PROMPT_EN, 'en')} className="pixel-btn px-3 py-1.5 text-xs font-bold bg-card">
-              {copied === 'en' ? <Check size={14} /> : <Copy size={14} />} Copy English
+            <button type="button" onClick={() => copy(PROMPT_EN)} className="pixel-btn px-3 py-1.5 text-xs font-bold bg-card">
+              {copied ? <Check size={14} /> : <Copy size={14} />} Copy English
             </button>
           </div>
         </div>
         <div className="p-4 space-y-3">
-          <pre dir="rtl" className="whitespace-pre-wrap rounded-xl border-2 border-dashed border-ink/25 bg-paper px-4 py-3 text-[13px] font-semibold leading-7 text-ink/85 text-right">
-            {PROMPT_FA}
-          </pre>
           <pre dir="ltr" className="whitespace-pre-wrap rounded-xl border-2 border-dashed border-ink/25 bg-paper px-4 py-3 text-left font-mono text-[12px] leading-6 text-ink/75">
             {PROMPT_EN}
           </pre>

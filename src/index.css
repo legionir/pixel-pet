@@ -1,125 +1,159 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import './meadow.css';
+
+@font-face {
+  font-family: 'Pixelify Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('@fontsource-variable/pixelify-sans/files/pixelify-sans-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+}
 
 @theme {
-  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
-  --font-silk: "Silkscreen", ui-monospace, monospace;
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --color-paper: #f4efe6;
-  --color-card: #fffdf8;
+  --font-pixel: 'Pixelify Sans Variable', ui-monospace, monospace;
+  --font-silk: 'Pixelify Sans Variable', ui-monospace, monospace;
+  --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #fbfdf7;
+  --color-card: #ffffff;
   --color-ink: #2a2433;
-  --color-ink-soft: #5f566b;
-  --color-pinky: #ff6b93;
-  --color-minty: #5eead4;
-  --color-butter: #ffd43b;
-  --color-lilac: #c4b5fd;
-  --color-skysoft: #a8d8ff;
+  --color-ink-soft: #68715e;
+  --color-pinky: #bc3f5c;
+  --color-minty: #c9e8b9;
+  --color-butter: #f4dfa2;
+  --color-lilac: #d9cff2;
+  --color-skysoft: #dcecf0;
+  --color-meadow: #cdebb9;
+  --color-grass: #7cc36a;
+  --color-berry: #bc3f5c;
 }
 
 html {
   font-family: var(--font-sans);
-  background-color: #f4efe6;
+  background-color: var(--color-paper);
   color: #2a2433;
   -webkit-font-smoothing: antialiased;
 }
 
 body {
   margin: 0;
-  background-color: #f4efe6;
-  background-image: radial-gradient(rgba(42, 36, 51, 0.085) 1.2px, transparent 1.2px);
-  background-size: 20px 20px;
+  background-color: var(--color-paper);
   min-height: 100vh;
 }
 
-button {
+button,
+select {
   cursor: pointer;
 }
-
-.pixel-card {
-  background-color: #fffdf8;
-  border: 2px solid #2a2433;
-  border-radius: 14px;
-  box-shadow: 4px 4px 0 #2a2433;
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+:focus-visible {
+  outline: 3px solid #526e3f;
+  outline-offset: 3px;
 }
 
-.pixel-card-flat {
-  background-color: #fffdf8;
-  border: 2px solid #2a2433;
-  border-radius: 12px;
-}
+/* Existing editors and habitat controls share the meadow's softer palette. */
+@layer components {
+  .pixel-card {
+    background-color: #ffffff;
+    border: 1px solid #d9e1d0;
+    border-radius: 9px;
+    box-shadow: 0 2px 0 #e7eddc;
+  }
 
-.pixel-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  border: 2px solid #2a2433;
-  border-radius: 10px;
-  background-color: #fffdf8;
-  color: #2a2433;
-  box-shadow: 3px 3px 0 #2a2433;
-  font-weight: 600;
-  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
-  user-select: none;
-}
+  .pixel-card-flat {
+    background-color: #fffdf8;
+    border: 1px solid #d9e1d0;
+    border-radius: 9px;
+  }
 
-.pixel-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 #2a2433;
-}
+  .pixel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border: 1px solid #ccd8c2;
+    border-radius: 6px;
+    background-color: #fffdf8;
+    color: #2a2433;
+    box-shadow: 0 1px 0 #ccd8c2;
+    font-weight: 600;
+    transition:
+      transform 90ms ease,
+      box-shadow 90ms ease,
+      background-color 120ms ease;
+    user-select: none;
+  }
 
-.pixel-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 #2a2433;
-}
+  .pixel-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 0 #ccd8c2;
+  }
 
-.pixel-btn-primary {
-  background-color: #ff6b93;
-  color: #2a2433;
-}
+  .pixel-btn:active {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
 
-.pixel-btn-primary:hover {
-  background-color: #ff82a5;
-}
+  .pixel-btn-primary {
+    background-color: #edcad2;
+    color: #2a2433;
+  }
 
-.pixel-btn-mint {
-  background-color: #5eead4;
-  color: #2a2433;
-}
+  .pixel-btn-primary:hover {
+    background-color: #e8b6c1;
+  }
 
-.pixel-btn-mint:hover {
-  background-color: #7ef3df;
-}
+  .pixel-btn-mint {
+    background-color: #c9e8b9;
+    color: #2a2433;
+  }
 
-.pixel-btn-butter {
-  background-color: #ffd43b;
-  color: #2a2433;
-}
+  .pixel-btn-mint:hover {
+    background-color: #badaaa;
+  }
 
-.pixel-btn-butter:hover {
-  background-color: #ffe066;
-}
+  .pixel-btn-butter {
+    background-color: #f4dfa2;
+    color: #2a2433;
+  }
 
-.pixel-btn-ink {
-  background-color: #2a2433;
-  color: #fffdf8;
-  box-shadow: 3px 3px 0 #ff6b93;
-}
+  .pixel-btn-butter:hover {
+    background-color: #ead38d;
+  }
 
-.pixel-btn-ink:hover {
-  box-shadow: 4px 4px 0 #ff6b93;
-}
+  .pixel-btn-ink {
+    background-color: #2a2433;
+    color: #fffdf8;
+    box-shadow: 0 2px 0 #768366;
+  }
 
-.pixel-input {
-  background: #fffdf8;
-  border: 2px solid #2a2433;
-  border-radius: 10px;
-  box-shadow: inset 2px 2px 0 rgba(42, 36, 51, 0.07);
-  outline: none;
-  transition: box-shadow 120ms ease;
-}
+  .pixel-btn-ink:hover {
+    box-shadow: 0 3px 0 #768366;
+  }
 
-.pixel-input:focus {
-  box-shadow: 0 0 0 3px #ffd43b, inset 2px 2px 0 rgba(42, 36, 51, 0.06);
+  .pixel-input {
+    background: #fffdf8;
+    border: 1px solid #ccd8c2;
+    border-radius: 6px;
+    box-shadow: inset 2px 2px 0 rgba(42, 36, 51, 0.07);
+    outline: none;
+    transition: box-shadow 120ms ease;
+  }
+
+  .pixel-input:focus {
+    box-shadow:
+      0 0 0 3px #b7cda4,
+      inset 2px 2px 0 rgba(42, 36, 51, 0.06);
+  }
 }
 
 .checkerboard {
@@ -130,7 +164,11 @@ button {
     linear-gradient(45deg, transparent 75%, #e6e1d6 75%),
     linear-gradient(-45deg, transparent 75%, #e6e1d6 75%);
   background-size: 16px 16px;
-  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+  background-position:
+    0 0,
+    0 8px,
+    8px -8px,
+    -8px 0px;
 }
 
 .pixelated {
@@ -139,7 +177,7 @@ button {
 }
 
 /* Chunky range sliders */
-input[type="range"].pixel-range {
+input[type='range'].pixel-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
@@ -150,7 +188,7 @@ input[type="range"].pixel-range {
   outline: none;
 }
 
-input[type="range"].pixel-range::-webkit-slider-thumb {
+input[type='range'].pixel-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 20px;
@@ -162,7 +200,7 @@ input[type="range"].pixel-range::-webkit-slider-thumb {
   cursor: grab;
 }
 
-input[type="range"].pixel-range::-moz-range-thumb {
+input[type='range'].pixel-range::-moz-range-thumb {
   width: 20px;
   height: 20px;
   background: #ff6b93;
@@ -180,8 +218,13 @@ input[type="range"].pixel-range::-moz-range-thumb {
 }
 
 @keyframes floaty {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
 }
 
 .animate-floaty {
@@ -189,14 +232,29 @@ input[type="range"].pixel-range::-moz-range-thumb {
 }
 
 @keyframes popIn {
-  0% { opacity: 0; transform: translateY(6px) scale(0.95); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @keyframes floatUpFade {
-  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.7); }
-  20% { opacity: 1; transform: translate(-50%, -8px) scale(1.05); }
-  100% { opacity: 0; transform: translate(-50%, -46px) scale(1); }
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -46px) scale(1);
+  }
 }
 
 .animate-float-up {
@@ -204,8 +262,13 @@ input[type="range"].pixel-range::-moz-range-thumb {
 }
 
 @keyframes cloudDrift {
-  0%, 100% { transform: translateX(0px); }
-  50% { transform: translateX(18px); }
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(18px);
+  }
 }
 
 .animate-cloud {
@@ -220,7 +283,11 @@ input[type="range"].pixel-range::-moz-range-thumb {
     linear-gradient(45deg, transparent 75%, var(--floor-b) 75%),
     linear-gradient(-45deg, transparent 75%, var(--floor-b) 75%);
   background-size: 32px 32px;
-  background-position: 0 0, 0 16px, 16px -16px, -16px 0px;
+  background-position:
+    0 0,
+    0 16px,
+    16px -16px,
+    -16px 0px;
 }
 
 .animate-pop {

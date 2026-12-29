@@ -35,6 +35,7 @@ import {
   validateSpecies,
 } from '../pets/sprites';
 import { buildTokenMap, resolveColor, FIXED_TOKENS, PALETTE_THEMES } from '../pets/color';
+import { CATALOG_PETS, CATALOG_ACTIONS, registerCatalogSpecies } from '../pets/catalog';
 
 export type { AccessoryId, ActionDef, CustomSpeciesDef, FrameSpec, PetPack, PetSpec };
 
@@ -69,24 +70,26 @@ export {
 
 /* ------------------------------ registries ------------------------------- */
 
+registerCatalogSpecies();
+
 const extraPets = new Map<string, PetSpec>();
 const extraActions = new Map<string, ActionDef>();
 
 export function listPets(): PetSpec[] {
-  const out = DEFAULT_PETS.filter((p) => !extraPets.has(p.id));
+  const out = CATALOG_PETS.filter((p) => !extraPets.has(p.id));
   return [...out, ...extraPets.values()];
 }
 
 export function listActions(): ActionDef[] {
-  return [...BUILTIN_ACTIONS.filter((a) => !extraActions.has(a.id)), ...extraActions.values()];
+  return [...BUILTIN_ACTIONS, ...CATALOG_ACTIONS].filter((a) => !extraActions.has(a.id)).concat([...extraActions.values()]);
 }
 
 export function getPet(id: string): PetSpec | undefined {
-  return extraPets.get(id) ?? DEFAULT_PETS.find((p) => p.id === id);
+  return extraPets.get(id) ?? CATALOG_PETS.find((p) => p.id === id);
 }
 
 export function getAction(id: string): ActionDef | undefined {
-  return extraActions.get(id) ?? BUILTIN_ACTIONS.find((a) => a.id === id);
+  return extraActions.get(id) ?? BUILTIN_ACTIONS.find((a) => a.id === id) ?? CATALOG_ACTIONS.find((a) => a.id === id);
 }
 
 /** Build a complete PetSpec from a partial one (missing fields get friendly defaults). */

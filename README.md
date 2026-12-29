@@ -1,8 +1,10 @@
-# 🐾 Pixel Pet — BitBuddy Pet Lab v2
+# Pixel Meadow — PixelPet Playground
 
-Eleven tiny pixel pets with real personalities **and** needs. Watch them live in a habitat, test every character × every action in the gallery, recolor and hand‑paint them, build your own animations, and export everything.
+187 tiny pixel pets with real personalities **and** needs. Watch them live in a habitat, test every character × every action in the gallery, recolor and hand‑paint them, build your own animations, and export everything.
 
 **Live demo:** https://legionir.github.io/pixel-pet/
+
+**Pixel Meadow** is the default English demo, adapted from the green meadow template in `new/pixelpet.zip`. It keeps the original scrolling parade and stepped pixel cards, now connected to the complete pet lab rather than a separate 50-pet viewer.
 
 This repo merges the best parts of three earlier prototypes:
 
@@ -35,6 +37,7 @@ The engine is also published as a framework-free bundle, so you (or an AI agent)
 | Playground (paste a pack, preview all pets) | https://legionir.github.io/pixel-pet/examples/playground.html |
 | Example pack (frog species + pet + action) | [`examples/frog-pack.json`](examples/frog-pack.json) |
 | Ten new pets pack (dragon, fox, owl, penguin, axolotl, mushroom, octopus, unicorn, turtle, bat — 10 custom species + 10 signature actions) | [`examples/ten-new-pets-pack.json`](examples/ten-new-pets-pack.json) |
+| New pets pack (105 characters, 41 species, 18 actions; English names, profiles and dialogue; auto-loaded in the app and library) | [`examples/new-pets-pack.json`](examples/new-pets-pack.json) |
 | From-zips pack (60 characters merged from the six uploaded zip packs, ids prefixed `z1-`–`z6-`; auto-loaded into the app roster & gallery) | [`examples/from-zips-pack.json`](examples/from-zips-pack.json) |
 
 ```html
@@ -60,11 +63,15 @@ Import a pack into the app with **Code / Export → Import .json Pack** or **pas
 ## Using it
 
 - **Habitat** – the room. Click a pet to boop it, click the floor to send the selected pet there, or steer with ← → / A D. *Snack* drops a treat, *Play* and *Nap* fix needs, *Party!* gets everyone dancing. Toggle *Personality AI* to let pets decide for themselves. The room starts empty: use the room picker below the stage (or the house button on any pet/profile) to invite characters in or move them out (persisted).
-- **Pets** – every pet side by side. Click a pet to open its full profile: details, stats, palette, species art, every action with live preview, frame strip and PNG downloads (sprite sheet + portrait); from there jump into Customize, the Action Lab or the room.
+- **Pets** – the default home page. Search all 187 pets by name, title, species or trait; filter custom/classic bodies or device-local favorites. Browse 30 cards at a time, load more, or show everyone. Choose one action for everyone, pause previews, or let their personalities lead. Click a pet to open its full profile: details, stats, palette, species art, every action with live preview, frame strip and PNG downloads (sprite sheet + portrait); copy/download a self-contained single-pet JSON pack; from there jump into Customize, the Action Lab or the room.
 - **Studio** – paint a brand-new 24×24 character from scratch (body art + face paint over the auto face, eye position/spacing presets, limbs, mouth style, palette, stats) and save it straight into the roster.
 - **Customize** – part of the pet profile flow (open it from a pet's profile): 1‑click color themes, accessories, personality sliders and a pixel paint editor.
 - **Action Lab** – remix or create actions frame by frame (eyes, mouth, arms, legs, props, emotes, hand‑painted pixels) and export PNG sprite sheets.
-- **Code / Export** – export/import JSON packs of pets and custom actions.
+- **Code / Export** – export/import JSON packs of pets and custom actions. The hero's **Copy full pack** and **Download JSON** include the current roster, custom bodies, and actions, including your edits.
+
+The meadow works as a static, single-file site: no database, account, `/api/pack`, or `/api/hearts` is needed. Favorites are explicitly local to the device, not shared vote totals. Existing habitat picks, needs, edits, bonds, actions and imports keep their original storage keys. Factory reset restores the full catalog and clears local favorites and room picks.
+
+The parade has a pause control, and sprite previews respect reduced-motion preferences. The layout supports small screens and keyboard navigation, with search labels, visible focus, and focus trapping in pet profiles. Fonts are bundled locally (no external font requests); see [`docs/FONT_LICENSES.md`](docs/FONT_LICENSES.md).
 
 ## Codex desktop pets
 
@@ -83,7 +90,7 @@ The package is prepared as `@legionir/pixel-pet` (the unscoped name `pixel-pet` 
 ```bash
 npm run build:lib     # ESM + UMD bundles into lib/
 npm run build:types   # .d.ts into types/
-npm pack --dry-run    # preview the tarball (12 files, ~51 kB)
+npm pack --dry-run    # preview the package contents and size
 npm publish --access public   # rebuilds via prepublishOnly first
 ```
 
@@ -100,7 +107,7 @@ npm publish --access public   # rebuilds via prepublishOnly first
 | Scenes | `src/components/Scenes.tsx` |
 | Sounds | `src/utils/sound.ts` |
 
-Add an entry and the habitat buttons, gallery and autopilot pick it up automatically.
+Add an entry and the habitat buttons, gallery and autopilot pick it up automatically. The shared factory roster in `src/pets/catalog.ts` also loads the example packs for both the app and the framework-free library.
 
 ```ts
 // src/pets/actions.ts
@@ -116,20 +123,29 @@ Add an entry and the habitat buttons, gallery and autopilot pick it up automatic
 
 Frame options: eyes `normal wide happy closed sad heart wink focus` · mouth `smile cat open o sad flat yum beak` · arms `down up out wave hold` · legs `stand left right tuck sit` · props `laptop hammer coffee onigiri book gamepad flower ball` · emotes `hearts tear zzz note spark sparkle code steam question`.
 
----
 
-## راهنمای فارسی
+## Imported pet catalog
 
-ده حیوان خانگی پیکسلی با شخصیت و نیازهای واقعی. این مخزن نقاط قوت سه پروژه را روی **BitBuddy** (که کامل‌ترین شخصی‌سازی را داشت) ادغام کرده است:
+The app, ESM/UMD library, and `<pixel-pet>` component share **187 factory pets**, **112 custom species** (plus the 10 built-in bodies), and **92 actions** (15 built-in + 77 pack actions). No manual import is required. Existing saves gain the new factory pets without losing edits, and factory reset restores the entire catalog.
 
-- **از BitBuddy:** محیط زندگی با ۴ صحنه، هوش شخصیتی، استودیوی شخصی‌سازی (تم رنگ، شخصیت، نقاشی پیکسلی)، آزمایشگاه اکشن با ویرایشگر فریم و خروجی PNG، خروجی/ورودی JSON، صدای چیپ‌تیون
-- **از Mochi:** گربه‌ی Momo، نیازهای تاماگوچی (سیری، انرژی، شادی) که با زمان تغییر می‌کنند و رفتار را هدایت می‌کنند، نشان حالت، کنترل با کیبورد (← → یا A / D)، دکمه‌های Play و Nap، صحنه‌ی چمنزار با نرده
-- **از Pixel Pals:** کاراکترهای Tora، Biscuit، Clover و Bamboo، گالری کارت‌به‌کارت همه‌ی کاراکترها با نوار «Everyone»، جمله‌های مخصوص هر اکشن، راهنمای «Make it yours»، اکشن‌های Play و Think و Grumpy
+All files in `new/` were reviewed:
 
-**اجرا:** `npm install` و بعد `npm run dev`. خروجی `npm run build` یک فایل HTML تکی است.
+| Input | Result |
+| --- | --- |
+| `little-wonders-pixelpet-pack.json` | 50 pets, 1 species, 5 actions |
+| `pixelpet-50-pack.json` | 50 pets, 40 species, 8 actions; all names, titles, bios, traits, speech and action labels translated into English |
+| `pets.json` | 5 pets and 5 actions; parsed the JSON object after the introductory prose |
+| `pixelpet.zip` | Its public pack and database seed duplicate the loose 50-pet pack; included once |
+| `pixel-pet.zip` | Existing 11 core pets and 60-pet pack deduplicated; also includes the frog and ten-pet example packs, now auto-loaded (11 additional pets) |
+| `empty` | Empty placeholder; no pets |
 
-**دمو آنلاین:** با هر push روی `main`، نسخه‌ی دمو خودکار روی GitHub Pages به‌روز می‌شود.
+The three loose input packs are combined in [`examples/new-pets-pack.json`](examples/new-pets-pack.json), a valid, English-only, independently importable pack. Original intake files in `new/` are preserved for reference and are not shipped to the app or npm package. ASCII pet IDs remain stable for interoperability. The 50-pet pack's `mushling` species is namespaced as `pack50-mushling` to preserve its distinct artwork alongside the ten-pet pack's `mushling`.
 
-**شخصی‌سازی بدون کد:** از تب‌های Customize و Action Lab. **با کد:** همه چیز داده است؛ کافیست به `DEFAULT_PETS` یا `BUILTIN_ACTIONS` یک مورد اضافه کنید تا دکمه‌ها، گالری و هوش خودکار آن را بشناسند. میزان اثر هر اکشن روی نیازها در `src/pets/needs.ts` تنظیم می‌شود.
+Validation:
 
-**ساخت کاراکتر بیشتر با ایجنت:** فایل `docs/AGENT_GUIDE.md` همه‌ی قواعد (ساختار JSON، توکن‌های رنگ، شبکه‌ی ۲۴×۲۴ برای پیکسل‌آرت گونه‌های جدید، اکشن‌ها و یک قالب پرامپت) را دارد. لینک خام آن را همراه لینک باندل `https://legionir.github.io/pixel-pet/lib/pixel-pet.umd.js` به ایجنت بدهید؛ خروجی ایجنت یک پک JSON است که در تب Code / Export (یا Playground) ایمپورت می‌شود.
+```bash
+npm run typecheck
+npm test             # builds the library, validates catalog data and renders all pet/action frames
+npm run build:all
+npm run build:types
+```

@@ -1,5 +1,5 @@
-import type { ActionDef, PetSpec } from '../pets/types';
-import { renderPetBuffer } from '../pets/sprites';
+import type { ActionDef, PetPack, PetSpec } from '../pets/types';
+import { getCustomSpecies, renderPetBuffer } from '../pets/sprites';
 import { buildTokenMap, resolveColor } from '../pets/color';
 
 export function downloadBlob(blob: Blob, filename: string) {
@@ -42,7 +42,11 @@ export function exportSpriteSheetPNG(pet: PetSpec, action: ActionDef, scale = 8)
   });
 
   canvas.toBlob((blob) => {
-    if (blob) downloadBlob(blob, `${pet.name.toLowerCase()}-${action.name.toLowerCase().replace(/\s+/g, '-')}-sheet.png`);
+    if (blob)
+      downloadBlob(
+        blob,
+        `${pet.name.toLowerCase()}-${action.name.toLowerCase().replace(/\s+/g, '-')}-sheet.png`,
+      );
   }, 'image/png');
 }
 
@@ -75,4 +79,16 @@ export function exportPortraitPNG(pet: PetSpec, action: ActionDef, scale = 12) {
 export function downloadJSON(data: unknown, filename: string) {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   downloadBlob(blob, filename);
+}
+
+/** A portable, self-contained pack with just this pet and its referenced custom moves. */
+export function petPackFor(pet: PetSpec, actions: ActionDef[]): PetPack {
+  const used = new Set([pet.onPetAction, pet.onFeedAction, ...Object.keys(pet.actionQuotes ?? {})]);
+  return {
+    app: 'bitbuddy',
+    version: 2,
+    species: getCustomSpecies().filter((species) => species.id === pet.species),
+    pets: [pet],
+    customActions: actions.filter((action) => action.category === 'custom' && used.has(action.id)),
+  };
 }

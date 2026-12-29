@@ -187,7 +187,7 @@ export function CodeModal({ pets, customActions, onImportData, onResetAll, onClo
           <section className="rounded-xl border-2 border-[#D93D55]/40 bg-[#FFF1F3] p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h4 className="font-pixel text-base font-bold text-[#A32038]">Factory Reset Everything</h4>
-              <p className="text-xs text-ink-soft">Restores the built-in pets and removes imported pets, species & custom actions.</p>
+              <p className="text-xs text-ink-soft">Restores all factory pets, species & actions and removes your imports and edits.</p>
             </div>
             {confirmReset ? (
               <div className="flex items-center gap-2">

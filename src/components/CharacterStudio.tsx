@@ -492,8 +492,8 @@ export function CharacterStudio({ pets, allActions, onCreate }: CharacterStudioP
                   className="rounded-lg border-2 border-ink bg-white p-1 hover:-translate-y-0.5 transition"
                 >
                   <span className="flex">
-                    {[t.body, t.belly, t.accent, t.cheek].map((c) => (
-                      <span key={c} className="size-4 border border-ink/30" style={{ backgroundColor: c }} />
+                    {[t.body, t.belly, t.accent, t.cheek].map((c, index) => (
+                      <span key={`${index}-${c}`} className="size-4 border border-ink/30" style={{ backgroundColor: c }} />
                     ))}
                   </span>
                 </button>
