@@ -97,9 +97,9 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
     const { createElement } = await import('react');
     const renderApp = () => createElement(App);
     await mount(renderApp);
-    assert.equal(saved().pets.length, 187);
-    assert.equal(saved().customActions.length, 77);
-    assert.equal(saved().species.length, 112);
+    assert.equal(saved().pets.length, 237);
+    assert.equal(saved().customActions.length, 78);
+    assert.equal(saved().species.length, 162);
     assert.deepEqual(JSON.parse(localStorage.getItem('bitbuddy-habitat-ids-v1')), []);
     await t.test(
       'English meadow is the home page, with search, filters and progressive browsing',
@@ -108,7 +108,7 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
         assert.equal(button('Pets').getAttribute('aria-current'), 'page');
         assert.equal(container.querySelectorAll('.meadow-pet-card').length, 30);
         await click(button('Show everyone'));
-        assert.equal(container.querySelectorAll('.meadow-pet-card').length, 187);
+        assert.equal(container.querySelectorAll('.meadow-pet-card').length, 237);
         await click(button('Classic species'));
         const { BUILTIN_SPECIES } = await server.ssrLoadModule('/src/pets/sprites.ts');
         const visible = () =>
@@ -137,6 +137,27 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
         assert.equal(button('Play pet animations').getAttribute('aria-pressed'), 'true');
       },
     );
+
+    await t.test('per-pet actions, stats and personality reset remain available on gallery cards', async () => {
+      const lulu = container.querySelector('[aria-label="Action for Lulu"]');
+      const other = container.querySelector('[aria-label="Action for Thistle"]') ??
+        [...container.querySelectorAll('.tile-action-picker select')].find((select) => select !== lulu);
+      assert.ok(lulu && other);
+      assert.equal(lulu.value, 'boing');
+      assert.equal(other.value, 'boing');
+      await act(async () => {
+        lulu.value = 'sleep';
+        lulu.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+      });
+      assert.equal(lulu.value, 'sleep');
+      assert.equal(other.value, 'boing', 'per-pet override must not affect everyone');
+      assert.match(lulu.closest('details').textContent, /Energy.*Focus.*Chaos.*Charm/);
+      await click(button('Personality default'));
+      assert.equal(container.querySelector('[aria-label="Action for all pets"]').value, 'personality');
+      assert.notEqual(lulu.value, 'sleep', 'reset clears individual action overrides too');
+      assert.ok(container.querySelector('.gallery-code-guide').textContent.includes('Make it yours'));
+      assert.ok(container.querySelector('.gallery-code-guide').textContent.includes('Tune the needs'));
+    });
 
     await t.test('favorites are local, filterable, and safe to remove from an open profile', async () => {
       await click(button('Add Lulu to favorites'));
@@ -171,9 +192,9 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
         });
         await click(button('Copy full pack'));
         const pack = JSON.parse(clipboard);
-        assert.equal(pack.pets.length, 187);
-        assert.equal(pack.species.length, 112);
-        assert.equal(pack.customActions.length, 77);
+        assert.equal(pack.pets.length, 237);
+        assert.equal(pack.species.length, 162);
+        assert.equal(pack.customActions.length, 78);
         assert.doesNotMatch(clipboard, nonEnglishScript);
         const { petPackFor } = await server.ssrLoadModule('/src/utils/export.ts');
         const { CATALOG_PETS, CATALOG_ACTIONS } = await server.ssrLoadModule('/src/pets/catalog.ts');
@@ -217,6 +238,46 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
       });
       assert.equal(button('Pause parade').disabled, false);
     });
+    await t.test('animated profiles expose every frame, and the repaired JSON imports without duplication', async () => {
+      await setSearch('char_skipper');
+      await click(button('View Skipper details'));
+      const dialog = () => container.querySelector('[role="dialog"]');
+      const idle = [...dialog().querySelectorAll('button')].find((item) => item.textContent.trim() === 'Idle');
+      await click(idle);
+      assert.match(dialog().textContent, /3fps · 4f/);
+      assert.equal(dialog().querySelectorAll('[title^="idle-"]').length, 4);
+      await click(button('Close'));
+      await click(button('Code / Export'));
+      const source = readFileSync(new URL('../new/need_fix.json', import.meta.url), 'utf8');
+      for (let index = 0; index < 2; index++) {
+        const textarea = container.querySelector('textarea');
+        await act(async () => {
+          Object.getOwnPropertyDescriptor(dom.window.HTMLTextAreaElement.prototype, 'value').set.call(textarea, source);
+          textarea.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+        });
+        await click(button('Import pasted JSON'));
+        assert.match(container.textContent, /Imported 50 species, 50 pet\(s\) and 1 custom action\(s\)!/);
+        assert.equal(saved().pets.length, 237);
+        assert.equal(saved().species.length, 162);
+        assert.equal(saved().customActions.length, 78);
+      }
+      await click(button('Close modal'));
+    });
+
+    await t.test('Guide and room picker contain no source-archive links or badges', async () => {
+      await click(button('Guide'));
+      assert.doesNotMatch(container.textContent, /Ten new pets pack|New pets pack \(|From-zips|uploaded zip|zip-pack|ZIP [1-6]/i);
+      for (const anchor of container.querySelectorAll('a'))
+        assert.doesNotMatch(anchor.href, /(?:ten-new-pets|new-pets|from-zips)-pack/);
+      assert.match(container.textContent, /Make it yours/);
+      assert.match(container.textContent, /Tune the needs/);
+      const builtins = [...container.querySelectorAll('section')].find((section) => section.querySelector('h3')?.textContent.includes('Built-in species'));
+      assert.equal(builtins.querySelectorAll('span[title]').length, 10);
+      await click(button('Habitat'));
+      assert.doesNotMatch(container.textContent, /ZIP [1-6]|uploaded zip/i);
+      assert.ok(container.textContent.includes('All characters'));
+      await click(button('Pets'));
+    });
     await act(async () => root.unmount());
 
     // An old save contains a customized original pet and a user-created pet/action/body.
@@ -245,8 +306,8 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
     localStorage.setItem('bitbuddy-habitat-ids-v1', JSON.stringify(['mochi', 'my-friend']));
     await mount(renderApp);
     assert.deepEqual(JSON.parse(localStorage.getItem('bitbuddy-favorite-ids-v1')), ['boba-lulu']);
-    assert.equal(saved().pets.length, 188);
-    assert.equal(saved().customActions.length, 78);
+    assert.equal(saved().pets.length, 238);
+    assert.equal(saved().customActions.length, 79);
     assert.equal(saved().pets.find((pet) => pet.id === 'mochi').name, 'My Mochi');
     assert.equal(saved().pets.find((pet) => pet.id === 'mochi').palette.body, '#123456');
     assert.equal(saved().scene, 'meadow');
@@ -254,7 +315,7 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
     assert.deepEqual(JSON.parse(localStorage.getItem('bitbuddy-habitat-ids-v1')), ['mochi', 'my-friend']);
 
     await click(button('Pets'));
-    assert.match(container.textContent, /188 pets/);
+    assert.match(container.textContent, /238 pets/);
     const card = [...container.querySelectorAll('[title]')].find(
       (item) => item.title === 'View Lulu — spotlight, actions & frames',
     );
@@ -285,9 +346,9 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
     await click(button('Code / Export'));
     await click(button('Reset Data'));
     await click(button('Yes, reset all'));
-    assert.equal(saved().pets.length, 187);
-    assert.equal(saved().customActions.length, 77);
-    assert.equal(saved().species.length, 112);
+    assert.equal(saved().pets.length, 237);
+    assert.equal(saved().customActions.length, 78);
+    assert.equal(saved().species.length, 162);
     assert.equal(saved().pets.find((pet) => pet.id === 'mochi').name, 'Mochi');
     assert.deepEqual(JSON.parse(localStorage.getItem('bitbuddy-favorite-ids-v1')), []);
     assert.equal(
@@ -304,15 +365,15 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
     await act(async () => root.unmount());
     root = null;
     await mount(renderApp);
-    assert.equal(saved().pets.length, 187, 'catalog remains complete after reset and reload');
-    assert.equal(saved().customActions.length, 77);
-    assert.equal(saved().species.length, 112);
+    assert.equal(saved().pets.length, 237, 'catalog remains complete after reset and reload');
+    assert.equal(saved().customActions.length, 78);
+    assert.equal(saved().species.length, 162);
     await t.test(
       'Studio pets save into the full roster and appear before paginated factory pets',
       async () => {
         await click(button('Studio'));
         await click(button('Save pet to Gallery'));
-        assert.equal(saved().pets.length, 188);
+        assert.equal(saved().pets.length, 238);
         const created = saved().pets.find((pet) => pet.id === 'buddy');
         assert.ok(created);
         assert.ok(saved().species.some((species) => species.id === created.species));
@@ -324,6 +385,29 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
         );
       },
     );
+    await t.test('authored animation remixes retain every frame and timing after save/reload', async () => {
+      await click(button('Action Lab'));
+      const selector = container.querySelector('[aria-label="Preview model pet"]');
+      await act(async () => {
+        selector.value = 'char_skipper';
+        selector.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+      });
+      const heading = [...container.querySelectorAll('h3')].find((item) => item.textContent === 'Idle');
+      const remix = [...heading.parentElement.querySelectorAll('button')].find((item) => item.textContent.trim() === 'Remix');
+      await click(remix);
+      await click(button('Save & Add to Habitat'));
+      const action = saved().customActions.find((item) => item.name === 'Idle Remix');
+      assert.ok(action);
+      assert.equal(action.fps, 3);
+      assert.equal(action.frames.length, 4);
+      assert.ok(action.frames.every((frame) => frame.sprite?.rows.length === 21));
+      await act(async () => root.unmount());
+      root = null;
+      await mount(renderApp);
+      const restored = saved().customActions.find((item) => item.id === action.id);
+      assert.equal(restored.fps, 3);
+      assert.deepEqual(restored.frames.map((frame) => frame.sprite), action.frames.map((frame) => frame.sprite));
+    });
   } finally {
     if (root) await act(async () => root.unmount());
     await server.close();

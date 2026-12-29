@@ -6,7 +6,9 @@ import { BUILTIN_SPECIES } from '../pets/sprites';
 import { CATALOG_PETS } from '../pets/catalog';
 import { PetSprite } from './PetSprite';
 import { PetDialog } from './PetDialog';
-import { playSfx } from '../utils/sound';
+import { StatMeter } from './uiBits';
+import { MakeItYours } from './MakeItYours';
+import { playActionSfx, playSfx } from '../utils/sound';
 
 interface GalleryProps {
   pets: PetSpec[];
@@ -57,6 +59,7 @@ export function Gallery({
   const [filter, setFilter] = useState<Filter>('all');
   const [playing, setPlaying] = useState(true);
   const [actionId, setActionId] = useState('personality');
+  const [overrides, setOverrides] = useState<Record<string, string>>({});
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [guideOpen, setGuideOpen] = useState(false);
@@ -157,7 +160,11 @@ export function Gallery({
           <select
             value={actionId}
             aria-label="Action for all pets"
-            onChange={(event) => setActionId(event.target.value)}
+            onChange={(event) => {
+              setActionId(event.target.value);
+              setOverrides({});
+              if (event.target.value !== 'personality') playActionSfx(event.target.value);
+            }}
           >
             <option value="personality">Their own personalities</option>
             {allActions.map((action) => (
@@ -167,6 +174,13 @@ export function Gallery({
             ))}
           </select>
         </label>
+        <button
+          type="button"
+          className="gallery-show-all"
+          onClick={() => { setActionId('personality'); setOverrides({}); playSfx('click'); }}
+        >
+          Personality default
+        </button>
         <button
           type="button"
           className="meadow-icon-btn gallery-pause"
@@ -225,7 +239,7 @@ export function Gallery({
           <ul className="meadow-pets" aria-label="Pet companions">
             {shown.slice(0, visibleCount).map((pet) => {
               const current =
-                actionMap.get(actionId === 'personality' ? getRosterIdleAction(pet) : actionId) ??
+                actionMap.get(overrides[pet.id] ?? (actionId === 'personality' ? getRosterIdleAction(pet) : actionId)) ??
                 allActions[0];
               const inRoom = habitatIds.has(pet.id);
               const isFavorite = favoriteIds.has(pet.id);
@@ -263,6 +277,32 @@ export function Gallery({
                       <span className="meadow-tile-title">{pet.title}</span>
                       <span className="tile-trait">{pet.traits.slice(0, 2).join(' · ')}</span>
                     </button>
+                    <details className="tile-controls">
+                      <summary>Actions &amp; stats</summary>
+                      <label className="tile-action-picker">
+                        <span className="sr-only">Action for {pet.name}</span>
+                        <select
+                          aria-label={`Action for ${pet.name}`}
+                          value={current.id}
+                          onChange={(event) => {
+                            const id = event.target.value;
+                            setOverrides((previous) => ({ ...previous, [pet.id]: id }));
+                            playActionSfx(id);
+                          }}
+                        >
+                          {allActions.filter((action) => action.category === 'builtin' ||
+                            action.id === current.id || action.id === pet.onPetAction ||
+                            action.id === pet.onFeedAction || action.id in (pet.actionQuotes ?? {}))
+                            .map((action) => <option key={action.id} value={action.id}>{action.name}</option>)}
+                        </select>
+                      </label>
+                      <div className="tile-stats">
+                        <StatMeter compact label="Energy" value={pet.stats.energy} color="#FF8A5B" />
+                        <StatMeter compact label="Focus" value={pet.stats.focus} color="#5B8DEF" />
+                        <StatMeter compact label="Chaos" value={pet.stats.chaos} color="#B794F6" />
+                        <StatMeter compact label="Charm" value={pet.stats.charm} color="#FF6B93" />
+                      </div>
+                    </details>
                     <div className="meadow-tile-footer">
                       <button type="button" className="tile-customize" onClick={() => onCustomize(pet.id)}>
                         Customize <ArrowRight size={12} />
@@ -324,6 +364,10 @@ export function Gallery({
           )}
         </>
       )}
+      <details className="gallery-code-guide">
+        <summary>Make it yours — pets, actions &amp; needs</summary>
+        <MakeItYours />
+      </details>
       {selectedIndex >= 0 && (
         <PetDialog
           pets={shown}

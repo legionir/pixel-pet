@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 import test from 'node:test';
@@ -6,9 +7,11 @@ import * as engine from '../lib/pixel-pet.js';
 
 const readJSON = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const incoming = readJSON('../examples/new-pets-pack.json');
+const critters = readJSON('../new/need_fix.json');
+const artFixture = readJSON('./fixtures/critter-art.json');
 const packs = ['from-zips-pack', 'frog-pack', 'ten-new-pets-pack', 'new-pets-pack'].map((name) =>
   readJSON(`../examples/${name}.json`),
-);
+).concat(critters);
 const pets = engine.listPets();
 const actions = engine.listActions();
 const species = engine.getCustomSpecies();
@@ -18,10 +21,10 @@ function uniqueIds(items, label) {
   assert.equal(new Set(items.map((item) => item.id)).size, items.length, `${label}: duplicate IDs`);
 }
 
-test('all source pets are included once, with both archived example packs', () => {
-  assert.equal(pets.length, 187);
-  assert.equal(actions.length, 92);
-  assert.equal(species.length, 112);
+test('every factory pet and action is included exactly once', () => {
+  assert.equal(pets.length, 237);
+  assert.equal(actions.length, 93);
+  assert.equal(species.length, 162);
   assert.equal(incoming.pets.length, 105);
   assert.equal(incoming.species.length, 41);
   assert.equal(incoming.customActions.length, 18);
@@ -79,9 +82,9 @@ test('factory data and shipped text are English-only', () => {
       }
     }
   }
-  // Raw intake files are preserved, never loaded or distributed.
+  // Check shipped code, data and public documentation.
   for (const folder of ['src/', 'examples/', 'lib/', 'docs/']) scan(new URL(`../${folder}`, import.meta.url));
-  for (const path of ['../README.md', '../index.html'])
+  for (const path of ['../README.md', '../index.html', '../new/need_fix.json'])
     assert.doesNotMatch(readFileSync(new URL(path, import.meta.url), 'utf8'), nonEnglishScript);
 });
 
@@ -147,7 +150,8 @@ test('every pet renders every frame of every action without fallback or invalid 
   let rendered = 0;
   for (const pet of pets) {
     for (const action of actions) {
-      for (let frame = 0; frame < action.frames.length; frame++) {
+      const resolved = engine.resolveSpeciesAction(pet.species, action);
+      for (let frame = 0; frame < resolved.frames.length; frame++) {
         const svg = engine.renderSVG(pet.id, action.id, frame, { shadow: false });
         assert.ok(svg.includes('<path '), `${pet.id}/${action.id}/${frame}: empty sprite`);
         assert.doesNotMatch(svg, /NaN|undefined|null/, `${pet.id}/${action.id}/${frame}`);
@@ -182,4 +186,105 @@ test('the English pack remains independently importable and repeat loads do not 
   assert.equal(engine.getPet('boba-lulu').name, 'Custom Lulu');
   assert.equal(engine.listPets().filter((pet) => pet.id === 'boba-lulu').length, 1);
   engine.definePet(original);
+});
+
+
+test('50 distinct animated bodies preserve all 800 repaired frames, timing, colours and profiles', () => {
+  assert.equal(critters.app, 'bitbuddy');
+  assert.equal(critters.pets.length, 50);
+  assert.equal(critters.species.length, 50);
+  assert.equal(critters.customActions.length, 1);
+  let frames = 0;
+  const layouts = {};
+  for (const definition of critters.species) {
+    assert.match(definition.id, /^critter-/);
+    const { palette, animations } = definition.pixelArt;
+    const digest = createHash('sha256').update(JSON.stringify({ palette, animations })).digest('hex');
+    assert.equal(digest, artFixture.art[definition.id], definition.id);
+    layouts[Object.keys(animations).length] = (layouts[Object.keys(animations).length] ?? 0) + 1;
+    const pet = engine.getPet(critters.pets.find((pet) => pet.species === definition.id).id);
+    const map = engine.buildTokenMap(pet.palette);
+    for (const [id, animation] of Object.entries(animations)) {
+      assert.ok(engine.getAction(id), `${definition.id}/${id}: animation is not selectable`);
+      const action = engine.resolveSpeciesAction(definition.id, engine.getAction(id));
+      assert.equal(action.fps, animation.fps);
+      assert.equal(action.loop, animation.loop);
+      assert.equal(action.frames.length, animation.frames.length);
+      for (const [index, frame] of action.frames.entries()) {
+        assert.deepEqual(frame.sprite.rows, animation.frames[index]);
+        const matrix = engine.renderPetMatrix(pet.species, 'none', undefined, frame, index, index);
+        for (let y = -4; y <= 22; y++) for (let x = 0; x < 24; x++) {
+          const token = animation.frames[index][y]?.[x];
+          const expected = !token || token === '.' ? null : palette[token].toUpperCase();
+          assert.equal(engine.resolveColor(matrix[y + 4][x], map)?.toUpperCase() ?? null, expected,
+            `${definition.id}/${id}/${index} at ${x},${y}`);
+        }
+        assert.ok(engine.renderSVG(pet, id, index, { shadow: false }).includes('<path '));
+        frames++;
+      }
+    }
+  }
+  assert.equal(frames, 800);
+  assert.deepEqual(layouts, { 4: 30, 7: 20 });
+  for (const [id, expected] of Object.entries(artFixture.profiles)) {
+    const pet = engine.getPet(id);
+    assert.equal(pet.name, expected.name);
+    assert.ok(pet.bio.startsWith(expected.personality), id);
+    assert.ok(pet.bio.includes(`Favorite food: ${expected.favoriteFood}.`), id);
+    assert.ok(pet.bio.includes(`Favorite toy: ${expected.favoriteToy}.`), id);
+  }
+});
+
+test('authored bodies still support palette changes, paint, accessories and remixed frames', () => {
+  const pet = engine.getPet('char_bubbles');
+  const base = engine.getAction('idle');
+  const resolved = engine.resolveSpeciesAction(pet.species, base);
+  assert.equal(engine.resolveSpeciesAction(pet.species, resolved), resolved);
+  assert.equal(engine.resolveSpeciesAction('mochi', base), base);
+  const recolored = { ...pet, palette: { ...pet.palette, body: '#123456' } };
+  assert.ok(engine.renderSVG(recolored, 'idle').includes('#123456'));
+  const painted = { ...recolored, pixelEdits: { '0,0': '#abcdef' } };
+  assert.ok(engine.renderSVG(painted, 'idle').includes('#ABCDEF'));
+  assert.notEqual(engine.renderSVG(pet, 'idle'), engine.renderSVG({ ...pet, accessory: 'flower' }, 'idle'));
+  const remix = engine.createAction({ ...resolved, id: 'authored-remix' });
+  assert.deepEqual(remix.frames.map((f) => f.sprite), resolved.frames.map((f) => f.sprite));
+  assert.notEqual(remix.frames[0].sprite, resolved.frames[0].sprite, 'editing a remix cannot mutate factory artwork');
+  assert.equal(engine.renderSVG(pet, remix, 1), engine.renderSVG(pet, resolved, 1));
+  const once = { ...resolved, loop: false };
+  assert.equal(engine.renderSVG(pet, once, 99, { shadow: false }),
+    engine.renderSVG(pet, once, once.frames.length - 1, { shadow: false }));
+});
+
+test('animated-body validation rejects malformed palettes, rows, frames and timings without throwing', () => {
+  const original = critters.species[0];
+  for (const mutate of [
+    (s) => { s.pixelArt = null; },
+    (s) => { s.pixelArt.palette.B = 'not-a-color'; },
+    (s) => { s.pixelArt.paletteSlots.B = 'unknown'; },
+    (s) => { s.pixelArt.animations = []; },
+    (s) => { delete s.pixelArt.animations.idle; },
+    (s) => { s.pixelArt.animations.idle = null; },
+    (s) => { s.pixelArt.animations.idle.fps = 0; },
+    (s) => { s.pixelArt.animations.idle.loop = 'yes'; },
+    (s) => { s.pixelArt.animations.idle.frames = []; },
+    (s) => { s.pixelArt.animations.idle.frames[0] = null; },
+    (s) => { s.pixelArt.animations.idle.frames[0][0] = '?'; },
+    (s) => { s.pixelArt.animations.idle.frames[0][0] = 'B'.repeat(25); },
+  ]) {
+    const broken = structuredClone(original);
+    mutate(broken);
+    assert.ok(engine.validateSpecies(broken).length);
+    assert.throws(() => engine.defineSpecies(broken), /Invalid species/);
+  }
+});
+
+test('the corrected animated catalog is portable and repeat imports do not duplicate characters', () => {
+  for (const item of critters.species) engine.removeSpecies(item.id);
+  const expected = { species: 50, pets: 50, actions: 1, errors: [] };
+  assert.deepEqual(engine.loadPack(critters), expected);
+  assert.deepEqual(engine.loadPack(JSON.parse(JSON.stringify(critters))), expected);
+  assert.equal(engine.listPets().length, pets.length);
+  assert.equal(engine.listActions().length, actions.length);
+  assert.equal(engine.getCustomSpecies().length, species.length);
+  assert.ok(engine.renderSVG('char_hazel', 'jump', 3).includes('<path '));
 });

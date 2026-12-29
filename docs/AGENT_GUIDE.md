@@ -133,6 +133,27 @@ Any other character in `art` is rejected by the validator.
 }
 ```
 
+### 4.5 Hand-drawn animated bodies
+
+For fully authored bodies, a custom species can additionally define:
+
+```ts
+pixelArt: {
+  palette: { X: '#202030', B: '#80c8a0' },
+  paletteSlots: { B: 'body' }, // optional: body | belly | accent | cheek
+  animations: {
+    idle: { fps: 3, loop: true, frames: [rowsA, rowsB] },
+    walk: { fps: 6, loop: true, frames: [rowsC, rowsD] },
+  },
+}
+```
+
+Each `rowsA` etc. is 1–24 strings of at most 24 characters, in local coordinates (row 0 = y 0). Dot or space means transparent; every other character must exist in `pixelArt.palette` as a six-digit hex colour. Each animation has 1–64 frames, `fps` from 1–16 and a boolean `loop`. **Idle is required**; its first frame supplies the body for actions without authored art. Keep an ordinary engine-token `art` silhouette too, and set `face: false`, `limbs: 'none'`, `autoOutline: false` for complete hand-drawn creatures.
+
+Names in `animations` are action IDs. Use a built-in action ID or include a corresponding custom action in the pack so it can be selected. Optional `paletteSlots` makes individual source tokens respond to the pet's editable palette; initialize those pet palette slots to the same hex colours to preserve the original appearance. Other colours remain exact.
+
+The app, library players, SVG/canvas renderers and exporters select the appropriate frames and timing automatically. Low-level integrations should call `resolveSpeciesAction(speciesId, action)` before iterating frames or scheduling playback. Action Lab remixes store each complete body as `FrameSpec.sprite = { rows, palette, paletteSlots? }`; accessories, permanent paint, shifts, props and final frame overrides still work. Automatic pose/face controls only affect procedural bodies, not facial pixels already drawn into an authored frame.
+
 ## 5. Actions (`customActions[]`)
 
 | Field | Type | Notes |
@@ -158,6 +179,7 @@ Any other character in `art` is rejected by the validator.
 | `mouth` | `smile cat open o sad flat yum` (omit for the species default) |
 | `prop` | `none laptop hammer coffee onigiri book gamepad flower ball` |
 | `emote` | `none hearts tear zzz note spark sparkle code steam question` |
+| `sprite` | optional complete hand-drawn body (`{ rows, palette, paletteSlots? }`), before accessories and paint |
 | `overrides` | `{ "x,y": token-or-hex }` per-frame pixel paint (sparks, sweat drops…) |
 
 Built-in action ids you can reference in `onPetAction`, `onFeedAction` and `actionQuotes`: `idle walk run happy love sad working typing sleep eat dance wave play think grumpy`.

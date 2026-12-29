@@ -1,5 +1,5 @@
 import type { ActionDef, PetSpec } from '../pets/types';
-import { renderPetBuffer } from '../pets/sprites';
+import { renderPetBuffer, resolveSpeciesAction } from '../pets/sprites';
 import { buildTokenMap, resolveColor } from '../pets/color';
 import { downloadBlob } from './export';
 
@@ -34,14 +34,19 @@ const CODEX_ROWS: CodexRow[] = [
   { state: 'running-right', candidates: ['run', 'walk'], cols: 8, facing: 1 },
   { state: 'running-left', candidates: ['run', 'walk'], cols: 8, facing: -1 },
   { state: 'waving', candidates: ['wave', 'happy'], cols: 4, facing: 1 },
-  { state: 'jumping', candidates: ['happy', 'wave'], cols: 5, facing: 1 },
+  { state: 'jumping', candidates: ['happy', 'jump', 'wave'], cols: 5, facing: 1 },
   { state: 'failed', candidates: ['sad', 'grumpy'], cols: 8, facing: 1 },
   { state: 'waiting', candidates: ['sleep', 'think'], cols: 6, facing: 1 },
   { state: 'running', candidates: ['typing', 'working', 'think'], cols: 6, facing: 1 },
   { state: 'review', candidates: ['think', 'working', 'typing'], cols: 6, facing: 1 },
 ];
 
-function pickAction(allActions: ActionDef[], candidates: string[]): ActionDef {
+function pickAction(allActions: ActionDef[], candidates: string[], species: string): ActionDef {
+  const nativeCandidates = candidates.includes('jump') ? ['jump', ...candidates] : candidates;
+  for (const id of nativeCandidates) {
+    const found = allActions.find((action) => action.id === id);
+    if (found && resolveSpeciesAction(species, found).frames.some((frame) => frame.sprite)) return resolveSpeciesAction(species, found);
+  }
   for (const id of candidates) {
     const found = allActions.find((a) => a.id === id);
     if (found) return found;
@@ -75,6 +80,7 @@ export async function buildCodexAtlas(pet: PetSpec, allActions: ActionDef[]): Pr
     facing: 1 | -1,
     eyeLook?: { dx: number; dy: number },
   ) => {
+    action = resolveSpeciesAction(pet.species, action);
     const frames = action.frames.length > 0 ? action.frames : [{ id: 'f', eye: 'normal' as const }];
     const fi = ((frameIndex % frames.length) + frames.length) % frames.length;
     const buf = renderPetBuffer(pet.species, pet.accessory, pet.pixelEdits, frames[fi], fi, tick, { blink: false, eyeLook });
@@ -94,11 +100,11 @@ export async function buildCodexAtlas(pet: PetSpec, allActions: ActionDef[]): Pr
 
   // Rows 0–8: the nine standard states.
   CODEX_ROWS.forEach((row, r) => {
-    const action = pickAction(allActions, row.candidates);
+    const action = pickAction(allActions, row.candidates, pet.species);
     for (let c = 0; c < row.cols; c++) drawCell(r, c, action, c, c * 2, row.facing);
   });
 
-  const idle = pickAction(allActions, ['idle']);
+  const idle = pickAction(allActions, ['idle'], pet.species);
   const idleFrames = idle.frames.length > 0 ? idle.frames : [{ id: 'f', eye: 'normal' as const }];
   // Row 0 col 6: neutral/resting frame (front-facing, dead-zone fallback in Codex).
   drawCell(0, 6, idle, idleFrames.length > 1 ? 1 : 0, 12, 1);

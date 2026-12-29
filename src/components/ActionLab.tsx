@@ -30,7 +30,7 @@ import type {
 import { ACTION_TEMPLATES, BUILTIN_ACTIONS, fid, makeFrame, type ActionTemplate } from '../pets/actions';
 import { PetSprite } from './PetSprite';
 import { PixelEditor } from './PixelEditor';
-import { getFrameMatrixForEditor } from '../pets/sprites';
+import { getFrameMatrixForEditor, resolveSpeciesAction } from '../pets/sprites';
 import { exportSpriteSheetPNG } from '../utils/export';
 import { playSfx, playActionSfx } from '../utils/sound';
 
@@ -204,6 +204,7 @@ export function ActionLab({
   };
 
   const remixAction = (a: ActionDef) => {
+    a = resolveSpeciesAction(modelPet.species, a);
     setDraft({
       id: `custom-${Date.now().toString(36)}-${Math.floor(Math.random() * 999)}`,
       editingExisting: false,
@@ -409,7 +410,7 @@ export function ActionLab({
                         isCustom ? 'bg-butter border-ink text-ink' : 'bg-paper border-ink/20 text-ink-soft'
                       }`}
                     >
-                      {isCustom ? 'CUSTOM' : `${a.fps} FPS`}
+                      {isCustom ? 'CUSTOM' : `${resolveSpeciesAction(modelPet.species, a).fps} FPS`}
                     </span>
                     {a.moveSpeed > 0 && (
                       <span className="text-[10px] font-bold text-ink-soft">Moves ↔</span>

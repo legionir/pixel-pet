@@ -17,7 +17,7 @@ import { PetSprite } from './PetSprite';
 import { ActionIconGlyph, PixelHeart, StatMeter } from './uiBits';
 import { downloadJSON, exportPortraitPNG, exportSpriteSheetPNG, petPackFor } from '../utils/export';
 import { downloadCodexPetPack } from '../utils/codexExport';
-import { getCustomSpecies } from '../pets/sprites';
+import { getCustomSpecies, resolveSpeciesAction } from '../pets/sprites';
 import { buildTokenMap, resolveColor } from '../pets/color';
 import { playSfx } from '../utils/sound';
 
@@ -86,7 +86,7 @@ export function PetDialog({
         (pet.actionQuotes && a.id in pet.actionQuotes)),
   );
   const builtinActions = allActions.filter((a) => a.category !== 'custom');
-  const current = allActions.find((a) => a.id === actionId) ?? allActions[0];
+  const current = resolveSpeciesAction(pet.species, allActions.find((a) => a.id === actionId) ?? allActions[0]);
   const signatureId = signatureFor(pet, allActions);
 
   const showQuote = useCallback((text: string | undefined) => {
@@ -195,6 +195,7 @@ export function PetDialog({
 
   const speciesDef = getCustomSpecies().find((s) => s.id === pet.species);
   const tokenMap = buildTokenMap(pet.palette);
+  const speciesRows = speciesDef?.pixelArt?.animations.idle.frames[0] ?? speciesDef?.art;
   const eyeC0 = speciesDef?.eyeC0 ?? 8;
   const eyeY = speciesDef?.eyeY ?? 11;
 
@@ -502,14 +503,16 @@ export function PetDialog({
                     className="grid gap-[1px]"
                     style={{ gridTemplateColumns: 'repeat(24, minmax(0, 1fr))' }}
                   >
-                    {speciesDef.art.flatMap((row, y) =>
+                    {speciesRows?.flatMap((row, y) =>
                       Array.from({ length: 24 }, (_, x) => {
                         const c = row[x] ?? '.';
+                        const slot = speciesDef.pixelArt?.paletteSlots?.[c];
+                        const color = slot ? pet.palette[slot] : speciesDef.pixelArt?.palette[c] ?? resolveColor(c, tokenMap);
                         const isEye =
-                          y >= eyeY &&
+                          speciesDef.face !== false && y >= eyeY &&
                           y <= eyeY + 2 &&
                           (x === eyeC0 || x === eyeC0 + 1 || x === 23 - eyeC0 || x === 22 - eyeC0);
-                        const isMouth = y >= 14 && y <= 15 && x >= 9 && x <= 14;
+                        const isMouth = speciesDef.face !== false && y >= 14 && y <= 15 && x >= 9 && x <= 14;
                         return (
                           <div
                             key={`${x}-${y}`}
@@ -517,7 +520,7 @@ export function PetDialog({
                             className="aspect-square rounded-[2px]"
                             style={{
                               backgroundColor:
-                                c !== '.' && c !== ' ' ? (resolveColor(c, tokenMap) ?? c) : 'transparent',
+                                c !== '.' && c !== ' ' ? (color ?? c) : 'transparent',
                               boxShadow: isEye
                                 ? 'inset 0 0 0 2px #E04543'
                                 : isMouth
@@ -530,9 +533,10 @@ export function PetDialog({
                     )}
                   </div>
                   <p className="mt-2 text-[11px] font-semibold leading-relaxed text-ink-soft">
-                    Tokens coloured by this pet's palette.{' '}
-                    <span className="font-bold text-[#E04543]">Red ring</span> = where the automatic eyes are
-                    drawn · dark ring = mouth. Paint your own creature in the Studio tab.
+                    {speciesDef.pixelArt ? 'Hand-drawn body with its own colour palette and animated frames.' : <>
+                      Tokens coloured by this pet&apos;s palette.{' '}
+                      <span className="font-bold text-[#E04543]">Red ring</span> = automatic eyes · dark ring = mouth.
+                    </>} Paint your own creature in the Studio tab.
                   </p>
                 </div>
               </section>

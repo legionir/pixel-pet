@@ -125,7 +125,6 @@ export function RoomPicker({ pets, allActions, roomIds, onToggleRoom, onSetRoom,
           {pets.map((p) => {
             const inRoom = roomIds.has(p.id);
             const act = allActions.find((a) => a.id === getRosterIdleAction(p)) ?? idleFallback;
-            const zipMatch = p.id.match(/^z(\d)-/);
             return (
               <div
                 key={p.id}
@@ -149,11 +148,7 @@ export function RoomPicker({ pets, allActions, roomIds, onToggleRoom, onSetRoom,
                     <span className="relative my-1">
                       <PetSprite pet={p} action={act} size={80} />
                     </span>
-                    {zipMatch && (
-                      <span className="absolute left-1.5 top-1.5 rounded bg-ink px-1.5 py-0.5 font-silk text-[8px] font-bold text-white tracking-wider">
-                        ZIP {zipMatch[1]}
-                      </span>
-                    )}
+
                   </span>
                   <span className="mt-2 w-full truncate font-pixel text-lg font-bold leading-none">{p.name}</span>
                   <span className="mt-1 w-full truncate text-[11px] font-bold text-pinky leading-tight">{p.title}</span>

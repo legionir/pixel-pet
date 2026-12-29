@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import type { ActionDef, PetSpec } from '../pets/types';
-import { renderPetMatrix, matrixToPaths, VIEWBOX_Y_MIN } from '../pets/sprites';
+import { resolveSpeciesAction, renderPetMatrix, matrixToPaths, VIEWBOX_Y_MIN } from '../pets/sprites';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export interface PetSpriteProps {
@@ -18,7 +18,7 @@ export interface PetSpriteProps {
 
 export const PetSprite = memo(function PetSprite({
   pet,
-  action,
+  action: requestedAction,
   size = 112,
   facing = 1,
   playing = true,
@@ -28,6 +28,7 @@ export const PetSprite = memo(function PetSprite({
   className,
   style,
 }: PetSpriteProps) {
+  const action = useMemo(() => resolveSpeciesAction(pet.species, requestedAction), [pet.species, requestedAction]);
   const reducedMotion = useReducedMotion();
   const animate = playing && !reducedMotion;
   const [tick, setTick] = useState(0);
@@ -48,7 +49,7 @@ export const PetSprite = memo(function PetSprite({
   }, [action.id, action.fps, animate]);
 
   const frames = action.frames.length > 0 ? action.frames : [{ id: 'fallback', eye: 'normal' as const }];
-  const idx = animate ? tick % frames.length : Math.max(0, Math.min(frames.length - 1, frameIndex));
+  const idx = animate ? (action.loop ? tick % frames.length : Math.min(tick, frames.length - 1)) : Math.max(0, Math.min(frames.length - 1, frameIndex));
   const frame = frames[idx];
 
   const blink = animate && (tick / (action.fps || 6)) % 3.9 > 3.72;

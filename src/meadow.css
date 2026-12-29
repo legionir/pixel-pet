@@ -472,7 +472,7 @@
 }
 .gallery-toolbar {
   display: grid;
-  grid-template-columns: minmax(240px, 1fr) auto auto;
+  grid-template-columns: minmax(240px, 1fr) auto auto auto;
   gap: 9px;
 }
 .meadow-search {
@@ -906,7 +906,7 @@
     gap: 13px;
   }
   .gallery-toolbar {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto 46px;
   }
   .meadow-search {
     grid-column: 1 / -1;
@@ -1147,4 +1147,18 @@
   .meadow-tile:hover .tile-sprite {
     transform: none;
   }
+}
+
+/* Compact access to the original gallery's per-pet actions and four stats. */
+.tile-controls { margin: 0 12px; border-top: 1px solid #dce5d4; font-size: 11px; }
+.tile-controls summary { cursor: pointer; padding: 9px 0; color: #5c6f4e; }
+.tile-action-picker select { width: 100%; min-width: 0; padding: 5px; border: 1px solid #cedbc4; border-radius: 4px; background: #fffdf8; }
+.tile-stats { display: grid; gap: 8px; margin: 10px 0; }
+.gallery-code-guide { margin-top: 28px; padding: 16px; border: 1px solid #dce5d4; border-radius: 8px; }
+.gallery-code-guide > summary { cursor: pointer; font-weight: 600; color: #526d43; }
+.gallery-code-guide > section { margin-top: 24px; }
+
+@media (max-width: 600px) {
+  .meadow-action-select { min-width: 0; }
+  .meadow-action-select > span, .meadow-action-select > svg { display: none; }
 }

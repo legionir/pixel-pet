@@ -9,6 +9,7 @@ export function fid(prefix = 'f'): string {
 export function makeFrame(partial: Partial<FrameSpec> = {}): FrameSpec {
   return {
     id: partial.id ?? fid('frame'),
+    sprite: partial.sprite ? structuredClone(partial.sprite) : undefined,
     dy: partial.dy ?? 0,
     dx: partial.dx ?? 0,
     earMood: partial.earMood ?? 'normal',

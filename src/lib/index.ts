@@ -17,6 +17,8 @@ import type {
   FrameSpec,
   PetPack,
   PetSpec,
+  PixelArtFrame,
+  PixelAnimation,
 } from '../pets/types';
 import { BUILTIN_ACTIONS, ACTION_TEMPLATES, makeFrame } from '../pets/actions';
 import { DEFAULT_PETS, PERSONALITIES, chooseAutonomousAction, quoteFor } from '../pets/pets';
@@ -32,12 +34,13 @@ import {
   matrixToPaths,
   removeSpecies,
   renderPetMatrix,
+  resolveSpeciesAction,
   validateSpecies,
 } from '../pets/sprites';
 import { buildTokenMap, resolveColor, FIXED_TOKENS, PALETTE_THEMES } from '../pets/color';
 import { CATALOG_PETS, CATALOG_ACTIONS, registerCatalogSpecies } from '../pets/catalog';
 
-export type { AccessoryId, ActionDef, CustomSpeciesDef, FrameSpec, PetPack, PetSpec };
+export type { AccessoryId, ActionDef, CustomSpeciesDef, FrameSpec, PetPack, PetSpec, PixelArtFrame, PixelAnimation };
 
 export const VERSION = '2.2.0';
 
@@ -58,6 +61,7 @@ export {
   getCustomSpecies,
   removeSpecies,
   renderPetMatrix,
+  resolveSpeciesAction,
   matrixToPaths,
   buildTokenMap,
   resolveColor,
@@ -207,9 +211,9 @@ function resolveAction(a: ActionDef | string): ActionDef {
 /** Render one frame to an SVG string. */
 export function renderSVG(pet: PetSpec | string, action: ActionDef | string = 'idle', frameIndex = 0, opts: RenderOpts = {}): string {
   const p = resolvePet(pet);
-  const a = resolveAction(action);
+  const a = resolveSpeciesAction(p.species, resolveAction(action));
   const frames = a.frames.length ? a.frames : [makeFrame()];
-  const idx = ((frameIndex % frames.length) + frames.length) % frames.length;
+  const idx = a.loop ? ((frameIndex % frames.length) + frames.length) % frames.length : Math.max(0, Math.min(frames.length - 1, frameIndex));
   const matrix = renderPetMatrix(p.species, p.accessory, p.pixelEdits, frames[idx], idx, frameIndex, { blink: opts.blink, eyeLook: opts.eyeLook });
   const paths = matrixToPaths(matrix, p.palette, VIEWBOX_Y_MIN);
   const size = opts.size ?? 120;
@@ -230,9 +234,9 @@ export function renderToCanvas(
   opts: { x?: number; y?: number; scale?: number; facing?: 1 | -1; eyeLook?: { dx: number; dy: number } } = {},
 ) {
   const p = resolvePet(pet);
-  const a = resolveAction(action);
+  const a = resolveSpeciesAction(p.species, resolveAction(action));
   const frames = a.frames.length ? a.frames : [makeFrame()];
-  const idx = ((frameIndex % frames.length) + frames.length) % frames.length;
+  const idx = a.loop ? ((frameIndex % frames.length) + frames.length) % frames.length : Math.max(0, Math.min(frames.length - 1, frameIndex));
   const matrix = renderPetMatrix(p.species, p.accessory, p.pixelEdits, frames[idx], idx, frameIndex, { eyeLook: opts.eyeLook });
   const map = buildTokenMap(p.palette);
   const s = opts.scale ?? 4;
@@ -251,7 +255,7 @@ export function renderToCanvas(
 
 /** Export every frame of an action as a horizontal PNG sprite strip (data URL). Browser only. */
 export function spriteSheetDataURL(pet: PetSpec | string, action: ActionDef | string = 'idle', scale = 8): string {
-  const a = resolveAction(action);
+  const a = resolveSpeciesAction(resolvePet(pet).species, resolveAction(action));
   const n = Math.max(1, a.frames.length);
   const canvas = document.createElement('canvas');
   canvas.width = 24 * scale * n;
@@ -281,7 +285,8 @@ export function mount(
   const el = typeof target === 'string' ? (document.querySelector(target) as HTMLElement | null) : target;
   if (!el) throw new Error(`PixelPet.mount: element not found (${String(target)})`);
   let pet = resolvePet(opts.pet);
-  let action = resolveAction(opts.action ?? 'idle');
+  let requestedAction = resolveAction(opts.action ?? 'idle');
+  let action = resolveSpeciesAction(pet.species, requestedAction);
   let facing: 1 | -1 = opts.facing ?? 1;
   let tick = 0;
   let timer: number | null = null;
@@ -306,14 +311,18 @@ export function mount(
   return {
     element: el,
     setAction(a) {
-      action = resolveAction(a);
+      requestedAction = resolveAction(a);
+      action = resolveSpeciesAction(pet.species, requestedAction);
       tick = 0;
       draw();
       if (timer !== null) start();
     },
     setPet(p) {
       pet = resolvePet(p);
+      action = resolveSpeciesAction(pet.species, requestedAction);
+      tick = 0;
       draw();
+      if (timer !== null) start();
     },
     setFacing(f) {
       facing = f;

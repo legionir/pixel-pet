@@ -61,8 +61,24 @@ export interface PetPalette {
   cheek: string; // 'C' blush
 }
 
+/** A complete hand-drawn body in local 24-column coordinates. Dot/space is transparent. */
+export interface PixelArtFrame {
+  rows: string[];
+  palette: Record<string, string>;
+  /** Map selected source colours to editable pet palette slots. Unbound colours stay exact. */
+  paletteSlots?: Record<string, keyof PetPalette>;
+}
+
+export interface PixelAnimation {
+  fps: number;
+  loop: boolean;
+  frames: string[][];
+}
+
 export interface FrameSpec {
   id: string;
+  /** Optional complete body, before accessories, permanent paint and frame overrides. */
+  sprite?: PixelArtFrame;
   dy?: number; // vertical bounce (-5..4)
   dx?: number; // horizontal lean (-3..3)
   earMood?: EarMood;
@@ -154,6 +170,13 @@ export interface CustomSpeciesDef {
   /** Pixel art rows (24 chars). Tokens: B body, D shade, H highlight, L belly, A accent, C cheek,
    *  O outline, W white, S screen, G/g grey, Y/y yellow, R/r red, T blue, P purple, F green, N brown, '.' empty. */
   art: string[];
+  /** Optional authored animations. Rows use this palette, not the engine colour tokens.
+   * The first idle frame is the body for actions without an authored animation. */
+  pixelArt?: {
+    palette: Record<string, string>;
+    paletteSlots?: Record<string, keyof PetPalette>;
+    animations: Record<string, PixelAnimation>;
+  };
   /** Optional art used when earMood is 'up' (excited) or 'droop' (sad/sleepy). */
   artUp?: string[];
   artDroop?: string[];

@@ -61,7 +61,7 @@ function sanitizeCustomAction(raw: unknown): ActionDef | null {
     category: 'custom',
     description: typeof r.description === 'string' ? r.description.slice(0, 120) : 'Custom action',
     fps: typeof r.fps === 'number' ? Math.max(1, Math.min(16, r.fps)) : 6,
-    loop: true,
+    loop: typeof r.loop === 'boolean' ? r.loop : true,
     moveSpeed: typeof r.moveSpeed === 'number' ? Math.max(0, Math.min(36, r.moveSpeed)) : 0,
     frames: (r.frames as unknown[]).slice(0, 12).map((f) => {
       const obj = (f && typeof f === 'object' ? f : {}) as Record<string, unknown>;
@@ -333,12 +333,9 @@ export default function App() {
       addedActions = clean.length;
       setCustomActions((prev) => {
         const map = new Map(prev.map((p) => [p.id, p]));
-        for (const c of clean) {
-          const key = map.has(c.id)
-            ? `${c.id}-${Date.now().toString(36)}-${Math.floor(Math.random() * 99)}`
-            : c.id;
-          map.set(key, { ...c, id: key });
-        }
+        // Pack IDs are stable references from pets and authored species animations.
+        // Upsert in place so round trips and repeated imports cannot duplicate or orphan moves.
+        for (const action of clean) map.set(action.id, action);
         return Array.from(map.values());
       });
     }

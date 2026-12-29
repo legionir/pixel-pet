@@ -1,17 +1,15 @@
 import zipPackRaw from '../../examples/from-zips-pack.json';
 import frogPackRaw from '../../examples/frog-pack.json';
 import tenPetsPackRaw from '../../examples/ten-new-pets-pack.json';
+import crittersPackRaw from '../../new/need_fix.json';
 import newPetsPackRaw from '../../examples/new-pets-pack.json';
 import { makeFrame } from './actions';
 import { DEFAULT_PETS } from './pets';
 import { defineSpecies } from './sprites';
 import type { ActionDef, CustomSpeciesDef, PetPack, PetSpec } from './types';
 
-/** One factory catalog shared by the app, ESM/UMD bundles and web component.
- * Archive copies of existing packs are deliberately included only once.
- * The new-pets pack contains the three loose packs from new/, localized in English.
- */
-const packs = [zipPackRaw, frogPackRaw, tenPetsPackRaw, newPetsPackRaw] as unknown as PetPack[];
+/** One factory catalog shared by the app, ESM/UMD bundles and web component. */
+const packs = [zipPackRaw, frogPackRaw, tenPetsPackRaw, newPetsPackRaw, crittersPackRaw] as unknown as PetPack[];
 
 export const CATALOG_SPECIES: CustomSpeciesDef[] = packs.flatMap((pack) => pack.species ?? []);
 

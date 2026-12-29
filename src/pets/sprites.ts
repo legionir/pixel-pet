@@ -1,5 +1,7 @@
 import type {
   AccessoryId,
+  ActionDef,
+  PixelArtFrame,
   ArmPose,
   EarMood,
   EmoteType,
@@ -353,7 +355,82 @@ export function validateSpecies(def: Partial<CustomSpeciesDef>): string[] {
   check(def.art, 'art');
   check(def.artUp, 'artUp');
   check(def.artDroop, 'artDroop');
+  if (def.pixelArt !== undefined) {
+    const art = def.pixelArt;
+    if (!art || typeof art !== 'object' || !art.palette || typeof art.palette !== 'object' || Array.isArray(art.palette)) {
+      errs.push('pixelArt.palette must be a token-to-hex-colour object');
+    } else {
+      for (const [token, color] of Object.entries(art.palette)) {
+        if (token.length !== 1 || token === '.' || token === ' ' || !/^#[0-9a-f]{6}$/i.test(color))
+          errs.push('pixelArt.palette needs single-character tokens and six-digit hex colours');
+      }
+      if (art.paletteSlots !== undefined) {
+        if (!art.paletteSlots || typeof art.paletteSlots !== 'object' || Array.isArray(art.paletteSlots))
+          errs.push('pixelArt.paletteSlots must map source tokens to pet palette slots');
+        else for (const [token, slot] of Object.entries(art.paletteSlots)) {
+          if (!Object.prototype.hasOwnProperty.call(art.palette, token) || !['body', 'belly', 'accent', 'cheek'].includes(slot))
+            errs.push('pixelArt.paletteSlots has an unknown token or palette slot');
+        }
+      }
+      if (!art.animations || typeof art.animations !== 'object' || Array.isArray(art.animations) || !art.animations.idle)
+        errs.push('pixelArt.animations must include idle');
+      else for (const [id, animation] of Object.entries(art.animations)) {
+        if (!animation || !Number.isFinite(animation.fps) || animation.fps < 1 || animation.fps > 16 || typeof animation.loop !== 'boolean')
+          errs.push(`pixelArt.animations.${id} needs fps (1-16) and loop`);
+        if (!Array.isArray(animation?.frames) || !animation.frames.length || animation.frames.length > 64) {
+          errs.push(`pixelArt.animations.${id} needs 1-64 frames`);
+          continue;
+        }
+        for (const rows of animation.frames) {
+          if (!Array.isArray(rows) || !rows.length || rows.length > 24) {
+            errs.push(`pixelArt.animations.${id} frames need 1-24 rows`);
+            continue;
+          }
+          for (const row of rows) {
+            if (typeof row !== 'string' || row.length > 24 || [...row].some((token) => token !== '.' && token !== ' ' && !Object.prototype.hasOwnProperty.call(art.palette, token)))
+              errs.push(`pixelArt.animations.${id} has an invalid row or undefined colour token`);
+          }
+        }
+      }
+    }
+  }
   return errs;
+}
+
+/** Use a species' authored frames and timing for this action, when available.
+ * Other actions (including user-created moves) keep their normal poses and timing.
+ * Explicit sprite frames are already resolved, so editing or exporting them is lossless. */
+export function resolveSpeciesAction(species: PetSpecies, action: ActionDef): ActionDef {
+  if (action.frames.some((frame) => frame.sprite)) return action;
+  const art = CUSTOM_SPECIES.get(species)?.pixelArt;
+  const animation = art?.animations[action.id];
+  if (!art || !animation) return action;
+  return {
+    ...action,
+    fps: animation.fps,
+    loop: animation.loop,
+    frames: animation.frames.map((rows, index) => ({
+      id: `${action.id}-${index + 1}`,
+      sprite: { rows, palette: art.palette, paletteSlots: art.paletteSlots },
+    })),
+  };
+}
+
+function buildPixelArtLocal(art: PixelArtFrame): PixelBuffer {
+  const buffer = new PixelBuffer();
+  if (!art || !Array.isArray(art.rows) || !art.palette || typeof art.palette !== 'object') return buffer;
+  art.rows.slice(0, 24).forEach((row, y) => {
+    if (typeof row !== 'string') return;
+    for (let x = 0; x < Math.min(row.length, GRID_W); x++) {
+      const color = art.palette[row[x]];
+      if (color && /^#[0-9a-f]{6}$/i.test(color)) {
+        const slot = art.paletteSlots?.[row[x]];
+        const token = slot && ({ body: 'B', belly: 'L', accent: 'A', cheek: 'C' } as const)[slot];
+        buffer.set(x, y, token ?? color);
+      }
+    }
+  });
+  return buffer;
 }
 
 /** Register (or replace) a custom species so pets can use it as `species`. Throws if invalid. */
@@ -389,6 +466,11 @@ export function resolveSpecies(species: string): PetSpecies {
 }
 
 function buildCustomLocal(def: CustomSpeciesDef, earMood: EarMood, leg: LegPose, armL: ArmPose, armR: ArmPose): PixelBuffer {
+  if (def.pixelArt) return buildPixelArtLocal({
+    rows: def.pixelArt.animations.idle.frames[0],
+    palette: def.pixelArt.palette,
+    paletteSlots: def.pixelArt.paletteSlots,
+  });
   const b = new PixelBuffer();
   const rows = (earMood === 'up' && def.artUp) || (earMood === 'droop' && def.artDroop) || def.art;
   rows.forEach((row, y) => {
@@ -1346,8 +1428,10 @@ export function renderPetBuffer(
   const armL: ArmPose = frame.armL ?? 'down';
   const armR: ArmPose = frame.armR ?? 'down';
 
-  const local = buildSpeciesLocal(species, earMood, leg, armL, armR, tick);
-  if (CUSTOM_SPECIES.get(species)?.face !== false) {
+  const local = frame.sprite
+    ? buildPixelArtLocal(frame.sprite)
+    : buildSpeciesLocal(species, earMood, leg, armL, armR, tick);
+  if (!frame.sprite && CUSTOM_SPECIES.get(species)?.face !== false) {
     drawFace(local, species, frame.eye ?? 'normal', frame.mouth ?? meta.defaultMouth, opts.blink ?? false, opts.eyeLook);
   }
 

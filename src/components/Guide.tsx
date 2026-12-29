@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { MakeItYours } from './MakeItYours';
 import { BookOpen, Check, Copy, ExternalLink, ShieldCheck, Sparkles, Terminal } from 'lucide-react';
 import { BUILTIN_ACTIONS as ENGINE_ACTIONS } from '../pets/actions';
-import { SPECIES_META } from '../pets/sprites';
+import { SPECIES_META, BUILTIN_SPECIES } from '../pets/sprites';
 import { playSfx } from '../utils/sound';
 
 const PROMPT_EN = `Using the PixelPet agent guide (https://raw.githubusercontent.com/legionir/pixel-pet/main/docs/AGENT_GUIDE.md), create a pack with N new characters: [describe them]. Use built-in species where they fit; otherwise design a custom species as 24-column pixel art following §4. Give each pet a palette, stats, personality, quotes and actionQuotes, plus one signature custom action. Species do not have to be real. Use English for every name, title, description, trait and speech line. Return only the JSON pack.`;
@@ -13,9 +14,6 @@ const LINKS: { label: string; href: string }[] = [
   { label: 'Bundle — ES module', href: 'https://legionir.github.io/pixel-pet/lib/pixel-pet.js' },
   { label: 'CDN mirror (jsDelivr)', href: 'https://cdn.jsdelivr.net/gh/legionir/pixel-pet@main/lib/pixel-pet.umd.js' },
   { label: 'Frog example pack', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/examples/frog-pack.json' },
-  { label: 'Ten new pets pack (agent)', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/examples/ten-new-pets-pack.json' },
-  { label: 'New pets pack (105 pets, English)', href: 'https://legionir.github.io/pixel-pet/examples/new-pets-pack.json' },
-  { label: 'From-zips pack (60 pets)', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/examples/from-zips-pack.json' },
 ];
 
 const CHECKLIST = [
@@ -137,7 +135,7 @@ export function Guide() {
           <h3 className="font-pixel text-xl font-bold mb-3">Built-in species (§4.1)</h3>
           <div className="flex flex-wrap gap-1.5">
             {Object.entries(SPECIES_META)
-              .filter(([id]) => !id.startsWith('z'))
+              .filter(([id]) => BUILTIN_SPECIES.includes(id))
               .map(([id, meta]) => (
                 <span key={id} className="rounded-full border border-ink/40 bg-white px-2.5 py-1 text-[11px] font-bold" title={meta.label}>
                   <span className="font-mono">{id}</span> · {meta.label}
@@ -145,8 +143,7 @@ export function Guide() {
               ))}
           </div>
           <p className="text-xs text-ink-soft mt-3">
-            Plus the custom species from imported packs (frog, dragon, fox, the 60 zip-pack species with{' '}
-            <span className="font-mono">z1-</span>/<span className="font-mono">z2-</span>/<span className="font-mono">z3-</span>/<span className="font-mono">z4-</span>/<span className="font-mono">z5-</span>/<span className="font-mono">z6-</span> badges…)
+            Custom bodies are also available throughout the gallery, Studio and Habitat.
           </p>
         </section>
 
@@ -166,9 +163,11 @@ export function Guide() {
         </section>
       </div>
 
-      {/* Links + zip packs note */}
+      <MakeItYours />
+
+      {/* Documentation links */}
       <section className="pixel-card p-5">
-        <h3 className="font-pixel text-xl font-bold mb-3">Links &amp; bundled packs</h3>
+        <h3 className="font-pixel text-xl font-bold mb-3">Documentation &amp; examples</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {LINKS.map((l) => (
             <a
@@ -184,9 +183,8 @@ export function Guide() {
           ))}
         </div>
         <p className="text-xs text-ink-soft mt-4 leading-relaxed">
-          The 60 characters from the six uploaded zip packs ship with the app (badged <b>ZIP 1–6</b> in the
-          Pets page) — they start outside the room, and the room picker under the Habitat stage (or the house button on each pet card) moves a pet into or out of
-          the Habitat. That choice is remembered between visits.
+          Use the room picker under the Habitat stage, or the house button on a pet card, to invite a
+          companion into the room or move them out. Your choices are remembered between visits.
         </p>
       </section>
     </div>

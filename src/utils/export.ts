@@ -1,5 +1,5 @@
 import type { ActionDef, PetPack, PetSpec } from '../pets/types';
-import { getCustomSpecies, renderPetBuffer } from '../pets/sprites';
+import { getCustomSpecies, resolveSpeciesAction, renderPetBuffer } from '../pets/sprites';
 import { buildTokenMap, resolveColor } from '../pets/color';
 
 export function downloadBlob(blob: Blob, filename: string) {
@@ -15,6 +15,7 @@ export function downloadBlob(blob: Blob, filename: string) {
 
 /** Exports a crisp transparent-background PNG sprite strip (all frames side-by-side). */
 export function exportSpriteSheetPNG(pet: PetSpec, action: ActionDef, scale = 8) {
+  action = resolveSpeciesAction(pet.species, action);
   const frames = action.frames.length > 0 ? action.frames : [{ id: 'f', eye: 'normal' as const }];
   const cellW = 24 * scale;
   const cellH = 27 * scale; // y from -4 to 22 inclusive
@@ -52,6 +53,7 @@ export function exportSpriteSheetPNG(pet: PetSpec, action: ActionDef, scale = 8)
 
 /** Single high-res portrait PNG of a pet on transparent background. */
 export function exportPortraitPNG(pet: PetSpec, action: ActionDef, scale = 12) {
+  action = resolveSpeciesAction(pet.species, action);
   const f = action.frames[0] ?? { id: 'f', eye: 'normal' as const };
   const canvas = document.createElement('canvas');
   canvas.width = 24 * scale;
