@@ -1,7 +1,7 @@
 import zipPackRaw from '../../examples/from-zips-pack.json';
 import frogPackRaw from '../../examples/frog-pack.json';
 import tenPetsPackRaw from '../../examples/ten-new-pets-pack.json';
-import crittersPackRaw from '../../new/need_fix.json';
+import crittersPackRaw from './critterPack.json';
 import newPetsPackRaw from '../../examples/new-pets-pack.json';
 import { makeFrame } from './actions';
 import { DEFAULT_PETS } from './pets';

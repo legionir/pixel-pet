@@ -4,7 +4,7 @@ import test from 'node:test';
 import { createServer } from 'vite';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-const pack = read('../new/need_fix.json');
+const pack = read('../src/pets/critterPack.json');
 const legacy = read('../src/pets/legacyCritterAnimations.json');
 const oldStats = { energy: 65, focus: 55, chaos: 45, charm: 85 };
 

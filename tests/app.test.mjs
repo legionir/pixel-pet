@@ -320,7 +320,7 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
       assert.equal(dialog().querySelectorAll('[title^="idle-"]').length, 4);
       await click(button('Close'));
       await click(button('Code / Export'));
-      const source = readFileSync(new URL('../new/need_fix.json', import.meta.url), 'utf8');
+      const source = readFileSync(new URL('../src/pets/critterPack.json', import.meta.url), 'utf8');
       for (let index = 0; index < 2; index++) {
         const textarea = container.querySelector('textarea');
         await act(async () => {

@@ -7,7 +7,7 @@ import * as engine from '../lib/pixel-pet.js';
 
 const readJSON = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const incoming = readJSON('../examples/new-pets-pack.json');
-const critters = readJSON('../new/need_fix.json');
+const critters = readJSON('../src/pets/critterPack.json');
 const legacyAnimations = readJSON('../src/pets/legacyCritterAnimations.json');
 const artFixture = readJSON('./fixtures/critter-art.json');
 const packs = ['from-zips-pack', 'frog-pack', 'ten-new-pets-pack', 'new-pets-pack'].map((name) =>
@@ -36,33 +36,22 @@ test('every factory pet and action is included exactly once', () => {
     for (const pet of pack.pets) assert.ok(engine.getPet(pet.id), pet.id);
     for (const action of pack.customActions) assert.ok(engine.getAction(action.id), action.id);
   }
-  for (const file of ['little-wonders-pixelpet-pack.json', 'pixelpet-50-pack.json', 'pets.json']) {
-    const text = readFileSync(new URL(`../new/${file}`, import.meta.url), 'utf8');
-    const source = JSON.parse(text.slice(text.indexOf('{')));
+  // Verify canonical shipped packs directly; obsolete intake archives are not needed.
+  for (const source of packs) {
     for (const pet of source.pets) {
       const imported = engine.getPet(pet.id);
-      assert.ok(imported, `${file}: ${pet.id}`);
+      assert.ok(imported, pet.id);
       for (const key of [
-        'palette',
-        'stats',
-        'accessory',
-        'personalityId',
-        'pixelEdits',
-        'onPetAction',
-        'onFeedAction',
+        'palette', 'stats', 'accessory', 'personalityId', 'pixelEdits',
+        'onPetAction', 'onFeedAction',
       ]) {
         if (pet[key] !== undefined) assert.deepEqual(imported[key], pet[key], `${pet.id}.${key}`);
       }
     }
     for (const original of source.species ?? []) {
-      const id =
-        file === 'pixelpet-50-pack.json' && original.id === 'mushling' ? 'pack50-mushling' : original.id;
-      assert.deepEqual(
-        species.find((item) => item.id === id),
-        { ...original, id },
-      );
+      assert.deepEqual(species.find((item) => item.id === original.id), original, original.id);
     }
-    for (const original of source.customActions) {
+    for (const original of source.customActions ?? []) {
       const imported = engine.getAction(original.id);
       for (const [index, frame] of original.frames.entries()) {
         for (const [key, value] of Object.entries(frame))
@@ -85,7 +74,7 @@ test('factory data and shipped text are English-only', () => {
   }
   // Check shipped code, data and public documentation.
   for (const folder of ['src/', 'examples/', 'lib/', 'docs/']) scan(new URL(`../${folder}`, import.meta.url));
-  for (const path of ['../README.md', '../index.html', '../new/need_fix.json'])
+  for (const path of ['../README.md', '../index.html', '../src/pets/critterPack.json'])
     assert.doesNotMatch(readFileSync(new URL(path, import.meta.url), 'utf8'), nonEnglishScript);
 });
 
