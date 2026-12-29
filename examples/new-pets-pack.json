@@ -3,6 +3,36 @@
   "version": 2,
   "species": [
     {
+      "id": "mushroom",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........AAAAAAA.........",
+        "......AAAAAAAAAAA.......",
+        ".....AAAAAAAAAAAAAA.....",
+        "....AAAAAAAAAAAAAAAA....",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        ".BBBBBBBBBBBBBBBBBBBBBB.",
+        ".BBBBBBBBBBBBBBBBBBBBBB.",
+        ".BBBBBBBBBBBBBBBBBBBBBB.",
+        ".BBBBBBBBBBBBBBBBBBBBBB.",
+        ".BBBBBBBBBBBBBBBBBBBBBB.",
+        "..BBBBBBBBLLLLBBBBBBBB..",
+        "...BBBBBLLLLLLLLBBBBB...",
+        "....BBBLLLLLLLLLLBBB....",
+        ".....BBBLLLLLLLLBBB.....",
+        "......BBB......BBB......"
+      ],
+      "eyeY": 9,
+      "eyeC0": 8,
+      "label": "Mallow Mushroom",
+      "limbs": "arms+legs",
+      "defaultMouth": "smile"
+    },
+    {
       "id": "bobacup",
       "label": "Boba Cup",
       "art": [
@@ -169,7 +199,7 @@
       "limbs": "arms+legs"
     },
     {
-      "id": "mushling",
+      "id": "pack50-mushling",
       "label": "Mushling",
       "art": [
         "........................",
@@ -2929,15 +2959,2465 @@
   ],
   "pets": [
     {
-      "id": "boba-lulu",
-      "name": "لولو",
-      "species": "bobacup",
-      "title": "بانوی مرواریدهای چای",
-      "bio": "لیوانی که یک شب در کافه‌ای خیالی بیدار شد و از آن روز قل‌قل می‌خندد. مرواریدهایش را به اسم صدا می‌زند.",
+      "id": "mimi-moss",
+      "bio": "Grows tiny gardens on her mushroom cap and names every raindrop.",
+      "name": "Mimi Moss",
+      "stats": {
+        "chaos": 14,
+        "charm": 94,
+        "focus": 74,
+        "energy": 38
+      },
+      "title": "The Dewdrop Gardener",
+      "quotes": [
+        "Good morning, little sprout!",
+        "You look dew-lightful.",
+        "Let's grow together."
+      ],
       "traits": [
-        "شیرین",
-        "پرحرف",
-        "قلقلکی"
+        "Gentle",
+        "Green-thumb",
+        "Dreamy"
+      ],
+      "palette": {
+        "body": "#E9B6CF",
+        "belly": "#FFF0D8",
+        "cheek": "#F49CB4",
+        "accent": "#B66C8E"
+      },
+      "species": "mushroom",
+      "accessory": "flower",
+      "petQuotes": [
+        "A cuddle for you!",
+        "My cap is blushing!"
+      ],
+      "feedQuotes": [
+        "Mmm, a berry!",
+        "Snack picnic!"
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "happy": [
+          "Petal-powered joy!"
+        ],
+        "sleep": [
+          "Dreaming of gardens..."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "pippa-puff",
+      "bio": "Keeps a pocketful of clouds for days that need a little extra softness.",
+      "name": "Pippa Puff",
+      "stats": {
+        "chaos": 39,
+        "charm": 91,
+        "focus": 45,
+        "energy": 53
+      },
+      "title": "The Cloud Collector",
+      "quotes": [
+        "Cloud nine has room for two.",
+        "Puff puff, hooray!",
+        "Is this one shaped like cake?"
+      ],
+      "traits": [
+        "Floaty",
+        "Kind",
+        "Curious"
+      ],
+      "palette": {
+        "body": "#BDE7F4",
+        "belly": "#F8FFFF",
+        "cheek": "#F2A6BC",
+        "accent": "#83C4DF"
+      },
+      "species": "bloop",
+      "accessory": "halo",
+      "petQuotes": [
+        "You found my soft spot!",
+        "A little cloud hug!"
+      ],
+      "feedQuotes": [
+        "Airy-fairy delicious!",
+        "One more cloudberry?"
+      ],
+      "onPetAction": "happy",
+      "actionQuotes": {
+        "sleep": [
+          "Floating off now..."
+        ],
+        "think": [
+          "That cloud looks familiar..."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "nori-nuzzle",
+      "bio": "Builds forts so cozy even the moon asks for a sleepover.",
+      "name": "Nori Nuzzle",
+      "stats": {
+        "chaos": 20,
+        "charm": 96,
+        "focus": 67,
+        "energy": 33
+      },
+      "title": "The Blanket Fort Boss",
+      "quotes": [
+        "Blanket fort, immediately.",
+        "The moon can be our nightlight.",
+        "Nuzzle protocol: activated."
+      ],
+      "traits": [
+        "Cozy",
+        "Snuggly",
+        "Thoughtful"
+      ],
+      "palette": {
+        "body": "#A9CFAE",
+        "belly": "#F6EED9",
+        "cheek": "#EFA4A8",
+        "accent": "#59876D"
+      },
+      "species": "mochi",
+      "accessory": "bow",
+      "petQuotes": [
+        "You fit in the fort!",
+        "Maximum coziness!"
+      ],
+      "feedQuotes": [
+        "Bedtime biscuit!",
+        "A midnight nibble."
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "love": [
+          "Snuggle status: full."
+        ],
+        "sleep": [
+          "Zzz, fort secured."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sleepy"
+    },
+    {
+      "id": "tutu-taro",
+      "bio": "Practices graceful spins, then celebrates with a very ungraceful tumble.",
+      "name": "Tutu Taro",
+      "stats": {
+        "chaos": 70,
+        "charm": 89,
+        "focus": 58,
+        "energy": 82
+      },
+      "title": "The Tiny Tap Dancer",
+      "quotes": [
+        "One-two-peep!",
+        "Did you see that spin?",
+        "Encore, please!"
+      ],
+      "traits": [
+        "Bouncy",
+        "Musical",
+        "Goofy"
+      ],
+      "palette": {
+        "body": "#FFE28C",
+        "belly": "#FFF7D4",
+        "cheek": "#F49AB1",
+        "accent": "#F39C66"
+      },
+      "species": "chick",
+      "accessory": "none",
+      "petQuotes": [
+        "Peep! That tickles!",
+        "Tiny dance break!"
+      ],
+      "feedQuotes": [
+        "Chirp, crunch, repeat.",
+        "Seed-powered pirouette!"
+      ],
+      "onPetAction": "dance",
+      "actionQuotes": {
+        "dance": [
+          "Tippy-tappy time!"
+        ],
+        "happy": [
+          "Wings in the air!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "chaotic"
+    },
+    {
+      "id": "suki-sprinkle",
+      "bio": "Checks every frosting swirl for quality and every friend for happiness.",
+      "name": "Suki Sprinkle",
+      "stats": {
+        "chaos": 29,
+        "charm": 92,
+        "focus": 71,
+        "energy": 49
+      },
+      "title": "The Cupcake Inspector",
+      "quotes": [
+        "A sprinkle makes it official.",
+        "Approved. With extra frosting.",
+        "You may have the cherry."
+      ],
+      "traits": [
+        "Sweet",
+        "Picky",
+        "Helpful"
+      ],
+      "palette": {
+        "body": "#F6C6B8",
+        "belly": "#FFF2E8",
+        "cheek": "#F299A1",
+        "accent": "#CF837C"
+      },
+      "species": "kitty",
+      "accessory": "crown",
+      "petQuotes": [
+        "Your boop is acceptable!",
+        "I shall allow cuddles."
+      ],
+      "feedQuotes": [
+        "A very good crumb.",
+        "Frosting? I knew it."
+      ],
+      "onPetAction": "happy",
+      "actionQuotes": {
+        "happy": [
+          "Utterly sugar-sprinkled!"
+        ],
+        "working": [
+          "Cupcake inspection time."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sassy"
+    },
+    {
+      "id": "bibi-bun",
+      "bio": "Delivers tiny notes to the flowers and gets distracted by each one.",
+      "name": "Bibi Bun",
+      "stats": {
+        "chaos": 33,
+        "charm": 88,
+        "focus": 52,
+        "energy": 59
+      },
+      "title": "The Garden Mail Carrier",
+      "quotes": [
+        "A letter for this tulip!",
+        "Oh, another pretty flower.",
+        "Your mail is a smile."
+      ],
+      "traits": [
+        "Helpful",
+        "Soft",
+        "Forgetful"
+      ],
+      "palette": {
+        "body": "#E5C6A8",
+        "belly": "#FFF2D8",
+        "cheek": "#ED9E9E",
+        "accent": "#AD8060"
+      },
+      "species": "lop",
+      "accessory": "bow",
+      "petQuotes": [
+        "Parcel hug delivered!",
+        "I brought you a petal."
+      ],
+      "feedQuotes": [
+        "Carrot mail!",
+        "I love the crunchy post."
+      ],
+      "onPetAction": "wave",
+      "actionQuotes": {
+        "love": [
+          "Special delivery: hugs."
+        ],
+        "walk": [
+          "Delivering happy thoughts!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "koko-kettle",
+      "bio": "Brews imaginary tea and insists every guest gets the fanciest cup.",
+      "name": "Koko Kettle",
+      "stats": {
+        "chaos": 12,
+        "charm": 77,
+        "focus": 88,
+        "energy": 44
+      },
+      "title": "The Tea-Time Automaton",
+      "quotes": [
+        "Tea is ready, dear friend.",
+        "Would you care for a biscuit?",
+        "Steam is just a warm hello."
+      ],
+      "traits": [
+        "Polite",
+        "Steady",
+        "Warm"
+      ],
+      "palette": {
+        "body": "#A9BBDD",
+        "belly": "#F5F5FF",
+        "cheek": "#EBA8B2",
+        "accent": "#667CBA"
+      },
+      "species": "mecha",
+      "accessory": "none",
+      "petQuotes": [
+        "A polite little beep!",
+        "Tea for two?"
+      ],
+      "feedQuotes": [
+        "Biscuit detected. Delightful.",
+        "Fuel for the kettle!"
+      ],
+      "onPetAction": "wave",
+      "actionQuotes": {
+        "sleep": [
+          "Boiler cooling gently."
+        ],
+        "working": [
+          "Brewing kindness.exe"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "workaholic"
+    },
+    {
+      "id": "pebble-pearl",
+      "bio": "Collects smooth stones and tells each one it is magnificent.",
+      "name": "Pebble Pearl",
+      "stats": {
+        "chaos": 18,
+        "charm": 84,
+        "focus": 73,
+        "energy": 42
+      },
+      "title": "The Pocket-Sized Rock Hound",
+      "quotes": [
+        "This pebble has a lovely vibe.",
+        "Every stone has a story.",
+        "Want to see my smoothest one?"
+      ],
+      "traits": [
+        "Patient",
+        "Curious",
+        "Loyal"
+      ],
+      "palette": {
+        "body": "#E9E0D3",
+        "belly": "#FFFDF7",
+        "cheek": "#E6A3AA",
+        "accent": "#56505D"
+      },
+      "species": "panda",
+      "accessory": "glasses",
+      "petQuotes": [
+        "You are my favorite rock.",
+        "A gentle boop back!"
+      ],
+      "feedQuotes": [
+        "Crunchy like a geode.",
+        "A snack-shaped treasure!"
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "love": [
+          "You sparkle more than quartz."
+        ],
+        "think": [
+          "Quartz or cozy? Both."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "shy"
+    },
+    {
+      "id": "zuzu-zest",
+      "bio": "Leaves a trail of orange-scented sunshine wherever the zoomies take her.",
+      "name": "Zuzu Zest",
+      "stats": {
+        "chaos": 87,
+        "charm": 81,
+        "focus": 36,
+        "energy": 93
+      },
+      "title": "The Citrus Zoomer",
+      "quotes": [
+        "Zoom! Did you catch that?",
+        "I smell like sunshine!",
+        "Let's race the afternoon."
+      ],
+      "traits": [
+        "Zippy",
+        "Sunny",
+        "Mischievous"
+      ],
+      "palette": {
+        "body": "#FFB76E",
+        "belly": "#FFF0C9",
+        "cheek": "#F3979E",
+        "accent": "#E87843"
+      },
+      "species": "neko",
+      "accessory": "none",
+      "petQuotes": [
+        "Boop accepted at top speed!",
+        "Tag, you're it!"
+      ],
+      "feedQuotes": [
+        "Citrus snack! Zing!",
+        "Peel-good treat!"
+      ],
+      "onPetAction": "dance",
+      "actionQuotes": {
+        "run": [
+          "Zest mode: maximum!"
+        ],
+        "dance": [
+          "The orange wiggle!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "chaotic"
+    },
+    {
+      "id": "mallow-mint",
+      "bio": "Steeps moon-mint tea and saves the warmest cup for a friend.",
+      "name": "Mallow Mint",
+      "stats": {
+        "chaos": 10,
+        "charm": 90,
+        "focus": 66,
+        "energy": 24
+      },
+      "title": "The Sleepy Tea Sprite",
+      "quotes": [
+        "Minty dreams, coming up.",
+        "Tea hugs are the best hugs.",
+        "The kettle can wait a minute."
+      ],
+      "traits": [
+        "Sleepy",
+        "Tender",
+        "Calm"
+      ],
+      "palette": {
+        "body": "#B5D8B2",
+        "belly": "#FFF6DF",
+        "cheek": "#ECA5AD",
+        "accent": "#739C76"
+      },
+      "species": "mushroom",
+      "accessory": "flower",
+      "petQuotes": [
+        "A tiny sleepy snuggle.",
+        "You smell like sunshine tea."
+      ],
+      "feedQuotes": [
+        "A biscuit for the brew!",
+        "Mmm, honey-mint."
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "love": [
+          "Warm cup, warm heart."
+        ],
+        "sleep": [
+          "Steeping into dreams..."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sleepy"
+    },
+    {
+      "id": "fennel-fuzz",
+      "bio": "Sniffs out the comfiest patch of grass and shares it with everyone.",
+      "name": "Fennel Fuzz",
+      "stats": {
+        "chaos": 32,
+        "charm": 94,
+        "focus": 40,
+        "energy": 65
+      },
+      "title": "The Floppy-Eared Cloud Scout",
+      "quotes": [
+        "I found a soft place!",
+        "Grass is extra fluffy today.",
+        "Come nap beside me."
+      ],
+      "traits": [
+        "Loyal",
+        "Fluffy",
+        "Gentle"
+      ],
+      "palette": {
+        "body": "#D7B7E8",
+        "belly": "#FFF4FC",
+        "cheek": "#EE9CAB",
+        "accent": "#9A78B3"
+      },
+      "species": "pup",
+      "accessory": "none",
+      "petQuotes": [
+        "Tail-wagging detected!",
+        "Best friend confirmed."
+      ],
+      "feedQuotes": [
+        "Treat? My favorite word!",
+        "Crunchy, fluffy, yes."
+      ],
+      "onPetAction": "happy",
+      "actionQuotes": {
+        "walk": [
+          "Follow my nose!"
+        ],
+        "sleep": [
+          "Pawing softly at dreams."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "didi-doodle",
+      "bio": "Turns stray thoughts into tiny drawings and gives them all happy endings.",
+      "name": "Didi Doodle",
+      "stats": {
+        "chaos": 26,
+        "charm": 83,
+        "focus": 91,
+        "energy": 55
+      },
+      "title": "The Scribble Machine",
+      "quotes": [
+        "A doodle for your day!",
+        "This cloud needs a smile.",
+        "Art break? Art break!"
+      ],
+      "traits": [
+        "Creative",
+        "Focused",
+        "Sweet"
+      ],
+      "palette": {
+        "body": "#C6A9E8",
+        "belly": "#F5EEFF",
+        "cheek": "#F0A0B1",
+        "accent": "#8B65B6"
+      },
+      "species": "mecha",
+      "accessory": "glasses",
+      "petQuotes": [
+        "You made my day a doodle.",
+        "Boop, now with sparkles."
+      ],
+      "feedQuotes": [
+        "Snack, then sketch!",
+        "A nibble-shaped muse."
+      ],
+      "onPetAction": "happy",
+      "actionQuotes": {
+        "think": [
+          "What if stars had mittens?"
+        ],
+        "working": [
+          "Drawing happy circuits."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "workaholic"
+    },
+    {
+      "id": "poko-pudding",
+      "bio": "Makes peace between pudding cups by giving them equally big spoons.",
+      "name": "Poko Pudding",
+      "stats": {
+        "chaos": 37,
+        "charm": 99,
+        "focus": 48,
+        "energy": 41
+      },
+      "title": "The Wobbly Dessert Diplomat",
+      "quotes": [
+        "Let's share the last spoon.",
+        "Wobble diplomacy wins!",
+        "Pudding peace for all."
+      ],
+      "traits": [
+        "Wobbly",
+        "Fair",
+        "Sweet"
+      ],
+      "palette": {
+        "body": "#F4C2A8",
+        "belly": "#FFF0D8",
+        "cheek": "#F09BA8",
+        "accent": "#C47F63"
+      },
+      "species": "mochi",
+      "accessory": "crown",
+      "petQuotes": [
+        "A wobble of affection!",
+        "Friendship is delicious."
+      ],
+      "feedQuotes": [
+        "Pudding recognizes pudding.",
+        "Spoon, please!"
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "love": [
+          "A royal pudding hug."
+        ],
+        "happy": [
+          "Jiggle-jiggle hooray!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "tinsel-tide",
+      "bio": "Collects sea bubbles and makes tiny necklaces for shy fish.",
+      "name": "Tinsel Tide",
+      "stats": {
+        "chaos": 28,
+        "charm": 87,
+        "focus": 64,
+        "energy": 47
+      },
+      "title": "The Bubble Drifter",
+      "quotes": [
+        "A bubble for your pocket?",
+        "The sea is humming today.",
+        "Let's drift a little."
+      ],
+      "traits": [
+        "Airy",
+        "Thoughtful",
+        "Shimmery"
+      ],
+      "palette": {
+        "body": "#A5D9D4",
+        "belly": "#F2FFFB",
+        "cheek": "#ED9EAD",
+        "accent": "#58A8A5"
+      },
+      "species": "bloop",
+      "accessory": "halo",
+      "petQuotes": [
+        "You popped my shy bubble!",
+        "A soft splash hello."
+      ],
+      "feedQuotes": [
+        "Sea-salt sparkle snack!",
+        "Bubbleberry, please."
+      ],
+      "onPetAction": "wave",
+      "actionQuotes": {
+        "walk": [
+          "Drifting past coral."
+        ],
+        "sleep": [
+          "Bubbles make good pillows."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "shy"
+    },
+    {
+      "id": "ruru-ribbon",
+      "bio": "Can tie a bow around anything, including a very surprised breeze.",
+      "name": "Ruru Ribbon",
+      "stats": {
+        "chaos": 49,
+        "charm": 92,
+        "focus": 63,
+        "energy": 58
+      },
+      "title": "The Bow-Tying Champion",
+      "quotes": [
+        "A little bow fixes everything.",
+        "That breeze looks dashing.",
+        "Fashion is a feeling."
+      ],
+      "traits": [
+        "Graceful",
+        "Playful",
+        "Fancy"
+      ],
+      "palette": {
+        "body": "#EAB4C9",
+        "belly": "#FFF2F6",
+        "cheek": "#F398A9",
+        "accent": "#BA6788"
+      },
+      "species": "kitty",
+      "accessory": "bow",
+      "petQuotes": [
+        "You boop with excellent taste.",
+        "A bow for you, too!"
+      ],
+      "feedQuotes": [
+        "A dainty little nibble.",
+        "Snack, but make it chic."
+      ],
+      "onPetAction": "wave",
+      "actionQuotes": {
+        "dance": [
+          "Ribbon twirl!"
+        ],
+        "happy": [
+          "Fabulous from every angle."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sassy"
+    },
+    {
+      "id": "snip-snowdrop",
+      "bio": "Plants snowdrop flowers in the snow and warms them with cheerful chirps.",
+      "name": "Snip Snowdrop",
+      "stats": {
+        "chaos": 43,
+        "charm": 86,
+        "focus": 61,
+        "energy": 73
+      },
+      "title": "The Tiny Winter Gardener",
+      "quotes": [
+        "Snow is just sky confetti.",
+        "Grow, little snowdrop!",
+        "Peep-peep, it's planting time."
+      ],
+      "traits": [
+        "Brave",
+        "Bright",
+        "Nurturing"
+      ],
+      "palette": {
+        "body": "#D9EDF5",
+        "belly": "#FFFFFF",
+        "cheek": "#F5A3B1",
+        "accent": "#83B9D1"
+      },
+      "species": "chick",
+      "accessory": "flower",
+      "petQuotes": [
+        "You warmed my feathers!",
+        "A chirpy little thank-you."
+      ],
+      "feedQuotes": [
+        "A seed for a snowflower!",
+        "Frosty and tasty."
+      ],
+      "onPetAction": "happy",
+      "actionQuotes": {
+        "walk": [
+          "Tiptoeing through powder."
+        ],
+        "happy": [
+          "Winter sparkle!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "boba-bumble",
+      "bio": "Has a secret slurp-straw telescope for spotting distant dessert planets.",
+      "name": "Boba Bumble",
+      "stats": {
+        "chaos": 48,
+        "charm": 93,
+        "focus": 56,
+        "energy": 61
+      },
+      "title": "The Bubble-Tea Daydreamer",
+      "quotes": [
+        "That planet looks tapioca-shaped.",
+        "Sip, stare, repeat.",
+        "Bubbles in the stars!"
+      ],
+      "traits": [
+        "Dreamy",
+        "Curious",
+        "Bubbly"
+      ],
+      "palette": {
+        "body": "#DDB8F0",
+        "belly": "#FFF4FF",
+        "cheek": "#F49CAB",
+        "accent": "#A278BE"
+      },
+      "species": "neko",
+      "accessory": "glasses",
+      "petQuotes": [
+        "You are my favorite flavor.",
+        "Boop-bubble!"
+      ],
+      "feedQuotes": [
+        "Pearl-perfect snack!",
+        "Extra sweet, please."
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "love": [
+          "Sharing my last bubble!"
+        ],
+        "think": [
+          "Constellation or tapioca? Hmm."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "coco-comet",
+      "bio": "Delivers warm cocoa wishes from one sleepy star to another.",
+      "name": "Coco Comet",
+      "stats": {
+        "chaos": 41,
+        "charm": 88,
+        "focus": 59,
+        "energy": 69
+      },
+      "title": "The Little Night Courier",
+      "quotes": [
+        "Cocoa wishes for everyone!",
+        "The stars look sleepy.",
+        "A warm thought, delivered."
+      ],
+      "traits": [
+        "Kind",
+        "Swift",
+        "Moonlit"
+      ],
+      "palette": {
+        "body": "#B6C7EA",
+        "belly": "#FFF2DF",
+        "cheek": "#EFA2B0",
+        "accent": "#697EAF"
+      },
+      "species": "lop",
+      "accessory": "halo",
+      "petQuotes": [
+        "You are a whole constellation.",
+        "A tiny moon-nuzzle!"
+      ],
+      "feedQuotes": [
+        "Marshmallow mail!",
+        "Cocoa crumb delivery."
+      ],
+      "onPetAction": "wave",
+      "actionQuotes": {
+        "run": [
+          "Moon-mail on the move!"
+        ],
+        "sleep": [
+          "Resting under a star."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "shy"
+    },
+    {
+      "id": "plum-plink",
+      "bio": "Plays raindrops like a tiny xylophone and dances in every puddle.",
+      "name": "Plum Plink",
+      "stats": {
+        "chaos": 35,
+        "charm": 90,
+        "focus": 68,
+        "energy": 52
+      },
+      "title": "The Rainy-Day Musician",
+      "quotes": [
+        "Plink-plonk, rain song!",
+        "Puddles are little stages.",
+        "Shall we hum together?"
+      ],
+      "traits": [
+        "Musical",
+        "Mellow",
+        "Whimsical"
+      ],
+      "palette": {
+        "body": "#B8A9DF",
+        "belly": "#F8F1FF",
+        "cheek": "#F29FB2",
+        "accent": "#7662A7"
+      },
+      "species": "mushroom",
+      "accessory": "none",
+      "petQuotes": [
+        "Your boop made a note!",
+        "A melody for you."
+      ],
+      "feedQuotes": [
+        "Berry beat, yum!",
+        "Snack percussion!"
+      ],
+      "onPetAction": "dance",
+      "actionQuotes": {
+        "dance": [
+          "Raindrop rhythm!"
+        ],
+        "happy": [
+          "A happy little chorus."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "miso-mittens",
+      "bio": "Chases snowballs for exactly three hops, then offers them a scarf.",
+      "name": "Miso Mittens",
+      "stats": {
+        "chaos": 55,
+        "charm": 89,
+        "focus": 42,
+        "energy": 64
+      },
+      "title": "The Gentle Snowball Chaser",
+      "quotes": [
+        "That snowball must be chilly.",
+        "Three hops is plenty!",
+        "Here, wear my scarf."
+      ],
+      "traits": [
+        "Caring",
+        "Silly",
+        "Soft"
+      ],
+      "palette": {
+        "body": "#D8C7B6",
+        "belly": "#FFF8EE",
+        "cheek": "#EF9BA6",
+        "accent": "#9C7D6B"
+      },
+      "species": "tabby",
+      "accessory": "none",
+      "petQuotes": [
+        "Mittens are for sharing.",
+        "You're warmly booped."
+      ],
+      "feedQuotes": [
+        "A fishy little snow snack!",
+        "Chomp, then cuddle."
+      ],
+      "onPetAction": "happy",
+      "actionQuotes": {
+        "love": [
+          "Warm paws, warm heart."
+        ],
+        "play": [
+          "Ready, snowball? Go!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "kip-kelp",
+      "bio": "Wears a kelp cape and practices heroic poses for passing sardines.",
+      "name": "Kip Kelp",
+      "stats": {
+        "chaos": 63,
+        "charm": 82,
+        "focus": 52,
+        "energy": 85
+      },
+      "title": "The Seaweed Superfan",
+      "quotes": [
+        "Kelp cape, activate!",
+        "Fear not, tiny fishies!",
+        "Hero landing... almost."
+      ],
+      "traits": [
+        "Courageous",
+        "Goofy",
+        "Loyal"
+      ],
+      "palette": {
+        "body": "#92CBAE",
+        "belly": "#EFFFEF",
+        "cheek": "#F199A5",
+        "accent": "#3D896B"
+      },
+      "species": "pup",
+      "accessory": "none",
+      "petQuotes": [
+        "Sidekick status: you!",
+        "Paw-five, brave friend."
+      ],
+      "feedQuotes": [
+        "Sardine-shaped victory!",
+        "Sea snack power-up!"
+      ],
+      "onPetAction": "wave",
+      "actionQuotes": {
+        "run": [
+          "Hero dash!"
+        ],
+        "happy": [
+          "Cape in the breeze!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "chaotic"
+    },
+    {
+      "id": "lulu-lantern",
+      "bio": "Glows just softly enough to help lost fireflies find their way home.",
+      "name": "Lulu Lantern",
+      "stats": {
+        "chaos": 11,
+        "charm": 91,
+        "focus": 82,
+        "energy": 37
+      },
+      "title": "The Cozy Nightlight",
+      "quotes": [
+        "A little light goes a long way.",
+        "Follow my warm glow.",
+        "Firefly friends, this way!"
+      ],
+      "traits": [
+        "Helpful",
+        "Calm",
+        "Glowy"
+      ],
+      "palette": {
+        "body": "#FFD58D",
+        "belly": "#FFF7DE",
+        "cheek": "#EF9CAC",
+        "accent": "#D99A4C"
+      },
+      "species": "mecha",
+      "accessory": "halo",
+      "petQuotes": [
+        "Your visit brightened me.",
+        "A glowing hello!"
+      ],
+      "feedQuotes": [
+        "A little battery berry!",
+        "Charged with sweetness."
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "love": [
+          "You make my lights twinkle."
+        ],
+        "sleep": [
+          "Dim mode: cozy."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "shy"
+    },
+    {
+      "id": "momo-mooncake",
+      "bio": "Throws mooncake picnics and saves a seat for the moon itself.",
+      "name": "Momo Mooncake",
+      "stats": {
+        "chaos": 29,
+        "charm": 98,
+        "focus": 54,
+        "energy": 46
+      },
+      "title": "The Moon Festival Host",
+      "quotes": [
+        "There's always one more slice.",
+        "The moon is invited, too!",
+        "Lanterns make lovely friends."
+      ],
+      "traits": [
+        "Generous",
+        "Festive",
+        "Round"
+      ],
+      "palette": {
+        "body": "#F0CDA5",
+        "belly": "#FFF5DF",
+        "cheek": "#F09EA9",
+        "accent": "#BD8754"
+      },
+      "species": "mochi",
+      "accessory": "crown",
+      "petQuotes": [
+        "A festival hug!",
+        "You get the lucky piece."
+      ],
+      "feedQuotes": [
+        "Mooncake? Moon-yes!",
+        "One crumb for the stars."
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "dance": [
+          "Mooncake shuffle!"
+        ],
+        "happy": [
+          "Lanterns up, hearts up!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "fifi-frost",
+      "bio": "Makes snow-cone sculptures and gives every one a funny little face.",
+      "name": "Fifi Frost",
+      "stats": {
+        "chaos": 51,
+        "charm": 90,
+        "focus": 57,
+        "energy": 77
+      },
+      "title": "The Ice-Cream Snowbird",
+      "quotes": [
+        "Snow-cone sculpture incoming!",
+        "Brr-illiant, isn't it?",
+        "My beak is an ice cream scoop."
+      ],
+      "traits": [
+        "Cheerful",
+        "Inventive",
+        "Chilly"
+      ],
+      "palette": {
+        "body": "#A9D8F3",
+        "belly": "#F4FBFF",
+        "cheek": "#F29EAA",
+        "accent": "#559BC8"
+      },
+      "species": "chick",
+      "accessory": "bow",
+      "petQuotes": [
+        "A frosty feather hug!",
+        "You make my day melt."
+      ],
+      "feedQuotes": [
+        "A sprinkle of snow sugar!",
+        "Cold treat, warm heart."
+      ],
+      "onPetAction": "dance",
+      "actionQuotes": {
+        "play": [
+          "Catch the snowflake!"
+        ],
+        "dance": [
+          "Flurry twirl!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "chaotic"
+    },
+    {
+      "id": "toby-tumble",
+      "bio": "Practices somersaults in a leaf pile and lands in a softer leaf pile.",
+      "name": "Toby Tumble",
+      "stats": {
+        "chaos": 89,
+        "charm": 80,
+        "focus": 41,
+        "energy": 94
+      },
+      "title": "The Acrobatic Acorn",
+      "quotes": [
+        "Tumble count: a million!",
+        "Leaf pile, here I come!",
+        "Nailed it. Mostly."
+      ],
+      "traits": [
+        "Acrobatic",
+        "Cheeky",
+        "Energetic"
+      ],
+      "palette": {
+        "body": "#B98765",
+        "belly": "#F7E3C7",
+        "cheek": "#F3A0A1",
+        "accent": "#80513C"
+      },
+      "species": "neko",
+      "accessory": "none",
+      "petQuotes": [
+        "Boop flips are my specialty!",
+        "You caught my best side."
+      ],
+      "feedQuotes": [
+        "Acorn crunch power!",
+        "A snack with a hat."
+      ],
+      "onPetAction": "dance",
+      "actionQuotes": {
+        "run": [
+          "Rolling with it!"
+        ],
+        "play": [
+          "Somersault incoming!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "chaotic"
+    },
+    {
+      "id": "sora-sundae",
+      "bio": "Names the clouds after ice-cream flavors and is rarely wrong.",
+      "name": "Sora Sundae",
+      "stats": {
+        "chaos": 16,
+        "charm": 93,
+        "focus": 84,
+        "energy": 39
+      },
+      "title": "The Dessert Skywatcher",
+      "quotes": [
+        "That cloud is strawberry swirl.",
+        "Look, a vanilla comet!",
+        "The sky is dessert today."
+      ],
+      "traits": [
+        "Observant",
+        "Sweet",
+        "Peaceful"
+      ],
+      "palette": {
+        "body": "#F6D5E5",
+        "belly": "#FFFFFF",
+        "cheek": "#F09DAF",
+        "accent": "#C283A0"
+      },
+      "species": "kitty",
+      "accessory": "glasses",
+      "petQuotes": [
+        "You are a sweet constellation.",
+        "A little happy purr."
+      ],
+      "feedQuotes": [
+        "Cloud cream, please!",
+        "A tiny sundae bite."
+      ],
+      "onPetAction": "happy",
+      "actionQuotes": {
+        "sleep": [
+          "Counting dessert clouds..."
+        ],
+        "think": [
+          "Maybe that one is peach."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "shy"
+    },
+    {
+      "id": "bento-breeze",
+      "bio": "Predicts the perfect picnic weather by asking the nearest dandelion.",
+      "name": "Bento Breeze",
+      "stats": {
+        "chaos": 24,
+        "charm": 86,
+        "focus": 72,
+        "energy": 51
+      },
+      "title": "The Picnic Forecast",
+      "quotes": [
+        "The dandelion says: snacks!",
+        "A breeze means picnic time.",
+        "Bring one extra napkin."
+      ],
+      "traits": [
+        "Optimistic",
+        "Floaty",
+        "Practical"
+      ],
+      "palette": {
+        "body": "#C3DBB6",
+        "belly": "#F9FFE9",
+        "cheek": "#EDA3A5",
+        "accent": "#789668"
+      },
+      "species": "bloop",
+      "accessory": "none",
+      "petQuotes": [
+        "Forecast: one hundred percent hugs.",
+        "Your smile cleared the clouds."
+      ],
+      "feedQuotes": [
+        "Forecast: delicious!",
+        "A snack in any weather."
+      ],
+      "onPetAction": "wave",
+      "actionQuotes": {
+        "walk": [
+          "Picnic conditions: lovely."
+        ],
+        "think": [
+          "Checking the dandelion..."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "workaholic"
+    },
+    {
+      "id": "gigi-glimmer",
+      "bio": "Pins tiny ribbons onto constellations when nobody is looking.",
+      "name": "Gigi Glimmer",
+      "stats": {
+        "chaos": 18,
+        "charm": 95,
+        "focus": 77,
+        "energy": 43
+      },
+      "title": "The Shy Star Stylist",
+      "quotes": [
+        "I dressed that star up...",
+        "It looks nice, right?",
+        "A little sparkle is plenty."
+      ],
+      "traits": [
+        "Shy",
+        "Creative",
+        "Radiant"
+      ],
+      "palette": {
+        "body": "#F7D58A",
+        "belly": "#FFF8DE",
+        "cheek": "#F19BA7",
+        "accent": "#D5A34B"
+      },
+      "species": "lop",
+      "accessory": "bow",
+      "petQuotes": [
+        "You noticed my ribbon!",
+        "I saved a star for you."
+      ],
+      "feedQuotes": [
+        "A star-shaped cookie!",
+        "Sweetness, softly."
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "love": [
+          "For you, my favorite star."
+        ],
+        "sleep": [
+          "Hiding in moonlight."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "shy"
+    },
+    {
+      "id": "bop-biscuit",
+      "bio": "Leads an orchestra of spoons, cups, and one very enthusiastic crumb.",
+      "name": "Bop Biscuit",
+      "stats": {
+        "chaos": 65,
+        "charm": 88,
+        "focus": 51,
+        "energy": 78
+      },
+      "title": "The Crumb-Time Conductor",
+      "quotes": [
+        "Everybody tap your spoon!",
+        "Crumb solo, please!",
+        "The biscuit beat goes on."
+      ],
+      "traits": [
+        "Bouncy",
+        "Friendly",
+        "Rhythmic"
+      ],
+      "palette": {
+        "body": "#D9A97C",
+        "belly": "#FFF0D8",
+        "cheek": "#F29AA4",
+        "accent": "#A96F4D"
+      },
+      "species": "pup",
+      "accessory": "none",
+      "petQuotes": [
+        "Bop-bop, you found me!",
+        "Dance break together!"
+      ],
+      "feedQuotes": [
+        "I am the biscuit!",
+        "A crumb for the conductor."
+      ],
+      "onPetAction": "dance",
+      "actionQuotes": {
+        "dance": [
+          "Tap-tap, crunch-crunch!"
+        ],
+        "happy": [
+          "Encore, tiny friends!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "chaotic"
+    },
+    {
+      "id": "poppy-petal",
+      "bio": "Carries a whole meadow in a thimble and shares it with tired bugs.",
+      "name": "Poppy Petal",
+      "stats": {
+        "chaos": 22,
+        "charm": 96,
+        "focus": 70,
+        "energy": 57
+      },
+      "title": "The Pocket Meadow Keeper",
+      "quotes": [
+        "A whole meadow, just for you.",
+        "Little bugs need big love.",
+        "Poppy power!"
+      ],
+      "traits": [
+        "Nurturing",
+        "Tiny",
+        "Brave"
+      ],
+      "palette": {
+        "body": "#EC9E9E",
+        "belly": "#FFF0DF",
+        "cheek": "#F6A8AA",
+        "accent": "#B75E72"
+      },
+      "species": "mushroom",
+      "accessory": "flower",
+      "petQuotes": [
+        "A petal-soft cuddle!",
+        "You can borrow my meadow."
+      ],
+      "feedQuotes": [
+        "Pollen puff, yum!",
+        "A berry for the meadow."
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "love": [
+          "Petal hugs, delivered."
+        ],
+        "happy": [
+          "Meadow party!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "tiki-tink",
+      "bio": "Fixes wobbly toys with stardust, kindness, and one very small wrench.",
+      "name": "Tiki Tink",
+      "stats": {
+        "chaos": 25,
+        "charm": 79,
+        "focus": 92,
+        "energy": 63
+      },
+      "title": "The Tiny Repair Wizard",
+      "quotes": [
+        "Wobble repaired! Probably.",
+        "Every toy deserves another spin.",
+        "Tiny wrench, huge magic."
+      ],
+      "traits": [
+        "Clever",
+        "Helpful",
+        "Inventive"
+      ],
+      "palette": {
+        "body": "#B8D0D6",
+        "belly": "#F6FBFA",
+        "cheek": "#F0A3AC",
+        "accent": "#6C929A"
+      },
+      "species": "mecha",
+      "accessory": "glasses",
+      "petQuotes": [
+        "You are in tip-top shape!",
+        "Boop calibration complete."
+      ],
+      "feedQuotes": [
+        "Battery berry!",
+        "Snack-powered tinkering."
+      ],
+      "onPetAction": "happy",
+      "actionQuotes": {
+        "think": [
+          "What if the wrench had wheels?"
+        ],
+        "working": [
+          "Fixing a squeaky star."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "workaholic"
+    },
+    {
+      "id": "fable-fawn",
+      "bio": "Leaves tiny storybooks under trees for anyone who needs a new ending.",
+      "name": "Fable Fawn",
+      "stats": {
+        "chaos": 21,
+        "charm": 91,
+        "focus": 83,
+        "energy": 48
+      },
+      "title": "The Storybook Wanderer",
+      "quotes": [
+        "Once upon a tiny time...",
+        "Let's give the dragon a hug.",
+        "Every ending can bloom."
+      ],
+      "traits": [
+        "Imaginative",
+        "Mellow",
+        "Wise"
+      ],
+      "palette": {
+        "body": "#D5B98D",
+        "belly": "#FFF2D8",
+        "cheek": "#EE9FAA",
+        "accent": "#97764C"
+      },
+      "species": "tabby",
+      "accessory": "none",
+      "petQuotes": [
+        "You are in my favorite story.",
+        "A very happy chapter!"
+      ],
+      "feedQuotes": [
+        "Story snacks are essential.",
+        "A crumb between chapters."
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "love": [
+          "You get the happy ending."
+        ],
+        "think": [
+          "What if the moon could read?"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "nib-nimbus",
+      "bio": "Saves every raindrop for thirsty seeds and makes sunshine afterward.",
+      "name": "Nib Nimbus",
+      "stats": {
+        "chaos": 19,
+        "charm": 88,
+        "focus": 75,
+        "energy": 43
+      },
+      "title": "The Raincloud That Smiles",
+      "quotes": [
+        "A little rain helps things grow.",
+        "Sunshine is on its way!",
+        "I saved a drop for you."
+      ],
+      "traits": [
+        "Gentle",
+        "Helpful",
+        "Weatherwise"
+      ],
+      "palette": {
+        "body": "#AEBFDC",
+        "belly": "#F6F7FF",
+        "cheek": "#E99CAB",
+        "accent": "#7187B4"
+      },
+      "species": "bloop",
+      "accessory": "halo",
+      "petQuotes": [
+        "No storms, only soft hugs.",
+        "A tiny thunder-purr."
+      ],
+      "feedQuotes": [
+        "Raindrop jelly!",
+        "Cloudberry for the cloud."
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "sad": [
+          "Drizzle passes, friend."
+        ],
+        "love": [
+          "My rainbow is for you."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "shy"
+    },
+    {
+      "id": "cinnamon-sprig",
+      "bio": "Bakes cinnamon stars that smell like coming home after a long day.",
+      "name": "Cinnamon Sprig",
+      "stats": {
+        "chaos": 15,
+        "charm": 95,
+        "focus": 86,
+        "energy": 40
+      },
+      "title": "The Warm Little Baker",
+      "quotes": [
+        "The kitchen smells like hugs.",
+        "One star for you, one for me.",
+        "Let it cool just a smidge."
+      ],
+      "traits": [
+        "Warm",
+        "Patient",
+        "Generous"
+      ],
+      "palette": {
+        "body": "#D9A68C",
+        "belly": "#FFF0DC",
+        "cheek": "#F09D9D",
+        "accent": "#9F6955"
+      },
+      "species": "mochi",
+      "accessory": "none",
+      "petQuotes": [
+        "You are my favorite recipe.",
+        "A sprinkle of affection!"
+      ],
+      "feedQuotes": [
+        "Baker's taste test!",
+        "Cinnamon crumb, yes."
+      ],
+      "onPetAction": "happy",
+      "actionQuotes": {
+        "happy": [
+          "Fresh from the heart!"
+        ],
+        "working": [
+          "Mixing a little sunshine."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "workaholic"
+    },
+    {
+      "id": "winky-walnut",
+      "bio": "Builds tiny forts from acorn caps and rents them out for one giggle.",
+      "name": "Winky Walnut",
+      "stats": {
+        "chaos": 62,
+        "charm": 83,
+        "focus": 67,
+        "energy": 72
+      },
+      "title": "The Acorn Fort Architect",
+      "quotes": [
+        "Rent is one giggle, please.",
+        "Structural acorn-tecture!",
+        "No shoes in the fort."
+      ],
+      "traits": [
+        "Clever",
+        "Playful",
+        "Witty"
+      ],
+      "palette": {
+        "body": "#C8976F",
+        "belly": "#F8E6C9",
+        "cheek": "#EB999E",
+        "accent": "#795239"
+      },
+      "species": "neko",
+      "accessory": "none",
+      "petQuotes": [
+        "Wink! VIP fort access.",
+        "You're on the guest list."
+      ],
+      "feedQuotes": [
+        "A nutty little nibble.",
+        "Snack rent accepted."
+      ],
+      "onPetAction": "wave",
+      "actionQuotes": {
+        "play": [
+          "Fort inspection!"
+        ],
+        "think": [
+          "Pillar or pretzel?"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sassy"
+    },
+    {
+      "id": "mira-mochi",
+      "bio": "Makes a wish on every shooting star and remembers them all.",
+      "name": "Mira Mochi",
+      "stats": {
+        "chaos": 17,
+        "charm": 97,
+        "focus": 74,
+        "energy": 45
+      },
+      "title": "The Soft-Spoken Comet",
+      "quotes": [
+        "I wished for a friend...",
+        "That one was extra sparkly.",
+        "Keep your wish close."
+      ],
+      "traits": [
+        "Dreamy",
+        "Quiet",
+        "Hopeful"
+      ],
+      "palette": {
+        "body": "#D7C5EE",
+        "belly": "#FAF6FF",
+        "cheek": "#EFA4B4",
+        "accent": "#9480B4"
+      },
+      "species": "kitty",
+      "accessory": "halo",
+      "petQuotes": [
+        "My wish came true!",
+        "A soft little hello."
+      ],
+      "feedQuotes": [
+        "Wish-shaped sweet!",
+        "A starry snack."
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "love": [
+          "I wished you would stay."
+        ],
+        "sleep": [
+          "Counting wishes, not sheep."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "shy"
+    },
+    {
+      "id": "dango-drift",
+      "bio": "Drifts around offering imaginary dango to anyone looking a little peckish.",
+      "name": "Dango Drift",
+      "stats": {
+        "chaos": 23,
+        "charm": 92,
+        "focus": 58,
+        "energy": 35
+      },
+      "title": "The Floating Snack Cart",
+      "quotes": [
+        "Dango for the road?",
+        "I brought an extra skewer.",
+        "Snack weather is perfect."
+      ],
+      "traits": [
+        "Floaty",
+        "Thoughtful",
+        "Snacky"
+      ],
+      "palette": {
+        "body": "#F0D4B6",
+        "belly": "#FFF9ED",
+        "cheek": "#F09DAA",
+        "accent": "#BE8E62"
+      },
+      "species": "bloop",
+      "accessory": "none",
+      "petQuotes": [
+        "You're my favorite customer.",
+        "Floating hug, on the house."
+      ],
+      "feedQuotes": [
+        "Trade you one for a smile.",
+        "Dango-dandy!"
+      ],
+      "onPetAction": "wave",
+      "actionQuotes": {
+        "walk": [
+          "Snack cart rolling!"
+        ],
+        "happy": [
+          "All aboard the yum!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "yoyo-yarrow",
+      "bio": "Juggles sunflower seeds and plants the ones that escape.",
+      "name": "Yoyo Yarrow",
+      "stats": {
+        "chaos": 77,
+        "charm": 85,
+        "focus": 54,
+        "energy": 86
+      },
+      "title": "The Seed-Saving Acrobat",
+      "quotes": [
+        "Catch a seed! Plant a seed!",
+        "Oops, that one grew already.",
+        "Juggle, wiggle, sprout!"
+      ],
+      "traits": [
+        "Acrobatic",
+        "Earthy",
+        "Optimistic"
+      ],
+      "palette": {
+        "body": "#F7D26F",
+        "belly": "#FFF3CC",
+        "cheek": "#F19BA6",
+        "accent": "#DF9B43"
+      },
+      "species": "chick",
+      "accessory": "none",
+      "petQuotes": [
+        "You caught my heart-seed!",
+        "Peep, spin, hug!"
+      ],
+      "feedQuotes": [
+        "Sunflower fuel!",
+        "Seed you later, hunger."
+      ],
+      "onPetAction": "dance",
+      "actionQuotes": {
+        "run": [
+          "Sprout-speed!"
+        ],
+        "dance": [
+          "Seed-shaker shimmy!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "chaotic"
+    },
+    {
+      "id": "olive-orbit",
+      "bio": "Projects friendly constellations on the ceiling so nobody sleeps alone.",
+      "name": "Olive Orbit",
+      "stats": {
+        "chaos": 20,
+        "charm": 88,
+        "focus": 89,
+        "energy": 46
+      },
+      "title": "The Pocket Planetarium",
+      "quotes": [
+        "Tonight's forecast: tiny stars.",
+        "That one is shaped like toast.",
+        "The universe says hi."
+      ],
+      "traits": [
+        "Curious",
+        "Steady",
+        "Stargazer"
+      ],
+      "palette": {
+        "body": "#8EB9CB",
+        "belly": "#EFFBFF",
+        "cheek": "#F09FA8",
+        "accent": "#527B91"
+      },
+      "species": "mecha",
+      "accessory": "glasses",
+      "petQuotes": [
+        "You are my favorite planet.",
+        "Cosmic boop received."
+      ],
+      "feedQuotes": [
+        "Stardust snack, yum!",
+        "A moon-morsel."
+      ],
+      "onPetAction": "happy",
+      "actionQuotes": {
+        "sleep": [
+          "Projecting a sleepy sky."
+        ],
+        "think": [
+          "Mapping the cuddle galaxy."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "workaholic"
+    },
+    {
+      "id": "saffy-socks",
+      "bio": "Wears two different socks on purpose because each foot deserves its own story.",
+      "name": "Saffy Socks",
+      "stats": {
+        "chaos": 45,
+        "charm": 86,
+        "focus": 60,
+        "energy": 56
+      },
+      "title": "The Mismatched Sock Model",
+      "quotes": [
+        "Matching is overrated, darling.",
+        "This sock has a backstory.",
+        "Fashion begins at the toes."
+      ],
+      "traits": [
+        "Quirky",
+        "Confident",
+        "Cozy"
+      ],
+      "palette": {
+        "body": "#F2BB87",
+        "belly": "#FFF1DB",
+        "cheek": "#F3A1A3",
+        "accent": "#C97B48"
+      },
+      "species": "tabby",
+      "accessory": "glasses",
+      "petQuotes": [
+        "You have excellent sock energy.",
+        "Boop? Very avant-garde."
+      ],
+      "feedQuotes": [
+        "A sock-shaped cookie!",
+        "Crunchy couture."
+      ],
+      "onPetAction": "wave",
+      "actionQuotes": {
+        "dance": [
+          "Sock-hop, literally!"
+        ],
+        "happy": [
+          "Strut your stuff!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sassy"
+    },
+    {
+      "id": "ginger-giggle",
+      "bio": "Plants giggles in flowerpots and waters them with fizzy lemonade.",
+      "name": "Ginger Giggle",
+      "stats": {
+        "chaos": 74,
+        "charm": 96,
+        "focus": 44,
+        "energy": 88
+      },
+      "title": "The Giggle Gardener",
+      "quotes": [
+        "Hee-hee, watch this daisy!",
+        "I planted a snicker!",
+        "Lemonade rain, anyone?"
+      ],
+      "traits": [
+        "Jolly",
+        "Loyal",
+        "Silly"
+      ],
+      "palette": {
+        "body": "#E99571",
+        "belly": "#FFF1D9",
+        "cheek": "#F3A1A3",
+        "accent": "#B95E42"
+      },
+      "species": "pup",
+      "accessory": "none",
+      "petQuotes": [
+        "Your boop is hilarious!",
+        "We make a great giggle patch."
+      ],
+      "feedQuotes": [
+        "Giggleberry, my favorite!",
+        "A snack with a silly face."
+      ],
+      "onPetAction": "dance",
+      "actionQuotes": {
+        "dance": [
+          "The giggle garden jig!"
+        ],
+        "happy": [
+          "Ha-ha-harvest time!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "chaotic"
+    },
+    {
+      "id": "pico-petalwing",
+      "bio": "Delivers pollen to sleepy blossoms with an extremely careful loop-de-loop.",
+      "name": "Pico Petalwing",
+      "stats": {
+        "chaos": 50,
+        "charm": 90,
+        "focus": 64,
+        "energy": 71
+      },
+      "title": "The Flower-Top Flyer",
+      "quotes": [
+        "Pollen post, coming through!",
+        "A loop, but a gentle one.",
+        "Wake up, little blossom!"
+      ],
+      "traits": [
+        "Careful",
+        "Brave",
+        "Breezy"
+      ],
+      "palette": {
+        "body": "#F3BFCB",
+        "belly": "#FFF4F6",
+        "cheek": "#F09CA9",
+        "accent": "#C7778C"
+      },
+      "species": "chick",
+      "accessory": "flower",
+      "petQuotes": [
+        "You are a flower to me.",
+        "A feather-light boop!"
+      ],
+      "feedQuotes": [
+        "Pollen puff power!",
+        "A nectar nibble."
+      ],
+      "onPetAction": "wave",
+      "actionQuotes": {
+        "walk": [
+          "Wings on, worries off."
+        ],
+        "happy": [
+          "Petal-wing parade!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "bunny-bonbon",
+      "bio": "Writes little poems on candy wrappers and leaves them in library books.",
+      "name": "Bunny Bonbon",
+      "stats": {
+        "chaos": 14,
+        "charm": 93,
+        "focus": 78,
+        "energy": 47
+      },
+      "title": "The Candy Wrapper Poet",
+      "quotes": [
+        "A rhyme tucked in your pocket.",
+        "Sweet words, sweeter friends.",
+        "The wrapper was too pretty."
+      ],
+      "traits": [
+        "Poetic",
+        "Gentle",
+        "Secretive"
+      ],
+      "palette": {
+        "body": "#EDB6A9",
+        "belly": "#FFF4EA",
+        "cheek": "#F09AA5",
+        "accent": "#B9766B"
+      },
+      "species": "lop",
+      "accessory": "bow",
+      "petQuotes": [
+        "A poem just for your paw.",
+        "You make my heart rhyme."
+      ],
+      "feedQuotes": [
+        "A candy-cane nibble.",
+        "Snack with a stanza!"
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "love": [
+          "I wrote you a tiny love note."
+        ],
+        "think": [
+          "Moon and spoon... soon!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "shy"
+    },
+    {
+      "id": "pesto-pip",
+      "bio": "Carries a tiny picnic blanket and somehow always has one more grape.",
+      "name": "Pesto Pip",
+      "stats": {
+        "chaos": 31,
+        "charm": 91,
+        "focus": 62,
+        "energy": 57
+      },
+      "title": "The Pocket Picnic Pal",
+      "quotes": [
+        "I packed us a little something.",
+        "Grape number two is yours.",
+        "The blanket fits, trust me."
+      ],
+      "traits": [
+        "Prepared",
+        "Friendly",
+        "Sunny"
+      ],
+      "palette": {
+        "body": "#A7CD87",
+        "belly": "#FFF4D8",
+        "cheek": "#F09AA1",
+        "accent": "#6E9256"
+      },
+      "species": "mochi",
+      "accessory": "none",
+      "petQuotes": [
+        "Picnic pals forever!",
+        "You brought the sunshine."
+      ],
+      "feedQuotes": [
+        "A grape of gratitude!",
+        "Picnic approved."
+      ],
+      "onPetAction": "happy",
+      "actionQuotes": {
+        "walk": [
+          "Blanket secured!"
+        ],
+        "happy": [
+          "Time for a tiny feast!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "churro-chirp",
+      "bio": "Sneaks cinnamon scent into every room and calls it interior decorating.",
+      "name": "Churro Chirp",
+      "stats": {
+        "chaos": 57,
+        "charm": 87,
+        "focus": 50,
+        "energy": 69
+      },
+      "title": "The Cinnamon Whisker",
+      "quotes": [
+        "A dash of cinnamon, darling.",
+        "Is that a pastry? I was here.",
+        "Scent styling is an art."
+      ],
+      "traits": [
+        "Spicy",
+        "Charming",
+        "Sneaky"
+      ],
+      "palette": {
+        "body": "#C7865C",
+        "belly": "#FFE8C9",
+        "cheek": "#EE9AA0",
+        "accent": "#8F5438"
+      },
+      "species": "neko",
+      "accessory": "none",
+      "petQuotes": [
+        "A spicy little purr!",
+        "Your boop has great flavor."
+      ],
+      "feedQuotes": [
+        "Churro? I know a churro.",
+        "Cinnamon crunch!"
+      ],
+      "onPetAction": "wave",
+      "actionQuotes": {
+        "happy": [
+          "Sprinkle and twirl!"
+        ],
+        "think": [
+          "Nutmeg? Maybe tomorrow."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sassy"
+    },
+    {
+      "id": "velvet-violet",
+      "bio": "Paints stars with a soft brush and leaves the brightest one for you.",
+      "name": "Velvet Violet",
+      "stats": {
+        "chaos": 12,
+        "charm": 98,
+        "focus": 93,
+        "energy": 34
+      },
+      "title": "The Quiet Constellation Painter",
+      "quotes": [
+        "A star for your night.",
+        "The quiet colors are my favorite.",
+        "I'll paint you a moon."
+      ],
+      "traits": [
+        "Artistic",
+        "Quiet",
+        "Loving"
+      ],
+      "palette": {
+        "body": "#B8A2D8",
+        "belly": "#F8F0FF",
+        "cheek": "#EFA0B0",
+        "accent": "#776191"
+      },
+      "species": "kitty",
+      "accessory": "crown",
+      "petQuotes": [
+        "I saved the brightest one.",
+        "A soft purr-shaped hello."
+      ],
+      "feedQuotes": [
+        "A moonberry bite.",
+        "Artists need snacks, too."
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "love": [
+          "You are my masterpiece."
+        ],
+        "working": [
+          "Painting one more star."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "shy"
+    },
+    {
+      "id": "tumble-teacup",
+      "bio": "Balances teacups on a mushroom cap and never spills a drop (mostly).",
+      "name": "Tumble Teacup",
+      "stats": {
+        "chaos": 68,
+        "charm": 88,
+        "focus": 72,
+        "energy": 77
+      },
+      "title": "The Tiny Tea Acrobat",
+      "quotes": [
+        "Tea tray, steady... whee!",
+        "That cup wanted a spin.",
+        "No spills, just excitement."
+      ],
+      "traits": [
+        "Daring",
+        "Neat",
+        "Playful"
+      ],
+      "palette": {
+        "body": "#D8A7B6",
+        "belly": "#FFF3E8",
+        "cheek": "#F09CA8",
+        "accent": "#A15E77"
+      },
+      "species": "mushroom",
+      "accessory": "none",
+      "petQuotes": [
+        "A balancing hug!",
+        "You make me wobble."
+      ],
+      "feedQuotes": [
+        "A sugar cube! Acrobat fuel!",
+        "Tiny tea cake, please."
+      ],
+      "onPetAction": "dance",
+      "actionQuotes": {
+        "play": [
+          "Catch the saucer!"
+        ],
+        "dance": [
+          "Teacup twirl!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "chaotic"
+    },
+    {
+      "id": "cloudberry-cub",
+      "bio": "Guards a stash of cloudberries and shares them only with the very coziest.",
+      "name": "Cloudberry Cub",
+      "stats": {
+        "chaos": 30,
+        "charm": 95,
+        "focus": 57,
+        "energy": 51
+      },
+      "title": "The Snuggleberry Keeper",
+      "quotes": [
+        "Berry stash is friend-approved.",
+        "Cozy enough for one more.",
+        "The fluff is a feature."
+      ],
+      "traits": [
+        "Protective",
+        "Soft",
+        "Generous"
+      ],
+      "palette": {
+        "body": "#F0D5B8",
+        "belly": "#FFF9EF",
+        "cheek": "#EF9EAA",
+        "accent": "#716279"
+      },
+      "species": "panda",
+      "accessory": "none",
+      "petQuotes": [
+        "You may have the biggest berry.",
+        "A bear-sized little hug."
+      ],
+      "feedQuotes": [
+        "Cloudberry! My favorite!",
+        "Berry good, thank you."
+      ],
+      "onPetAction": "love",
+      "actionQuotes": {
+        "love": [
+          "Sharing the squish."
+        ],
+        "sleep": [
+          "Berry dreams, friend."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "sweetheart"
+    },
+    {
+      "id": "kipper-kite",
+      "bio": "Catches friendly gusts and gives them names like Whiff and Wobble.",
+      "name": "Kipper Kite",
+      "stats": {
+        "chaos": 66,
+        "charm": 85,
+        "focus": 47,
+        "energy": 80
+      },
+      "title": "The Breezy Kite Buddy",
+      "quotes": [
+        "Whiff says hello!",
+        "Wobble is a very nice breeze.",
+        "Up, up, and a little sideways!"
+      ],
+      "traits": [
+        "Free",
+        "Cheery",
+        "Adventurous"
+      ],
+      "palette": {
+        "body": "#F3C5A1",
+        "belly": "#FFF6E8",
+        "cheek": "#F29CA8",
+        "accent": "#CF8E67"
+      },
+      "species": "bloop",
+      "accessory": "none",
+      "petQuotes": [
+        "You lift my spirits!",
+        "Windy boop incoming."
+      ],
+      "feedQuotes": [
+        "A kite-shaped cracker!",
+        "Gust-powered munch."
+      ],
+      "onPetAction": "dance",
+      "actionQuotes": {
+        "run": [
+          "Catch that tailwind!"
+        ],
+        "happy": [
+          "Breezy victory lap!"
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "chaotic"
+    },
+    {
+      "id": "sumi-scribble",
+      "bio": "Writes thank-you notes to spoons, buttons, and especially good friends.",
+      "name": "Sumi Scribble",
+      "stats": {
+        "chaos": 9,
+        "charm": 89,
+        "focus": 95,
+        "energy": 36
+      },
+      "title": "The Little Letter Writer",
+      "quotes": [
+        "Dear friend, you are wonderful.",
+        "The spoon deserves a note.",
+        "I used my neatest letters."
+      ],
+      "traits": [
+        "Thoughtful",
+        "Precise",
+        "Sweet"
+      ],
+      "palette": {
+        "body": "#B6C5D6",
+        "belly": "#F8FBFF",
+        "cheek": "#F2A0AA",
+        "accent": "#74859A"
+      },
+      "species": "mecha",
+      "accessory": "glasses",
+      "petQuotes": [
+        "Thank you for the boop!",
+        "You are on my nice list."
+      ],
+      "feedQuotes": [
+        "Snack received, note written.",
+        "A crumb of gratitude."
+      ],
+      "onPetAction": "wave",
+      "actionQuotes": {
+        "love": [
+          "P.S. I adore you."
+        ],
+        "working": [
+          "Writing you a tiny note."
+        ]
+      },
+      "onFeedAction": "eat",
+      "personalityId": "workaholic"
+    },
+    {
+      "id": "boba-lulu",
+      "name": "Lulu",
+      "species": "bobacup",
+      "title": "The Tea Pearl Lady",
+      "bio": "A cup that woke up in a make-believe cafe and has been bubbling with laughter ever since. She knows every pearl by name.",
+      "traits": [
+        "Sweet",
+        "Chatty",
+        "Ticklish"
       ],
       "stats": {
         "energy": 72,
@@ -2954,24 +5434,24 @@
       "accessory": "none",
       "personalityId": "sweetheart",
       "quotes": [
-        "قل قل قل!‏",
-        "یخ زیاد لطفاً",
-        "مرواریدم کو؟‏"
+        "Bubble, bubble!",
+        "Extra ice, please.",
+        "Where is my pearl?"
       ],
       "petQuotes": [
-        "هورت! خوشم اومد",
-        "نی‌ام قلقلک شد!‏"
+        "Slurp! I like that.",
+        "My straw is ticklish!"
       ],
       "feedQuotes": [
-        "شکر صد درصد!‏",
-        "یه جرعه دیگه"
+        "One hundred percent sugar!",
+        "One more sip."
       ],
       "actionQuotes": {
         "dance": [
-          "تکونم بده تا هم بخورم"
+          "Shake me up!"
         ],
         "sleep": [
-          "خُر... قُل... خُر"
+          "Snore... bubble... snore."
         ]
       },
       "onPetAction": "love",
@@ -2979,14 +5459,14 @@
     },
     {
       "id": "cacto-tighi",
-      "name": "تیغی",
+      "name": "Prickle",
       "species": "cactling",
-      "title": "بغل‌کن محتاط",
-      "bio": "کاکتوس گلدانی که عاشق بغل است و برای هر بغل دستکش تعارف می‌کند. گل سرش فقط موقع خوشحالی عطر می‌دهد.",
+      "title": "The Careful Hugger",
+      "bio": "A potted cactus who loves hugs and offers gloves with every cuddle. The flower on his head smells sweet only when he is happy.",
       "traits": [
-        "مهربان",
-        "محتاط",
-        "صبور"
+        "Kind",
+        "Careful",
+        "Patient"
       ],
       "stats": {
         "energy": 35,
@@ -3003,24 +5483,24 @@
       "accessory": "none",
       "personalityId": "shy",
       "quotes": [
-        "بغل؟ با دستکش!‏",
-        "سالی یه بار آب کافیه",
-        "آفتاب، رفیق قدیمی"
+        "Hugs? Gloves first!",
+        "One watering a year is plenty.",
+        "Sunshine, my old friend."
       ],
       "petQuotes": [
-        "آخ نگفتی؟ خدا رو شکر",
-        "گلم باز شد!‏"
+        "No ouch? What a relief!",
+        "My flower opened!"
       ],
       "feedQuotes": [
-        "یه قطره آب! جشنه!‏",
-        "سیر شدم تا بهار"
+        "A drop of water! Celebrate!",
+        "Full until spring."
       ],
       "actionQuotes": {
         "sad": [
-          "تیغ دارم، دل هم دارم"
+          "I have spikes AND feelings."
         ],
         "wave": [
-          "از دور سلام!‏"
+          "Hello from over here!"
         ]
       },
       "onPetAction": "love",
@@ -3028,14 +5508,14 @@
     },
     {
       "id": "mush-gholi",
-      "name": "قارچ‌قلی",
-      "species": "mushling",
-      "title": "نگهبان جنگل نقطه‌نقطه",
-      "bio": "زیر کلاه خال‌خالی‌اش برای مورچه‌ها چترخانه باز کرده. باران که می‌بارد مهمان دارد.",
+      "name": "Spots",
+      "species": "pack50-mushling",
+      "title": "The Dotted Forest Keeper",
+      "bio": "Runs a tiny umbrella shelter for ants beneath his spotted cap. Rainy days always bring visitors.",
       "traits": [
-        "مهمان‌نواز",
-        "آرام",
-        "خیال‌باف"
+        "Welcoming",
+        "Calm",
+        "Imaginative"
       ],
       "stats": {
         "energy": 48,
@@ -3052,24 +5532,24 @@
       "accessory": "none",
       "personalityId": "sweetheart",
       "quotes": [
-        "بارون؟ بیا زیر کلاهم",
-        "خال‌هامو شمردی؟‏",
-        "بوی جنگل میاد"
+        "Rain? Come under my cap.",
+        "Counted my spots yet?",
+        "Smells like the forest."
       ],
       "petQuotes": [
-        "کلاهم کج شد!‏",
-        "هه‌هه، نرم بود"
+        "My cap is crooked!",
+        "Hehe, that was gentle."
       ],
       "feedQuotes": [
-        "برگ خیس! به‌به",
-        "مورچه‌ها هم بخورن"
+        "Wet leaves! Delicious.",
+        "Save some for the ants."
       ],
       "actionQuotes": {
         "think": [
-          "خال هشتمم کجاست؟‏"
+          "Where is my eighth spot?"
         ],
         "idle": [
-          "هیس... جنگل خوابه"
+          "Shh... the forest is asleep."
         ]
       },
       "onPetAction": "happy",
@@ -3077,14 +5557,14 @@
     },
     {
       "id": "jelly-noora",
-      "name": "نورا",
+      "name": "Glow",
       "species": "jellune",
-      "title": "فانوس ته دریا",
-      "bio": "عروس دریایی‌ای که مهتاب جمع می‌کند و شب‌ها به ماهی‌های گم‌شده راه خانه را نشان می‌دهد.",
+      "title": "The Deep-Sea Lantern",
+      "bio": "A jellyfish who gathers moonlight and guides lost fish home after dark.",
       "traits": [
-        "رؤیایی",
-        "لطیف",
-        "درخشان"
+        "Dreamy",
+        "Gentle",
+        "Glowing"
       ],
       "stats": {
         "energy": 40,
@@ -3101,24 +5581,24 @@
       "accessory": "none",
       "personalityId": "shy",
       "quotes": [
-        "شناورم... شناور...‏",
-        "مهتاب خوشمزه‌ست",
-        "موج آروم، دل آروم"
+        "Floating... floating...",
+        "Moonlight tastes lovely.",
+        "Calm waves, calm heart."
       ],
       "petQuotes": [
-        "یه جرقه زدم!‏",
-        "نیشم خوابه، نترس"
+        "I made a little spark!",
+        "My sting is asleep. No worries."
       ],
       "feedQuotes": [
-        "پلانکتون ستاره‌ای!‏",
-        "مزه‌ی مهتاب داد"
+        "Starry plankton!",
+        "That tasted like moonlight."
       ],
       "actionQuotes": {
         "sleep": [
-          "جزر... مد... خُر"
+          "Low tide... high tide... zzz."
         ],
         "love": [
-          "قلبم روشن شد"
+          "My heart lit up."
         ]
       },
       "onPetAction": "twinkle",
@@ -3126,14 +5606,14 @@
     },
     {
       "id": "dumpli-gerdoo",
-      "name": "گردالو",
+      "name": "Dumpling",
       "species": "dumpli",
-      "title": "بخارپز ابدی",
-      "bio": "از سبد بخارپز بیرون پرید چون فکر می‌کرد دنیا سس بهتری دارد. هنوز گرم است.",
+      "title": "The Forever Steamed",
+      "bio": "Jumped out of the steamer basket in search of a better sauce. Still pleasantly warm.",
       "traits": [
-        "گرم",
-        "نرم",
-        "شکمو"
+        "Warm",
+        "Soft",
+        "Snack-loving"
       ],
       "stats": {
         "energy": 28,
@@ -3150,24 +5630,24 @@
       "accessory": "none",
       "personalityId": "sleepy",
       "quotes": [
-        "هنوز داغم، فوت کن",
-        "سس من کجاست؟‏",
-        "چین‌هام دست‌دوزه"
+        "Still hot! Blow gently.",
+        "Where is my sauce?",
+        "These folds are handmade."
       ],
       "petQuotes": [
-        "له نکن! نرم بکن",
-        "بخارم در اومد"
+        "No squashing! Just cuddles.",
+        "You made me steam!"
       ],
       "feedQuotes": [
-        "سویا! سویا!‏",
-        "من غذام یا غذا منه؟‏"
+        "Soy sauce! Soy sauce!",
+        "Am I lunch, or is this lunch?"
       ],
       "actionQuotes": {
         "sleep": [
-          "توی سبد گرمم...‏"
+          "Cozy in my basket..."
         ],
         "run": [
-          "قِل می‌خورم!‏"
+          "Rolling away!"
         ]
       },
       "onPetAction": "sleep",
@@ -3175,14 +5655,14 @@
     },
     {
       "id": "star-sooso",
-      "name": "سوسو",
+      "name": "Twinkle",
       "species": "starlet",
-      "title": "ستاره‌ی نیمه‌وقت",
-      "bio": "شیفت شبش در آسمان است و روزها آرزوها را بایگانی می‌کند. به آرزوهای کوچک اولویت می‌دهد.",
+      "title": "The Part-Time Star",
+      "bio": "Works the night shift in the sky and files wishes during the day. Small wishes always come first.",
       "traits": [
-        "امیدوار",
-        "درخشان",
-        "پرانرژی"
+        "Hopeful",
+        "Radiant",
+        "Energetic"
       ],
       "stats": {
         "energy": 88,
@@ -3199,24 +5679,24 @@
       "accessory": "none",
       "personalityId": "sweetheart",
       "quotes": [
-        "آرزو کن! زود باش",
-        "چشمک! چشمک!‏",
-        "نوبتت شد، بگو"
+        "Make a wish! Quickly!",
+        "Twinkle, twinkle!",
+        "Your turn. Wish away."
       ],
       "petQuotes": [
-        "یه آرزو ثبت شد",
-        "برق زدم؟ برق زدم!‏"
+        "One wish registered.",
+        "Did I sparkle? I did!"
       ],
       "feedQuotes": [
-        "غبار ستاره! نوش",
-        "نورم بیشتر شد"
+        "Stardust! Cheers.",
+        "My glow is growing."
       ],
       "actionQuotes": {
         "happy": [
-          "آرزوت برآورده شد!‏"
+          "Your wish came true!"
         ],
         "sleep": [
-          "صبح شد، شب بخیر"
+          "Morning already? Good night."
         ]
       },
       "onPetAction": "twinkle",
@@ -3224,14 +5704,14 @@
     },
     {
       "id": "moon-mahtab",
-      "name": "مهتابی",
+      "name": "Moonbeam",
       "species": "moonbun",
-      "title": "رئیس اداره‌ی خواب",
-      "bio": "ماه کوچکی با کلاه خواب که لالایی‌ها را مهر می‌زند. خودش همیشه اول از همه خوابش می‌برد.",
+      "title": "The Sleep Department Chief",
+      "bio": "A little moon in a nightcap who stamps lullabies for approval. Always falls asleep before anyone else.",
       "traits": [
-        "خواب‌آلو",
-        "مهربان",
-        "رسمی"
+        "Sleepy",
+        "Kind",
+        "Proper"
       ],
       "stats": {
         "energy": 15,
@@ -3248,24 +5728,24 @@
       "accessory": "none",
       "personalityId": "sleepy",
       "quotes": [
-        "خمیازه... قبول شد",
-        "نصف شبه؟ عالیه",
-        "ماه کاملم، نه نصفه"
+        "Yawn... approved.",
+        "Midnight? Perfect.",
+        "A full moon, not a half!"
       ],
       "petQuotes": [
-        "پنج دقیقه‌ی دیگه",
-        "هوم... گرمه...‏"
+        "Five more minutes.",
+        "Mmm... warm..."
       ],
       "feedQuotes": [
-        "شیر گرم ماه!‏",
-        "خوردم، خوابیدم"
+        "Warm moon milk!",
+        "A snack, then a nap."
       ],
       "actionQuotes": {
         "sleep": [
-          "مُهر خواب خورد"
+          "Sleep stamp approved."
         ],
         "run": [
-          "کی منو بیدار کرد؟‏"
+          "Who woke me up?"
         ]
       },
       "onPetAction": "sleep",
@@ -3273,14 +5753,14 @@
     },
     {
       "id": "drago-jeragheh",
-      "name": "جرقه",
+      "name": "Sparky",
       "species": "dragonette",
-      "title": "اژدهای فندکی",
-      "bio": "به جای آتش، حباب گرم فوت می‌کند. خودش اصرار دارد که خیلی ترسناک است.",
+      "title": "The Pocket Lighter Dragon",
+      "bio": "Blows warm bubbles instead of fire. Insists this is extremely frightening.",
       "traits": [
-        "شجاع",
-        "پرسروصدا",
-        "دل‌نازک"
+        "Brave",
+        "Loud",
+        "Tenderhearted"
       ],
       "stats": {
         "energy": 92,
@@ -3297,24 +5777,24 @@
       "accessory": "none",
       "personalityId": "chaotic",
       "quotes": [
-        "غررر! ترسیدی؟‏",
-        "من خیلی خطرناکم",
-        "گنجم سه تا دکمه‌ست"
+        "Roar! Scared yet?",
+        "I am very dangerous.",
+        "My treasure is three buttons."
       ],
       "petQuotes": [
-        "غر... خُر خُر خُر",
-        "به کسی نگو نرمم"
+        "Rrr... purr, purr, purr.",
+        "Do not tell anyone I am soft."
       ],
       "feedQuotes": [
-        "مارشمالو کبابی!‏",
-        "خودم داغش می‌کنم"
+        "Toasted marshmallows!",
+        "I will heat it myself."
       ],
       "actionQuotes": {
         "run": [
-          "اژدها در حال پرواز!‏"
+          "Dragon taking flight!"
         ],
         "grumpy": [
-          "دود شدم! دود!‏"
+          "Smoke! I made smoke!"
         ]
       },
       "onPetAction": "happy",
@@ -3322,14 +5802,14 @@
     },
     {
       "id": "axo-labkhand",
-      "name": "لبخندون",
+      "name": "Smiley",
       "species": "axolu",
-      "title": "سفیر لبخند آب‌های صورتی",
-      "bio": "هر وقت کسی اخم کند، یک شاخک تازه درمی‌آورد. دریاچه‌اش پر از شوخی‌های بی‌مزه است.",
+      "title": "The Pink-Water Ambassador",
+      "bio": "Grows a new little gill whenever somebody frowns. The lake is full of delightfully terrible jokes.",
       "traits": [
-        "خوش‌خنده",
-        "کنجکاو",
-        "لطیف"
+        "Cheerful",
+        "Curious",
+        "Gentle"
       ],
       "stats": {
         "energy": 66,
@@ -3346,24 +5826,24 @@
       "accessory": "none",
       "personalityId": "sweetheart",
       "quotes": [
-        "لبخند بزن، مسریه",
-        "قطره‌قطره شادی",
-        "شاخکم موج برداشت"
+        "Smile! It is catching.",
+        "Happiness, drop by drop.",
+        "My gills caught a wave."
       ],
       "petQuotes": [
-        "خنده‌ام گرفت!‏",
-        "دوباره! دوباره!‏"
+        "You made me giggle!",
+        "Again! Again!"
       ],
       "feedQuotes": [
-        "کرم ژله‌ای! هورا",
-        "نم‌نم بخورم"
+        "Gummy worms! Hooray.",
+        "Little nibbles for me."
       ],
       "actionQuotes": {
         "wave": [
-          "سلام از زیر آب!‏"
+          "Hello from underwater!"
         ],
         "sad": [
-          "یه حباب غمگین...‏"
+          "One sad little bubble..."
         ]
       },
       "onPetAction": "love",
@@ -3371,14 +5851,14 @@
     },
     {
       "id": "snail-kahkeshan",
-      "name": "کهکشان",
+      "name": "Galaxy",
       "species": "snailo",
-      "title": "مسافر آهسته‌ی فضا",
-      "bio": "توی صدفش یک کهکشان کوچک دارد. می‌گوید عجله نکن، ستاره‌ها هم میلیون‌ها سال صبر کردند.",
+      "title": "The Slow Space Traveler",
+      "bio": "Carries a tiny galaxy inside his shell. Says there is no rush, since even stars waited millions of years.",
       "traits": [
-        "صبور",
-        "فیلسوف",
-        "آهسته"
+        "Patient",
+        "Thoughtful",
+        "Unhurried"
       ],
       "stats": {
         "energy": 14,
@@ -3395,24 +5875,24 @@
       "accessory": "none",
       "personalityId": "shy",
       "quotes": [
-        "آروم... می‌رسیم",
-        "صدفم بی‌نهایته",
-        "امروز سه سانت رفتم"
+        "Slowly... we will get there.",
+        "My shell is infinite.",
+        "Three centimeters today!"
       ],
       "petQuotes": [
-        "رفتم توی صدف!‏",
-        "باشه، اومدم بیرون"
+        "Into my shell I go!",
+        "All right, I am coming out."
       ],
       "feedQuotes": [
-        "برگ کهکشانی",
-        "تا شب می‌جوم"
+        "A galactic leaf!",
+        "I will chew until evening."
       ],
       "actionQuotes": {
         "run": [
-          "این تندترین حالتمه"
+          "This IS my top speed."
         ],
         "think": [
-          "فضا چقدر جا داره؟‏"
+          "How much room is in space?"
         ]
       },
       "onPetAction": "peekaboo",
@@ -3420,14 +5900,14 @@
     },
     {
       "id": "octo-hashti",
-      "name": "هشتی",
+      "name": "Octave",
       "species": "octopom",
-      "title": "استاد هم‌زمان‌کاری",
-      "bio": "هشت بازو، هشت کار نیمه‌تمام و یک دل بزرگ. همیشه دنبال جوراب هشتم می‌گردد.",
+      "title": "The Multitasking Master",
+      "bio": "Eight arms, eight unfinished jobs, and one enormous heart. Still looking for that eighth sock.",
       "traits": [
-        "پرکار",
-        "گیج",
-        "بامزه"
+        "Busy",
+        "Absentminded",
+        "Funny"
       ],
       "stats": {
         "energy": 74,
@@ -3444,24 +5924,24 @@
       "accessory": "glasses",
       "personalityId": "workaholic",
       "quotes": [
-        "دستم بنده. هر هشتا!‏",
-        "جوراب هشتمم گم شده",
-        "یکی‌یکی؟ نه، باهم"
+        "Hands full. All eight!",
+        "Lost my eighth sock again.",
+        "One at a time? All at once!"
       ],
       "petQuotes": [
-        "با کدوم دست بغل؟‏",
-        "هشت برابر مرسی"
+        "Which arm gets the hug?",
+        "Eight times the thanks!"
       ],
       "feedQuotes": [
-        "هشت لقمه، لطفاً",
-        "دست‌پختم حرف نداره"
+        "Eight bites, please.",
+        "My cooking is unbeatable."
       ],
       "actionQuotes": {
         "typing": [
-          "هشت تا کیبورد دارم"
+          "Eight keyboards ready."
         ],
         "dance": [
-          "پاهام گره خورد!‏"
+          "My feet got tangled!"
         ]
       },
       "onPetAction": "wave",
@@ -3469,14 +5949,14 @@
     },
     {
       "id": "ufo-zizigool",
-      "name": "زیگول",
+      "name": "Ziggy",
       "species": "ufoni",
-      "title": "گردشگر سیاره‌ی پشمک",
-      "bio": "با بشقاب کرایه‌ای آمده زمین را ببیند و فقط از دستگیره‌ی درها عکس گرفته است.",
+      "title": "The Cotton-Candy Tourist",
+      "bio": "Rented a flying saucer to visit Earth, then spent the whole trip photographing door handles.",
       "traits": [
-        "کنجکاو",
-        "مؤدب",
-        "عجیب"
+        "Curious",
+        "Polite",
+        "Quirky"
       ],
       "stats": {
         "energy": 80,
@@ -3493,24 +5973,24 @@
       "accessory": "none",
       "personalityId": "chaotic",
       "quotes": [
-        "زیپ زوپ! یعنی سلام",
-        "این سیاره بغل داره؟‏",
-        "دستگیره! چه زیبا!‏"
+        "Zip zop! That means hello.",
+        "Does this planet have hugs?",
+        "Door handles! Beautiful!"
       ],
       "petQuotes": [
-        "تماس نوع سوم!‏",
-        "گزارش: بغل خوب است"
+        "A close encounter!",
+        "Report: hugs are good."
       ],
       "feedQuotes": [
-        "نمونه‌ی خوراکی ثبت شد",
-        "سوخت بشقابم شد"
+        "Edible sample logged.",
+        "Fuel for my saucer!"
       ],
       "actionQuotes": {
         "wave": [
-          "به سیاره‌ام بیا"
+          "Come visit my planet."
         ],
         "think": [
-          "چرا زمین تخته؟‏"
+          "Why is the ground so flat?"
         ]
       },
       "onPetAction": "twinkle",
@@ -3518,14 +5998,14 @@
     },
     {
       "id": "pudi-larzan",
-      "name": "لرزان",
+      "name": "Wobble",
       "species": "puddi",
-      "title": "دسر دل‌لرزه",
-      "bio": "با هر سلام سی ثانیه می‌لرزد. کاراملش را فقط برای دوستان نزدیک شل می‌کند.",
+      "title": "The Quivering Dessert",
+      "bio": "Wobbles for thirty seconds after every hello. Saves the softest caramel for close friends.",
       "traits": [
-        "لرزان",
-        "شیرین",
-        "خجالتی"
+        "Wobbly",
+        "Sweet",
+        "Shy"
       ],
       "stats": {
         "energy": 50,
@@ -3542,24 +6022,24 @@
       "accessory": "none",
       "personalityId": "shy",
       "quotes": [
-        "ویب ویب ویب",
-        "تکون نده... تکون بده",
-        "گیلاسم سر جاشه؟‏"
+        "Wibble, wobble, wibble.",
+        "Do not shake... okay, shake.",
+        "Is my cherry still there?"
       ],
       "petQuotes": [
-        "لرزیدم از ذوق!‏",
-        "وای، قاشق نداری که؟‏"
+        "Wobbling with joy!",
+        "You do not have a spoon, right?"
       ],
       "feedQuotes": [
-        "کارامل بیشتر!‏",
-        "شیرین شدم، شیرین‌تر"
+        "More caramel!",
+        "Sweet, and getting sweeter."
       ],
       "actionQuotes": {
         "dance": [
-          "بی‌هوا می‌رقصم"
+          "Dancing without warning!"
         ],
         "sad": [
-          "وا رفتم...‏"
+          "I have gone all wobbly..."
         ]
       },
       "onPetAction": "boing",
@@ -3567,14 +6047,14 @@
     },
     {
       "id": "avo-hasteh",
-      "name": "هسته",
+      "name": "Pipstone",
       "species": "avocuddle",
-      "title": "نیمه‌ی گمشده‌ی خودش",
-      "bio": "نصف آووکادویی که نیمه‌ی دیگرش را پیدا کرد: یک نان تست مهربان. هسته‌اش قلقلکی است.",
+      "title": "The Missing Half",
+      "bio": "Half an avocado who found a perfect other half in a kindly slice of toast. Has a very ticklish pit.",
       "traits": [
-        "آرام",
-        "سالم",
-        "بغلی"
+        "Calm",
+        "Wholesome",
+        "Cuddly"
       ],
       "stats": {
         "energy": 42,
@@ -3591,24 +6071,24 @@
       "accessory": "none",
       "personalityId": "sweetheart",
       "quotes": [
-        "رسیده‌ام! الان، نه، الان",
-        "هسته‌ام قلقلکیه",
-        "کره‌ایِ مهربونم"
+        "Perfectly ripe! Now. No, now.",
+        "My pit is ticklish.",
+        "Soft and buttery, that is me."
       ],
       "petQuotes": [
-        "دل به دل هسته داره",
-        "نرمم، مگه نه؟‏"
+        "A pit full of affection.",
+        "I am soft, right?"
       ],
       "feedQuotes": [
-        "لیمو و نمک، به‌به",
-        "یه ذره فلفل؟‏"
+        "Lemon and salt! Lovely.",
+        "A little pepper, perhaps?"
       ],
       "actionQuotes": {
         "idle": [
-          "پنج دقیقه تا رسیدن"
+          "Five minutes until ripe."
         ],
         "love": [
-          "نیمه‌ی منی"
+          "You are my other half."
         ]
       },
       "onPetAction": "love",
@@ -3616,14 +6096,14 @@
     },
     {
       "id": "lantern-shabtab",
-      "name": "شب‌تاب",
+      "name": "Firefly",
       "species": "lanternix",
-      "title": "حامل آرزوهای کاغذی",
-      "bio": "فانوسی که از جشنواره جا ماند و حالا هر شب برای یک نفر روشن می‌ماند.",
+      "title": "The Paper Wish Carrier",
+      "bio": "A lantern left behind after a festival. Now stays lit each night for someone who needs a little light.",
       "traits": [
-        "گرم",
-        "وفادار",
-        "شاعر"
+        "Warm",
+        "Loyal",
+        "Poetic"
       ],
       "stats": {
         "energy": 45,
@@ -3640,24 +6120,24 @@
       "accessory": "none",
       "personalityId": "shy",
       "quotes": [
-        "تاریکه؟ من هستم",
-        "آرزوت رو توی من بذار",
-        "آروم بالا می‌رم"
+        "Dark out? I am here.",
+        "Tuck your wish inside.",
+        "Rising nice and slowly."
       ],
       "petQuotes": [
-        "نورم گرم‌تر شد",
-        "فیتیله‌ام لرزید"
+        "My light feels warmer.",
+        "My wick gave a wiggle."
       ],
       "feedQuotes": [
-        "یه قطره روغن گل",
-        "روشن تا صبح!‏"
+        "A drop of flower oil.",
+        "Shining until morning!"
       ],
       "actionQuotes": {
         "sleep": [
-          "کم‌نور... کم‌نور...‏"
+          "Dimming... dimming..."
         ],
         "sad": [
-          "باد، فوتم نکن"
+          "Wind, do not blow me out."
         ]
       },
       "onPetAction": "twinkle",
@@ -3665,14 +6145,14 @@
     },
     {
       "id": "acorn-baloot",
-      "name": "بلوط‌جان",
+      "name": "Oakley",
       "species": "acornut",
-      "title": "درخت آینده",
-      "bio": "برنامه‌ی پنجاه‌ساله دارد: اول چرت، بعد جوانه، بعد سایه برای همه.",
+      "title": "The Future Tree",
+      "bio": "Has a fifty-year plan: first a nap, then a sprout, then shade for everyone.",
       "traits": [
-        "آینده‌نگر",
-        "بامزه",
-        "صبور"
+        "Forward-looking",
+        "Funny",
+        "Patient"
       ],
       "stats": {
         "energy": 52,
@@ -3689,24 +6169,24 @@
       "accessory": "none",
       "personalityId": "workaholic",
       "quotes": [
-        "یه روز درخت می‌شم",
-        "سنجاب دیدی؟ من نبودم",
-        "کلاهم بافتنیه"
+        "One day I will be a tree.",
+        "Seen a squirrel? Not me.",
+        "My cap is knitted."
       ],
       "petQuotes": [
-        "تق تق! کیه؟‏",
-        "ریشه‌ام خندید"
+        "Knock, knock! Who is there?",
+        "You made my roots giggle."
       ],
       "feedQuotes": [
-        "آب و خاک، همین",
-        "یه میلی‌متر بلند شدم!‏"
+        "Water and soil. That is all.",
+        "One millimeter taller!"
       ],
       "actionQuotes": {
         "think": [
-          "سال ۴۹ چی کار کنم؟‏"
+          "What about year forty-nine?"
         ],
         "run": [
-          "سنجاب! فرار!‏"
+          "Squirrel! Run!"
         ]
       },
       "onPetAction": "peekaboo",
@@ -3714,14 +6194,14 @@
     },
     {
       "id": "hedge-pofi",
-      "name": "پفی",
+      "name": "Puff",
       "species": "hedgepuff",
-      "title": "بالش سوزنی",
-      "bio": "تیغ‌هایش از پشمک فشرده است. وقتی هیجان‌زده می‌شود مثل پاپ‌کورن پف می‌کند.",
+      "title": "The Pincushion Pillow",
+      "bio": "Has quills made from tightly packed cotton candy. Puffs up like popcorn when excited.",
       "traits": [
-        "پفکی",
-        "پرهیجان",
-        "مهربان"
+        "Fluffy",
+        "Excitable",
+        "Kind"
       ],
       "stats": {
         "energy": 90,
@@ -3738,24 +6218,24 @@
       "accessory": "none",
       "personalityId": "chaotic",
       "quotes": [
-        "پف! ببخشید، ذوق بود",
-        "تیغ نیست، پشمکه",
-        "گلوله شدم!‏"
+        "Poof! Sorry, just excited.",
+        "Not spikes. Cotton candy.",
+        "I am a little ball!"
       ],
       "petQuotes": [
-        "پف پف پف!‏",
-        "از این ور بناز"
+        "Puff, puff, puff!",
+        "Pet me on this side."
       ],
       "feedQuotes": [
-        "توت! تو تیغم گیر کرد",
-        "یکی هم برای بعد"
+        "Berries! Stuck in my quills.",
+        "One for later, too."
       ],
       "actionQuotes": {
         "run": [
-          "قل بخورم؟ خوردم!‏"
+          "Shall I roll? Already did!"
         ],
         "happy": [
-          "پففف!‏"
+          "Pooooof!"
         ]
       },
       "onPetAction": "boing",
@@ -3763,14 +6243,14 @@
     },
     {
       "id": "owl-hoohoo",
-      "name": "هوهو",
+      "name": "Hootie",
       "species": "owlet",
-      "title": "کتابدار نیمه‌شب",
-      "bio": "کتاب‌هایی را امانت می‌دهد که هنوز نوشته نشده‌اند. جریمه‌ی دیرکرد: یک قصه.",
+      "title": "The Midnight Librarian",
+      "bio": "Lends out books that have not been written yet. The late fee is one good story.",
       "traits": [
-        "دانا",
-        "شب‌زنده‌دار",
-        "کنجکاو"
+        "Wise",
+        "Nocturnal",
+        "Curious"
       ],
       "stats": {
         "energy": 38,
@@ -3787,24 +6267,24 @@
       "accessory": "glasses",
       "personalityId": "workaholic",
       "quotes": [
-        "هیس! قصه می‌خونم",
-        "هو؟ هو هو!‏",
-        "برگشت کتاب: فردا"
+        "Shh! Story time.",
+        "Hoo? Hoo hoo!",
+        "Book due back tomorrow."
       ],
       "petQuotes": [
-        "سرم کامل چرخید!‏",
-        "پر به پرت خوردم"
+        "My head turned all around!",
+        "A feather-soft cuddle."
       ],
       "feedQuotes": [
-        "بیسکویت کتابی",
-        "چای با فصل سوم"
+        "Book-shaped cookies!",
+        "Tea with chapter three."
       ],
       "actionQuotes": {
         "think": [
-          "فصل بعد چی می‌شه؟‏"
+          "What happens next chapter?"
         ],
         "sleep": [
-          "روزه، من خوابم"
+          "Daylight means bedtime."
         ]
       },
       "onPetAction": "cozybook",
@@ -3812,14 +6292,14 @@
     },
     {
       "id": "uni-poolaki",
-      "name": "پولکی",
+      "name": "Glitter",
       "species": "unipuff",
-      "title": "اسب تک‌شاخ آبنباتی",
-      "bio": "شاخش بوی وانیل می‌دهد و ردپایش اکلیل دارد. از پله می‌ترسد ولی از ابر نه.",
+      "title": "The Candy Unicorn",
+      "bio": "Has a vanilla-scented horn and glittery hoofprints. Afraid of stairs, but never clouds.",
       "traits": [
-        "فانتزی",
-        "ناز",
-        "پرزرق‌وبرق"
+        "Magical",
+        "Cute",
+        "Dazzling"
       ],
       "stats": {
         "energy": 76,
@@ -3836,24 +6316,24 @@
       "accessory": "none",
       "personalityId": "sassy",
       "quotes": [
-        "اکلیل؟ همیشه!‏",
-        "یال‌هامو شونه کن",
-        "رنگین‌کمون مال منه"
+        "Glitter? Always!",
+        "Brush my mane, please.",
+        "That rainbow is mine."
       ],
       "petQuotes": [
-        "شاخم برق زد",
-        "بله، ناز کن، ادامه بده"
+        "My horn sparkled.",
+        "Yes, keep the cuddles coming."
       ],
       "feedQuotes": [
-        "آبنبات ابری!‏",
-        "فقط با اکلیل لطفاً"
+        "Cloud candy!",
+        "Only with glitter, please."
       ],
       "actionQuotes": {
         "walk": [
-          "کنار برید، ستاره اومد"
+          "Make way for the star."
         ],
         "grumpy": [
-          "یالم به هم ریخت!‏"
+          "My mane is a mess!"
         ]
       },
       "onPetAction": "twinkle",
@@ -3861,14 +6341,14 @@
     },
     {
       "id": "volca-ghelghel",
-      "name": "آتیشک",
+      "name": "Emberling",
       "species": "volcanito",
-      "title": "کوه کم‌حوصله‌ی مهربان",
-      "bio": "فوران‌هایش فقط سس گوجه‌ی گرم است. بعد از هر عصبانیت عذرخواهی کتبی می‌نویسد.",
+      "title": "The Kindhearted Volcano",
+      "bio": "Erupts with warm tomato sauce instead of lava. Writes an apology after every outburst.",
       "traits": [
-        "داغ",
-        "صادق",
-        "زودجوش"
+        "Fiery",
+        "Honest",
+        "Quick-tempered"
       ],
       "stats": {
         "energy": 70,
@@ -3885,24 +6365,24 @@
       "accessory": "none",
       "personalityId": "chaotic",
       "quotes": [
-        "قُل... قُل... نه، خوبم",
-        "ده تا بشمر... سه، بوم",
-        "دلم گرمه، خیلی گرم"
+        "Bubble... bubble... I am fine.",
+        "Count to ten... three, boom.",
+        "A warm heart. Very warm."
       ],
       "petQuotes": [
-        "یه کم فوران کردم",
-        "گدازه‌ام آب شد"
+        "Just a tiny eruption.",
+        "My lava melted."
       ],
       "feedQuotes": [
-        "فلفل! بیشتر!‏",
-        "بوم! خوشمزه بود"
+        "Peppers! More!",
+        "Boom! Delicious."
       ],
       "actionQuotes": {
         "grumpy": [
-          "فوران در سه، دو...‏"
+          "Eruption in three, two..."
         ],
         "sad": [
-          "خاکستر شدم...‏"
+          "Feeling like ashes..."
         ]
       },
       "onPetAction": "sneeze",
@@ -3910,14 +6390,14 @@
     },
     {
       "id": "pine-khoshmoo",
-      "name": "خوش‌مو",
+      "name": "Tufty",
       "species": "pineapplet",
-      "title": "آرایشگر گرمسیری",
-      "bio": "هر صبح دو ساعت صرف موهای برگی‌اش می‌کند و باز هم باد برنده می‌شود.",
+      "title": "The Tropical Stylist",
+      "bio": "Spends two hours arranging leafy hair every morning. The wind still wins every time.",
       "traits": [
-        "خوش‌تیپ",
-        "آفتابی",
-        "مغرور"
+        "Stylish",
+        "Sunny",
+        "Proud"
       ],
       "stats": {
         "energy": 78,
@@ -3934,24 +6414,24 @@
       "accessory": "none",
       "personalityId": "sassy",
       "quotes": [
-        "مدل موم چطوره؟‏",
-        "باد نیاد لطفاً",
-        "ترش و شیرین، مثل زندگی"
+        "How is my hair?",
+        "No wind, please.",
+        "Sweet and tart, like life."
       ],
       "petQuotes": [
-        "موهام! باشه، بناز",
-        "لوسم کردی"
+        "My hair! Okay, pet away.",
+        "You spoil me."
       ],
       "feedQuotes": [
-        "آب نارگیل، با چتر",
-        "گرمسیری شدم"
+        "Coconut water, with a parasol.",
+        "Feeling tropical!"
       ],
       "actionQuotes": {
         "dance": [
-          "هاوایی خیالی!‏"
+          "An imaginary island dance!"
         ],
         "wave": [
-          "امضا می‌خوای؟‏"
+          "Would you like an autograph?"
         ]
       },
       "onPetAction": "wave",
@@ -3959,14 +6439,14 @@
     },
     {
       "id": "sprout-javooneh",
-      "name": "جوونه",
+      "name": "Sprout",
       "species": "sproutling",
-      "title": "باغبان خودش",
-      "bio": "روی سر خودش باغچه دارد و هر روز صبح به برگ‌هایش صبح‌بخیر می‌گوید.",
+      "title": "The Self-Made Gardener",
+      "bio": "Grows a garden on her own head and says good morning to every leaf.",
       "traits": [
-        "امیدوار",
-        "سبز",
-        "آرام"
+        "Hopeful",
+        "Green-thumbed",
+        "Calm"
       ],
       "stats": {
         "energy": 55,
@@ -3983,24 +6463,24 @@
       "accessory": "none",
       "personalityId": "sweetheart",
       "quotes": [
-        "یه برگ تازه درآوردم!‏",
-        "آفتاب، این طرف لطفاً",
-        "من و برگم رفیقیم"
+        "I grew a new leaf!",
+        "Sunshine, over here please.",
+        "My leaf and I are besties."
       ],
       "petQuotes": [
-        "برگم تکون خورد!‏",
-        "رشد کردم، دیدی؟‏"
+        "My leaf wiggled!",
+        "Did you see me grow?"
       ],
       "feedQuotes": [
-        "آب با طعم بارون",
-        "کود نه، بوس"
+        "Rain-flavored water.",
+        "Kisses, not fertilizer."
       ],
       "actionQuotes": {
         "happy": [
-          "جوونه زدم!‏"
+          "A brand-new sprout!"
         ],
         "sad": [
-          "یه کم پژمرده‌ام"
+          "A little wilted today."
         ]
       },
       "onPetAction": "bouquet",
@@ -4008,14 +6488,14 @@
     },
     {
       "id": "toast-berishte",
-      "name": "برشته",
+      "name": "Toasty",
       "species": "toastie",
-      "title": "پرنده‌ی توستر",
-      "bio": "هر صبح با یک «تق» از توستر بیرون می‌پرد و فرودش همیشه از طرف کره است.",
+      "title": "The Toaster Acrobat",
+      "bio": "Pops out of the toaster every morning and somehow always lands butter-side down.",
       "traits": [
-        "گرم",
-        "صبحگاهی",
-        "بدشانس"
+        "Warm",
+        "Early-rising",
+        "Unlucky"
       ],
       "stats": {
         "energy": 86,
@@ -4032,24 +6512,24 @@
       "accessory": "none",
       "personalityId": "chaotic",
       "quotes": [
-        "تق! صبح بخیر!‏",
-        "از طرف کره افتادم",
-        "ترد بیرون، نرم درون"
+        "Pop! Good morning!",
+        "Butter-side down again.",
+        "Crisp outside, soft inside."
       ],
       "petQuotes": [
-        "خرده‌هام ریخت!‏",
-        "کره‌ام آب شد"
+        "There go my crumbs!",
+        "My butter melted."
       ],
       "feedQuotes": [
-        "مربا روی من؟ آره!‏",
-        "خودمو گاز نگیرم"
+        "Jam on me? Yes!",
+        "Must not bite myself."
       ],
       "actionQuotes": {
         "run": [
-          "دیرم شد، سوختم!‏"
+          "Running late! Getting burnt!"
         ],
         "sleep": [
-          "روی حالت خنک...‏"
+          "Cooling down..."
         ]
       },
       "onPetAction": "boing",
@@ -4057,14 +6537,14 @@
     },
     {
       "id": "tea-damnoosh",
-      "name": "دم‌نوش",
+      "name": "Brewster",
       "species": "teapotty",
-      "title": "میزبان عصرانه",
-      "bio": "تا مهمان نیاید سوت نمی‌زند. باور دارد هر غصه‌ای با چای دوم حل می‌شود.",
+      "title": "The Tea-Time Host",
+      "bio": "Will not whistle until a guest arrives. Believes a second cup of tea can solve any worry.",
       "traits": [
-        "مهمان‌نواز",
-        "خوش‌صحبت",
-        "گرم"
+        "Welcoming",
+        "Chatty",
+        "Warm"
       ],
       "stats": {
         "energy": 50,
@@ -4081,24 +6561,24 @@
       "accessory": "none",
       "personalityId": "sweetheart",
       "quotes": [
-        "چای تازه‌دم!‏",
-        "قند یا نبات؟‏",
-        "سوووت! حاضره"
+        "Freshly brewed tea!",
+        "Sugar cubes or candy?",
+        "Whistle! All ready."
       ],
       "petQuotes": [
-        "درپوشم لق زد!‏",
-        "دستم گرمه، بگیر"
+        "My lid gave a rattle!",
+        "Take my warm little hand."
       ],
       "feedQuotes": [
-        "برگ بهارنارنج",
-        "یه استکان دیگه"
+        "Orange blossom leaves!",
+        "One more cup."
       ],
       "actionQuotes": {
         "wave": [
-          "بفرما تو!‏"
+          "Come on in!"
         ],
         "love": [
-          "با تو خوش‌عطر شدم"
+          "You make life sweeter."
         ]
       },
       "onPetAction": "teatime",
@@ -4106,14 +6586,14 @@
     },
     {
       "id": "moth-makhmal",
-      "name": "مخمل",
+      "name": "Velvet",
       "species": "mothling",
-      "title": "عاشق چراغ مطالعه",
-      "bio": "بال‌هایش از پرده‌ی یک تئاتر قدیمی دوخته شده. هر لامپی را ستاره‌ی سینما می‌داند.",
+      "title": "The Reading-Lamp Romantic",
+      "bio": "Wears wings sewn from an old theater curtain. Thinks every lamp is a movie star.",
       "traits": [
-        "مخملی",
-        "رمانتیک",
-        "شب‌گرد"
+        "Velvety",
+        "Romantic",
+        "Nocturnal"
       ],
       "stats": {
         "energy": 46,
@@ -4130,24 +6610,24 @@
       "accessory": "none",
       "personalityId": "shy",
       "quotes": [
-        "چراغ! اوه، چراغ!‏",
-        "آروم، بال‌هام مخمله",
-        "پرده کنار بره...‏"
+        "A lamp! Oh, a lamp!",
+        "Easy, my wings are velvet.",
+        "Raise the curtain..."
       ],
       "petQuotes": [
-        "گرد بالم ریخت",
-        "نور منی"
+        "A little wing dust fell.",
+        "You are my light."
       ],
       "feedQuotes": [
-        "یه نخ پشمی، لطفاً",
-        "طعم ژاکت قدیمی"
+        "A strand of wool, please.",
+        "Tastes like an old sweater."
       ],
       "actionQuotes": {
         "love": [
-          "تو از لامپ هم روشن‌تری"
+          "Brighter than any lamp."
         ],
         "run": [
-          "کی چراغو خاموش کرد؟‏"
+          "Who turned the light off?"
         ]
       },
       "onPetAction": "twinkle",
@@ -4155,14 +6635,14 @@
     },
     {
       "id": "fox-akhgar",
-      "name": "اخگر",
+      "name": "Cinderpaws",
       "species": "foxette",
-      "title": "دزد مؤدب کلوچه‌ها",
-      "bio": "کلوچه را برمی‌دارد، یادداشت تشکر می‌گذارد و فردا با کلوچه‌ی بهتری برمی‌گردد.",
+      "title": "The Polite Cookie Thief",
+      "bio": "Takes a cookie, leaves a thank-you note, and returns tomorrow with a better cookie.",
       "traits": [
-        "زیرک",
-        "مؤدب",
-        "شکمو"
+        "Clever",
+        "Polite",
+        "Snack-loving"
       ],
       "stats": {
         "energy": 84,
@@ -4179,24 +6659,24 @@
       "accessory": "none",
       "personalityId": "sassy",
       "quotes": [
-        "کلوچه؟ من ندیدمش",
-        "یادداشت گذاشتم که!‏",
-        "دُمم مدرک جرمه"
+        "Cookie? Never saw it.",
+        "I left a note!",
+        "My tail is the evidence."
       ],
       "petQuotes": [
-        "باشه، لو رفتم",
-        "دُمم خودش تکون خورد"
+        "All right, you caught me.",
+        "My tail wagged on its own."
       ],
       "feedQuotes": [
-        "این یکی مال خودمه؟‏",
-        "شریک جرم شدی"
+        "This one is really mine?",
+        "Now you are my accomplice."
       ],
       "actionQuotes": {
         "run": [
-          "فرار با وقار!‏"
+          "A very dignified escape."
         ],
         "think": [
-          "نقشه‌ی کلوچه‌ای...‏"
+          "Plotting a cookie caper..."
         ]
       },
       "onPetAction": "peekaboo",
@@ -4204,14 +6684,14 @@
     },
     {
       "id": "fawn-shokoofeh",
-      "name": "شکوفه",
+      "name": "Blossom",
       "species": "deerling",
-      "title": "پیک بهار",
-      "bio": "هر جا پا بگذارد یک شکوفه درمی‌آید؛ برای همین فرش‌های خانه‌اش باغ شده‌اند.",
+      "title": "The Spring Courier",
+      "bio": "Leaves a blossom wherever she steps. All the rugs at home have turned into gardens.",
       "traits": [
-        "لطیف",
-        "خجالتی",
-        "بهاری"
+        "Gentle",
+        "Shy",
+        "Spring-loving"
       ],
       "stats": {
         "energy": 58,
@@ -4228,24 +6708,24 @@
       "accessory": "none",
       "personalityId": "shy",
       "quotes": [
-        "بهار نزدیکه...‏",
-        "شاخم شکوفه داد",
-        "هیس، پروانه نشسته"
+        "Spring is almost here...",
+        "My antlers blossomed.",
+        "Shh, a butterfly landed."
       ],
       "petQuotes": [
-        "خال‌هام خندیدن",
-        "یه شکوفه مال تو"
+        "My spots are smiling.",
+        "A blossom just for you."
       ],
       "feedQuotes": [
-        "شبدر چهارپر!‏",
-        "علف با شبنم"
+        "Four-leaf clover!",
+        "Grass with morning dew."
       ],
       "actionQuotes": {
         "walk": [
-          "تپ تپ، شکوفه"
+          "Tap, tap, blossom."
         ],
         "wave": [
-          "س... سلام"
+          "H... hello."
         ]
       },
       "onPetAction": "bouquet",
@@ -4253,14 +6733,14 @@
     },
     {
       "id": "straw-tootak",
-      "name": "توتک",
+      "name": "Berry",
       "species": "strawbit",
-      "title": "قرمز از خجالت",
-      "bio": "در واقع سفید بود، تا اینکه یک نفر گفت بامزه‌ای. از آن روز قرمز مانده است.",
+      "title": "The Bashful Strawberry",
+      "bio": "Used to be white until someone called her cute. Has been blushing red ever since.",
       "traits": [
-        "خجالتی",
-        "شیرین",
-        "آبدار"
+        "Shy",
+        "Sweet",
+        "Juicy"
       ],
       "stats": {
         "energy": 54,
@@ -4277,24 +6757,24 @@
       "accessory": "none",
       "personalityId": "shy",
       "quotes": [
-        "بامزه؟ من؟ وای",
-        "دونه‌هام بیرونه!‏",
-        "بوی تابستون می‌دم"
+        "Cute? Me? Oh my.",
+        "My seeds are showing!",
+        "I smell like summer."
       ],
       "petQuotes": [
-        "قرمزتر شدم!‏",
-        "وای... مرسی"
+        "Even redder now!",
+        "Oh... thank you."
       ],
       "feedQuotes": [
-        "خامه! خامه‌ی من!‏",
-        "شکلات هم باشه؟‏"
+        "Cream! My favorite.",
+        "Chocolate, too?"
       ],
       "actionQuotes": {
         "love": [
-          "قرمز بودم، حالا سرخم"
+          "Red before, scarlet now."
         ],
         "sad": [
-          "له شدم از غصه"
+          "Squashed by sadness."
         ]
       },
       "onPetAction": "love",
@@ -4302,14 +6782,14 @@
     },
     {
       "id": "dew-shabnam",
-      "name": "شبنم",
+      "name": "Dewdrop",
       "species": "dropling",
-      "title": "اولین قطره‌ی صبح",
-      "bio": "هر روز فقط برای بیدار کردن یک گل کار می‌کند. بقیه‌ی روز را برق می‌زند.",
+      "title": "The First Drop of Morning",
+      "bio": "Wakes exactly one flower each morning, then spends the rest of the day sparkling.",
       "traits": [
-        "زلال",
-        "سحرخیز",
-        "ظریف"
+        "Clear",
+        "Early-rising",
+        "Delicate"
       ],
       "stats": {
         "energy": 64,
@@ -4326,24 +6806,24 @@
       "accessory": "none",
       "personalityId": "sweetheart",
       "quotes": [
-        "چیک!‏",
-        "گل خانوم، بیدار شو",
-        "توی من رنگین‌کمونه"
+        "Drip!",
+        "Wake up, little flower.",
+        "There is a rainbow in me."
       ],
       "petQuotes": [
-        "موج برداشتم!‏",
-        "نترکی‌ها! آهان"
+        "You made a ripple!",
+        "Careful, do not pop me."
       ],
       "feedQuotes": [
-        "یه جرعه مه صبح",
-        "پرِ پر شدم"
+        "A sip of morning mist.",
+        "Filled right to the top."
       ],
       "actionQuotes": {
         "happy": [
-          "چیک چیک چیک!‏"
+          "Drip, drip, drip!"
         ],
         "sad": [
-          "من که کلاً اشکم"
+          "I am already a teardrop."
         ]
       },
       "onPetAction": "boing",
@@ -4351,14 +6831,14 @@
     },
     {
       "id": "cup-khamei",
-      "name": "خامه‌خان",
+      "name": "Frosting",
       "species": "cupcakey",
-      "title": "پادشاه قنادی",
-      "bio": "سرزمینش یک جعبه‌ی شیرینی است و تنها قانونش این است که انگشت توی خامه ممنوع.",
+      "title": "The Pastry Monarch",
+      "bio": "Rules a kingdom inside a pastry box. The only law is no fingers in the frosting.",
       "traits": [
-        "شاهانه",
-        "شیرین",
-        "لوس"
+        "Regal",
+        "Sweet",
+        "Pampered"
       ],
       "stats": {
         "energy": 60,
@@ -4375,24 +6855,24 @@
       "accessory": "none",
       "personalityId": "sassy",
       "quotes": [
-        "انگشت به خامه نزن!‏",
-        "تعظیم، ولی شیرین",
-        "شمع من کجاست؟‏"
+        "Hands off the frosting!",
+        "A sweet little bow, please.",
+        "Where is my candle?"
       ],
       "petQuotes": [
-        "اجازه‌ی ناز صادر شد",
-        "خامه‌ام! آه، بخشیدم"
+        "Cuddle permission granted.",
+        "My frosting! Oh, forgiven."
       ],
       "feedQuotes": [
-        "ترافل سلطنتی!‏",
-        "قناد مخصوص منی"
+        "Royal sprinkles!",
+        "My very own pastry chef."
       ],
       "actionQuotes": {
         "dance": [
-          "رقص رسمی دربار"
+          "The royal court dance."
         ],
         "grumpy": [
-          "کی ناخنک زد؟‏"
+          "Who sneaked a taste?"
         ]
       },
       "onPetAction": "wave",
@@ -4400,14 +6880,14 @@
     },
     {
       "id": "tv-barfaki",
-      "name": "برفکی",
+      "name": "Static",
       "species": "tvbit",
-      "title": "مجری شبکه‌ی صفر",
-      "bio": "تنها برنامه‌اش پخش زنده‌ی لبخند است. با یک ضربه‌ی آرام کنار سرش واضح می‌شود.",
+      "title": "The Channel Zero Host",
+      "bio": "Broadcasts nothing but live smiles. A gentle tap on the side brings the picture into focus.",
       "traits": [
-        "نوستالژیک",
-        "پرحرف",
-        "گیج"
+        "Nostalgic",
+        "Chatty",
+        "Dizzy"
       ],
       "stats": {
         "energy": 68,
@@ -4424,24 +6904,24 @@
       "accessory": "none",
       "personalityId": "chaotic",
       "quotes": [
-        "بینندگان عزیز، سلام!‏",
-        "خِشش... برفک شد",
-        "کنترل دست کیه؟‏"
+        "Hello, dear viewers!",
+        "Hiss... getting fuzzy.",
+        "Who has the remote?"
       ],
       "petQuotes": [
-        "تصویر صاف شد!‏",
-        "دوربین مخفی بود؟‏"
+        "Picture restored!",
+        "Was that a hidden camera?"
       ],
       "feedQuotes": [
-        "برق ۲۲۰ گوارا",
-        "پیام بازرگانی: به‌به"
+        "Refreshing electricity!",
+        "A tasty commercial break."
       ],
       "actionQuotes": {
         "sleep": [
-          "پایان برنامه‌ها"
+          "End of broadcast."
         ],
         "think": [
-          "شبکه رو گم کردم"
+          "I lost the channel."
         ]
       },
       "onPetAction": "wave",
@@ -4449,14 +6929,14 @@
     },
     {
       "id": "whale-cheleb",
-      "name": "چِلِپ",
+      "name": "Splash",
       "species": "whalet",
-      "title": "نهنگ چاله‌ی آب",
-      "bio": "اقیانوسش یک چاله‌ی آب بعد از باران است و همان برایش از سرش هم زیاد است.",
+      "title": "The Puddle Whale",
+      "bio": "Calls a rain puddle an ocean, and honestly could not ask for a bigger home.",
       "traits": [
-        "قانع",
-        "شاد",
-        "آب‌پاش"
+        "Content",
+        "Cheerful",
+        "Splashy"
       ],
       "stats": {
         "energy": 62,
@@ -4473,24 +6953,24 @@
       "accessory": "none",
       "personalityId": "sweetheart",
       "quotes": [
-        "چلپ! خیس شدی؟‏",
-        "این چاله مال منه",
-        "فواره حاضر!‏"
+        "Splash! Did you get wet?",
+        "This puddle is mine.",
+        "Fountain ready!"
       ],
       "petQuotes": [
-        "فواره از ذوق!‏",
-        "باله‌ام رو گرفتی"
+        "A fountain of joy!",
+        "You held my little fin."
       ],
       "feedQuotes": [
-        "میگوی ابری!‏",
-        "قُلُپ قُلُپ"
+        "Cloud shrimp!",
+        "Gulp, gulp."
       ],
       "actionQuotes": {
         "dance": [
-          "اووووو"
+          "Ooooooo!"
         ],
         "happy": [
-          "فوووواره!‏"
+          "Fountain time!"
         ]
       },
       "onPetAction": "boing",
@@ -4498,14 +6978,14 @@
     },
     {
       "id": "pen-shalgardan",
-      "name": "شالگردن",
+      "name": "Scarf",
       "species": "penguish",
-      "title": "سرمایی قطب",
-      "bio": "تنها پنگوئن خیالی که از سرما بدش می‌آید. شالش را مادربزرگِ یک کوه یخ بافته.",
+      "title": "The Chilly Penguin",
+      "bio": "The only imaginary penguin who dislikes the cold. An iceberg grandmother knitted that beloved scarf.",
       "traits": [
-        "سرمایی",
-        "مرتب",
-        "بامزه"
+        "Chilly",
+        "Tidy",
+        "Funny"
       ],
       "stats": {
         "energy": 56,
@@ -4522,24 +7002,24 @@
       "accessory": "none",
       "personalityId": "workaholic",
       "quotes": [
-        "سردمه، بغل لطفاً",
-        "شال نو مبارکم!‏",
-        "سُر خوردن هم ورزشه"
+        "Cold! A hug, please.",
+        "Look at my new scarf!",
+        "Sliding counts as exercise."
       ],
       "petQuotes": [
-        "آخیش، گرم شدم",
-        "شالم رو نکش!‏"
+        "Ahh, warm at last.",
+        "Do not pull my scarf!"
       ],
       "feedQuotes": [
-        "سوپ داغ! نجات!‏",
-        "ماهی با پتو"
+        "Hot soup! Saved!",
+        "Fish with a blanket."
       ],
       "actionQuotes": {
         "walk": [
-          "تلو تلو تلو"
+          "Waddle, waddle, waddle."
         ],
         "sleep": [
-          "توی شالم گم شدم"
+          "Lost inside my scarf."
         ]
       },
       "onPetAction": "love",
@@ -4547,14 +7027,14 @@
     },
     {
       "id": "sheep-pashmak",
-      "name": "پشمک",
+      "name": "Fleece",
       "species": "sheepuff",
-      "title": "شمارنده‌ی گوسفندها",
-      "bio": "برای خوابیدن خودش را می‌شمارد: یک. و خوابش می‌برد.",
+      "title": "The Sheep Counter",
+      "bio": "Counts sheep to fall asleep. Gets as far as one, then immediately dozes off.",
       "traits": [
-        "ابری",
-        "خواب‌آلو",
-        "نرم"
+        "Cloudlike",
+        "Sleepy",
+        "Soft"
       ],
       "stats": {
         "energy": 18,
@@ -4571,24 +7051,24 @@
       "accessory": "none",
       "personalityId": "sleepy",
       "quotes": [
-        "یک... خُرررر",
-        "ابرم یا پشمم؟‏",
-        "بالش اضافه دارم"
+        "One... snoooore.",
+        "Cloud or wool?",
+        "I have a spare pillow."
       ],
       "petQuotes": [
-        "فرو رفتی توم!‏",
-        "بععع... نرم"
+        "You sank into my fluff!",
+        "Baaa... so soft."
       ],
       "feedQuotes": [
-        "علف پشمکی",
-        "بجوم، بخوابم"
+        "Cotton-candy grass!",
+        "Chew, then snooze."
       ],
       "actionQuotes": {
         "sleep": [
-          "یک گوسفند... من"
+          "One sheep... that is me."
         ],
         "run": [
-          "باد منو برد!‏"
+          "The wind carried me away!"
         ]
       },
       "onPetAction": "sleep",
@@ -4596,14 +7076,14 @@
     },
     {
       "id": "dino-dokmeh",
-      "name": "دکمه",
+      "name": "Buttons",
       "species": "dinoko",
-      "title": "ترسناک‌ترین دکمه‌ی جهان",
-      "bio": "دایناسوری که منقرض نشد چون آن روز زیر مبل دنبال دکمه‌اش می‌گشت.",
+      "title": "The World's Fiercest Button",
+      "bio": "Missed extinction because he was under the sofa looking for a lost button.",
       "traits": [
-        "جسور",
-        "بازیگوش",
-        "دست‌کوتاه"
+        "Bold",
+        "Playful",
+        "Short-armed"
       ],
       "stats": {
         "energy": 94,
@@ -4620,24 +7100,24 @@
       "accessory": "none",
       "personalityId": "chaotic",
       "quotes": [
-        "رووار! ببخشید، بلند بود",
-        "دستم نمی‌رسه!‏",
-        "شهاب‌سنگ؟ کجا؟‏"
+        "Roar! Sorry, too loud.",
+        "My arms cannot reach!",
+        "Meteor? Where?"
       ],
       "petQuotes": [
-        "رووار یعنی مرسی",
-        "پشتم رو بخارون"
+        "Roar means thank you.",
+        "Scratch my back, please."
       ],
       "feedQuotes": [
-        "برگ غول‌آسا!‏",
-        "رووار... ملچ"
+        "An enormous leaf!",
+        "Roar... munch."
       ],
       "actionQuotes": {
         "play": [
-          "توپ! دستم کوتاهه!‏"
+          "A ball! My arms are short!"
         ],
         "love": [
-          "تا انقراض دوستت دارم"
+          "Love you past extinction."
         ]
       },
       "onPetAction": "happy",
@@ -4645,14 +7125,14 @@
     },
     {
       "id": "crab-gheychi",
-      "name": "قیچی",
+      "name": "Snips",
       "species": "crabbit",
-      "title": "خیاط کنار ساحل",
-      "bio": "با چنگک‌هایش برای صدف‌ها لباس می‌دوزد. فقط کج راه می‌رود ولی صاف می‌دوزد.",
+      "title": "The Seaside Tailor",
+      "bio": "Uses his claws to sew outfits for seashells. Walks sideways, but every seam is straight.",
       "traits": [
-        "دقیق",
-        "کج‌رو",
-        "هنرمند"
+        "Precise",
+        "Sideways",
+        "Artistic"
       ],
       "stats": {
         "energy": 70,
@@ -4669,24 +7149,24 @@
       "accessory": "none",
       "personalityId": "workaholic",
       "quotes": [
-        "قیچ قیچ! اندازه شد",
-        "راست نمی‌رم، کج می‌رم",
-        "یقه‌ات کجه"
+        "Snip, snip! Perfect fit.",
+        "Sideways is my way.",
+        "Your collar is crooked."
       ],
       "petQuotes": [
-        "نیشگون نبود، بغل بود",
-        "درز دلم وا شد"
+        "Not a pinch. A hug!",
+        "You opened my heart's seam."
       ],
       "feedQuotes": [
-        "جلبک راه‌راه",
-        "نمکش اندازه‌ست"
+        "Striped seaweed!",
+        "Just the right salt."
       ],
       "actionQuotes": {
         "walk": [
-          "از این پهلو...‏"
+          "This side, please..."
         ],
         "working": [
-          "کوک آخر!‏"
+          "The final stitch!"
         ]
       },
       "onPetAction": "wave",
@@ -4694,14 +7174,14 @@
     },
     {
       "id": "cone-ghifi",
-      "name": "قیفی",
+      "name": "Scoops",
       "species": "conelet",
-      "title": "مخالف سرسخت تابستان",
-      "bio": "هر مرداد نامه‌ی اعتراض به خورشید می‌نویسد و خورشید هم با یک بوس گرم جواب می‌دهد.",
+      "title": "The Summer Protester",
+      "bio": "Writes a complaint to the sun every summer. The sun replies with a warm little kiss.",
       "traits": [
-        "خنک",
-        "نمایشی",
-        "شیرین"
+        "Cool",
+        "Dramatic",
+        "Sweet"
       ],
       "stats": {
         "energy": 58,
@@ -4718,24 +7198,24 @@
       "accessory": "none",
       "personalityId": "sassy",
       "quotes": [
-        "آب شدم! یعنی واقعاً",
-        "سایه لطفاً، فوری",
-        "یه اسکوپ کمه"
+        "I am melting! Literally.",
+        "Shade, please. Urgent!",
+        "One scoop is not enough."
       ],
       "petQuotes": [
-        "دستت گرمه! خطر!‏",
-        "چکیدم از ذوق"
+        "Warm hands! Danger!",
+        "Dripping with delight."
       ],
       "feedQuotes": [
-        "یخ در بهشت!‏",
-        "سفت شدم، آخیش"
+        "Shaved ice!",
+        "Firm again. What a relief."
       ],
       "actionQuotes": {
         "sad": [
-          "دارم آب می‌رم...‏"
+          "Melting away..."
         ],
         "happy": [
-          "دو اسکوپ شادی!‏"
+          "Two scoops of happiness!"
         ]
       },
       "onPetAction": "boing",
@@ -4743,14 +7223,14 @@
     },
     {
       "id": "gift-roobani",
-      "name": "روبان",
+      "name": "Ribbon",
       "species": "giftling",
-      "title": "راز بسته‌بندی‌شده",
-      "bio": "هیچ‌کس نمی‌داند داخلش چیست. خودش هم نه، و از این بابت بسیار هیجان‌زده است.",
+      "title": "The Wrapped-Up Mystery",
+      "bio": "Nobody knows what is inside the box. Not even Ribbon, which makes the surprise even better.",
       "traits": [
-        "مرموز",
-        "هیجانی",
-        "سخاوتمند"
+        "Mysterious",
+        "Excitable",
+        "Generous"
       ],
       "stats": {
         "energy": 82,
@@ -4767,24 +7247,24 @@
       "accessory": "none",
       "personalityId": "sweetheart",
       "quotes": [
-        "حدس بزن چی توشه!‏",
-        "تکونم نده، تق می‌کنه",
-        "امروز تولد کیه؟‏"
+        "Guess what is inside!",
+        "Do not shake me. I rattle.",
+        "Whose birthday is today?"
       ],
       "petQuotes": [
-        "روبانم باز می‌شه!‏",
-        "یه سورپرایز شنیدم"
+        "My ribbon is coming loose!",
+        "I heard a surprise."
       ],
       "feedQuotes": [
-        "کیک تولد کی بود؟‏",
-        "شمع‌ها رو نخوردم"
+        "Whose birthday cake was that?",
+        "I did not eat the candles."
       ],
       "actionQuotes": {
         "happy": [
-          "سورپراااایز!‏"
+          "Surpriiiise!"
         ],
         "think": [
-          "واقعاً چی توی منه؟‏"
+          "What IS inside me?"
         ]
       },
       "onPetAction": "peekaboo",
@@ -4792,14 +7272,14 @@
     },
     {
       "id": "bee-vezvez",
-      "name": "وزوزک",
+      "name": "Buzz",
       "species": "beebop",
-      "title": "نوازنده‌ی دشت عسل",
-      "bio": "وزوزش همیشه نیم‌پرده بالاست. گل‌ها برای شنیدن کنسرتش زودتر باز می‌شوند.",
+      "title": "The Honey Meadow Musician",
+      "bio": "Always buzzes half a note too high. Flowers open early just to hear the concert.",
       "traits": [
-        "موسیقایی",
-        "پرکار",
-        "شیرین"
+        "Musical",
+        "Hardworking",
+        "Sweet"
       ],
       "stats": {
         "energy": 96,
@@ -4816,24 +7296,24 @@
       "accessory": "none",
       "personalityId": "workaholic",
       "quotes": [
-        "وز وز، دو ر می!‏",
-        "عسل کنسرت بعدی کیه؟‏",
-        "نیشم ساز منه"
+        "Buzz, buzz, do re mi!",
+        "When is the next honey show?",
+        "My stinger is my instrument."
       ],
       "petQuotes": [
-        "ویززز! خوشم اومد",
-        "بال‌هام کوک شد"
+        "Buzzz! I liked that.",
+        "My wings are in tune."
       ],
       "feedQuotes": [
-        "شهد گل خیالی!‏",
-        "یه قاشق عسل طلب من"
+        "Imaginary flower nectar!",
+        "You owe me a spoon of honey."
       ],
       "actionQuotes": {
         "dance": [
-          "وز وزِ سه‌ضربی"
+          "A three-beat buzz."
         ],
         "sleep": [
-          "وز... وز... خُر"
+          "Buzz... buzz... snore."
         ]
       },
       "onPetAction": "happy",
@@ -4841,14 +7321,14 @@
     },
     {
       "id": "koala-abrak",
-      "name": "ابرک",
+      "name": "Cloudlet",
       "species": "koalume",
-      "title": "بغل‌دان حرفه‌ای",
-      "bio": "بیست‌ودو ساعت بغل می‌کند و دو ساعت باقی را به فکر بغل بعدی است.",
+      "title": "The Professional Hugger",
+      "bio": "Spends twenty-two hours hugging and the other two planning the next cuddle.",
       "traits": [
-        "بغلی",
-        "تنبل",
-        "وفادار"
+        "Cuddly",
+        "Lazy",
+        "Loyal"
       ],
       "stats": {
         "energy": 16,
@@ -4865,24 +7345,24 @@
       "accessory": "none",
       "personalityId": "sleepy",
       "quotes": [
-        "درختم می‌شی؟‏",
-        "ولت نمی‌کنم",
-        "بغلِ شماره‌ی نهصد"
+        "Will you be my tree?",
+        "Never letting go.",
+        "Hug number nine hundred!"
       ],
       "petQuotes": [
-        "چسبیدم! تموم شد",
-        "گوشم رو بناز"
+        "All attached. That is that.",
+        "Pet my ears, please."
       ],
       "feedQuotes": [
-        "برگ اکالیپتوس گرم",
-        "جویدن خسته‌ام کرد"
+        "Warm eucalyptus leaves!",
+        "Chewing made me tired."
       ],
       "actionQuotes": {
         "sleep": [
-          "تو خواب هم بغلتم"
+          "Hugging you in my dreams."
         ],
         "love": [
-          "ولت نمی‌کنم، هیچ‌وقت"
+          "Never, ever letting go."
         ]
       },
       "onPetAction": "love",
@@ -4890,14 +7370,14 @@
     },
     {
       "id": "mochi-noghli",
-      "name": "نقلی",
+      "name": "Pocket",
       "species": "mochi",
-      "title": "خرگوش جیبی",
-      "bio": "توی جیب پالتوی زمستان زندگی می‌کند و هر سال با یک سکه‌ی فراموش‌شده سورپرایزت می‌کند.",
+      "title": "The Pocket Bunny",
+      "bio": "Lives in a winter coat pocket and surprises you with a forgotten coin every year.",
       "traits": [
-        "کوچولو",
-        "ملایم",
-        "سورپرایزی"
+        "Tiny",
+        "Gentle",
+        "Surprising"
       ],
       "stats": {
         "energy": 60,
@@ -4914,24 +7394,24 @@
       "accessory": "bow",
       "personalityId": "sweetheart",
       "quotes": [
-        "از جیبت سلام!‏",
-        "یه سکه پیدا کردم",
-        "زیپ رو نبند!‏"
+        "Hello from your pocket!",
+        "I found a coin.",
+        "Do not zip it shut!"
       ],
       "petQuotes": [
-        "جام گرم شد",
-        "دوباره بذارم توی جیب"
+        "Nice and warm in here.",
+        "Put me back in your pocket."
       ],
       "feedQuotes": [
-        "هویج جیبی!‏",
-        "خرده‌نون پالتو"
+        "Pocket-sized carrots!",
+        "Coat-pocket crumbs."
       ],
       "actionQuotes": {
         "peekaboo": [
-          "منو دیدی؟‏"
+          "Can you see me?"
         ],
         "sleep": [
-          "جیبِ گرم... خُر"
+          "Warm pocket... snore."
         ]
       },
       "onPetAction": "peekaboo",
@@ -4953,14 +7433,14 @@
     },
     {
       "id": "neko-neon",
-      "name": "نئون",
+      "name": "Neon",
       "species": "neko",
-      "title": "گربه‌ی چراغ‌های شهر",
-      "bio": "از تابلوی یک مغازه‌ی نیمه‌شب پایین پرید. هنوز وقتی خُرخُر می‌کند کمی چشمک می‌زند.",
+      "title": "The City-Light Cat",
+      "bio": "Jumped down from a midnight shop sign. Still flickers a little while purring.",
       "traits": [
-        "شبگرد",
-        "باحال",
-        "برقی"
+        "Nocturnal",
+        "Cool",
+        "Electric"
       ],
       "stats": {
         "energy": 93,
@@ -4977,24 +7457,24 @@
       "accessory": "none",
       "personalityId": "chaotic",
       "quotes": [
-        "بززز... میو",
-        "باز هستیم تا صبح",
-        "سایه‌ام صورتیه"
+        "Bzzz... meow.",
+        "Open until morning.",
+        "My shadow is pink."
       ],
       "petQuotes": [
-        "خُر خُر ۶۰ هرتز",
-        "اتصالی کردم!‏"
+        "Purring at sixty hertz.",
+        "A tiny short circuit!"
       ],
       "feedQuotes": [
-        "ماهی نئونی!‏",
-        "باتری نو، ممنون"
+        "Neon fish!",
+        "A new battery, thanks."
       ],
       "actionQuotes": {
         "run": [
-          "با سرعت نور!‏"
+          "At the speed of light!"
         ],
         "sleep": [
-          "تابلو: تعطیل است"
+          "Sign says: closed."
         ]
       },
       "onPetAction": "happy",
@@ -5010,14 +7490,14 @@
     },
     {
       "id": "chick-zarde",
-      "name": "زرده",
+      "name": "Yolk",
       "species": "chick",
-      "title": "جوجه‌ی نیم‌بند",
-      "bio": "از تخم بیرون آمد، هوا سرد بود، نصفه برگشت. هنوز تکه‌ی پوسته را کلاه خودش می‌داند.",
+      "title": "The Half-Hatched Chick",
+      "bio": "Hatched, noticed the cold, and climbed halfway back in. The eggshell is now a fashionable hat.",
       "traits": [
-        "سرمایی",
-        "ساده‌دل",
-        "گرسنه"
+        "Chilly",
+        "Innocent",
+        "Hungry"
       ],
       "stats": {
         "energy": 32,
@@ -5034,24 +7514,24 @@
       "accessory": "none",
       "personalityId": "sleepy",
       "quotes": [
-        "جیک؟‏",
-        "پوسته‌ام مد روزه",
-        "برگردم توی تخم؟‏"
+        "Chirp?",
+        "My shell is in style.",
+        "Back into the egg?"
       ],
       "petQuotes": [
-        "جیک جیک نرم",
-        "گرمم کردی"
+        "Soft little chirps.",
+        "You warmed me up."
       ],
       "feedQuotes": [
-        "دونه! یه دونه‌ی دیگه",
-        "نوکم پر شد"
+        "A seed! Another seed.",
+        "My beak is full."
       ],
       "actionQuotes": {
         "think": [
-          "اول من یا مرغ؟‏"
+          "Me first, or the chicken?"
         ],
         "sad": [
-          "جیکم درنمیاد"
+          "Too sad to chirp."
         ]
       },
       "onPetAction": "happy",
@@ -5077,14 +7557,14 @@
     },
     {
       "id": "bloop-mehi",
-      "name": "مهی",
+      "name": "Misty",
       "species": "bloop",
-      "title": "روح مهربان ایستگاه قطار",
-      "bio": "توی مه صبح منتظر قطاری است که به رؤیاها می‌رود. بلیتش همیشه مهمان خودش است.",
+      "title": "The Kindly Station Ghost",
+      "bio": "Waits in the morning fog for a train bound for dreams. Always buys an extra ticket for a friend.",
       "traits": [
-        "مه‌آلود",
-        "مهربان",
-        "منتظر"
+        "Misty",
+        "Kind",
+        "Patient"
       ],
       "stats": {
         "energy": 30,
@@ -5101,24 +7581,24 @@
       "accessory": "none",
       "personalityId": "shy",
       "quotes": [
-        "بوو... ببخشید",
-        "قطار رؤیا کی میاد؟‏",
-        "از دیوار رد شدم، سلام"
+        "Boo... sorry.",
+        "When is the dream train?",
+        "Through the wall! Hello."
       ],
       "petQuotes": [
-        "دستت ازم رد نشد!‏",
-        "بووو از خوشحالی"
+        "Your hand did not pass through!",
+        "A very happy boooo."
       ],
       "feedQuotes": [
-        "بخار چای، ممنون",
-        "از توم رد شد!‏"
+        "Tea steam, thank you.",
+        "That went right through me!"
       ],
       "actionQuotes": {
         "sad": [
-          "مه شدم...‏"
+          "Fading into mist..."
         ],
         "wave": [
-          "سوار شو، جا هست"
+          "Hop aboard. There is room."
         ]
       },
       "onPetAction": "love",
@@ -5135,14 +7615,14 @@
     },
     {
       "id": "mecha-pichi",
-      "name": "پیچی",
+      "name": "Sprocket",
       "species": "mecha",
-      "title": "تعمیرکار دل‌ها",
-      "bio": "ربات کوچکی که پیچ شل ندارد ولی احساس شل زیاد دارد. دل شکسته را با چسب ستاره‌ای درست می‌کند.",
+      "title": "The Heart Repair Robot",
+      "bio": "No loose screws, just plenty of loose feelings. Mends broken hearts with star-shaped tape.",
       "traits": [
-        "دقیق",
-        "احساساتی",
-        "کمک‌رسان"
+        "Precise",
+        "Sensitive",
+        "Helpful"
       ],
       "stats": {
         "energy": 64,
@@ -5159,24 +7639,24 @@
       "accessory": "halo",
       "personalityId": "workaholic",
       "quotes": [
-        "بیپ! دلت سالمه؟‏",
-        "یه پیچ اضافه اومد",
-        "به‌روزرسانی: بغل ۲"
+        "Beep! Heart doing okay?",
+        "One spare screw left.",
+        "Update: hugs version two."
       ],
       "petQuotes": [
-        "سنسور ناز: فعال",
-        "خطا: خوشحالی زیاد"
+        "Cuddle sensor: active.",
+        "Error: too much happiness."
       ],
       "feedQuotes": [
-        "روغن زیتون بکر",
-        "شارژ شد: صد درصد"
+        "Extra-virgin olive oil!",
+        "Charge: one hundred percent."
       ],
       "actionQuotes": {
         "working": [
-          "سفتش کنم؟‏"
+          "Shall I tighten that?"
         ],
         "grumpy": [
-          "خطای ۴۰۴: صبر"
+          "Error four-oh-four: patience."
         ]
       },
       "onPetAction": "wave",
@@ -5192,14 +7672,14 @@
     },
     {
       "id": "tabby-darchin",
-      "name": "دارچین",
+      "name": "Cinnamon",
       "species": "tabby",
-      "title": "نانوای نیمه‌ی شب",
-      "bio": "با پنجه خمیر ورز می‌دهد و اسمش را گذاشته ماساژ نان. رول‌هایش همیشه شکل گربه‌اند.",
+      "title": "The Midnight Baker",
+      "bio": "Kneads dough with soft paws and calls it a bread massage. Every roll comes out cat-shaped.",
       "traits": [
-        "خوش‌عطر",
-        "خونسرد",
-        "نانوا"
+        "Fragrant",
+        "Calm",
+        "Baker"
       ],
       "stats": {
         "energy": 44,
@@ -5216,24 +7696,24 @@
       "accessory": "none",
       "personalityId": "sassy",
       "quotes": [
-        "ورز، ورز، ورز",
-        "توی نون مو نیست... شاید",
-        "فر داغه، من داغ‌ترم"
+        "Knead, knead, knead.",
+        "No fur in the bread... maybe.",
+        "The oven is hot. So am I."
       ],
       "petQuotes": [
-        "این هم یه جور ورزه",
-        "خُر خُر دارچینی"
+        "This counts as kneading.",
+        "A cinnamon-scented purr."
       ],
       "feedQuotes": [
-        "رول تازه! مال خودم",
-        "شکرش کمه"
+        "A fresh roll! All mine.",
+        "Needs more sugar."
       ],
       "actionQuotes": {
         "working": [
-          "نون توی فره"
+          "Bread is in the oven."
         ],
         "sleep": [
-          "کنار فر... گرم"
+          "Warm beside the oven..."
         ]
       },
       "onPetAction": "love",
@@ -5250,14 +7730,14 @@
     },
     {
       "id": "kitty-nabat",
-      "name": "نبات",
+      "name": "Candy",
       "species": "kitty",
-      "title": "گربه‌ی شیشه‌ی آبنبات",
-      "bio": "توی شیشه‌ی آبنبات به دنیا آمد و هر بار که می‌خندد صدای زنگوله‌ی شکری می‌دهد.",
+      "title": "The Candy-Jar Cat",
+      "bio": "Born in a candy jar. Every laugh sounds like a tiny sugar bell.",
       "traits": [
-        "شیرین",
-        "بلوری",
-        "بازیگوش"
+        "Sweet",
+        "Crystalline",
+        "Playful"
       ],
       "stats": {
         "energy": 78,
@@ -5274,24 +7754,24 @@
       "accessory": "bow",
       "personalityId": "sweetheart",
       "quotes": [
-        "جیرینگ! میو",
-        "در شیشه رو باز بذار",
-        "لیسم نزن، چسبیدم"
+        "Jingle! Meow.",
+        "Leave the jar open.",
+        "Do not lick. I get sticky."
       ],
       "petQuotes": [
-        "جیرینگ جیرینگ!‏",
-        "شکرم آب شد"
+        "Jingle, jingle!",
+        "My sugar melted."
       ],
       "feedQuotes": [
-        "آبنبات چوبی!‏",
-        "یکی توی لپم موند"
+        "A lollipop!",
+        "One stayed in my cheek."
       ],
       "actionQuotes": {
         "play": [
-          "توپ شکری!‏"
+          "A sugar ball!"
         ],
         "happy": [
-          "جیرینگ میو!‏"
+          "Jingle meow!"
         ]
       },
       "onPetAction": "twinkle",
@@ -5308,14 +7788,14 @@
     },
     {
       "id": "pup-ghasedak",
-      "name": "قاصدک",
+      "name": "Dandelion",
       "species": "pup",
-      "title": "پستچی خبرهای خوب",
-      "bio": "فقط خبر خوب می‌رساند. اگر خبری بد باشد، آن‌قدر دم تکان می‌دهد تا خوب شود.",
+      "title": "The Good-News Courier",
+      "bio": "Delivers only good news. If the news is bad, wags that tail until it gets better.",
       "traits": [
-        "وفادار",
-        "خوش‌خبر",
-        "تندپا"
+        "Loyal",
+        "Upbeat",
+        "Swift"
       ],
       "stats": {
         "energy": 98,
@@ -5332,24 +7812,24 @@
       "accessory": "none",
       "personalityId": "chaotic",
       "quotes": [
-        "نامه داری! هاپ!‏",
-        "خبر خوب: تو هستی",
-        "دُمم زودتر رسید"
+        "You have mail! Woof!",
+        "Good news: you are here.",
+        "My tail arrived first."
       ],
       "petQuotes": [
-        "تمبر بوس خورد!‏",
-        "هاپ هاپ هاپ!‏"
+        "A kiss on the stamp!",
+        "Woof, woof, woof!"
       ],
       "feedQuotes": [
-        "استخون پستی!‏",
-        "با پیک رسید؟‏"
+        "A mail-order bone!",
+        "Was that express delivery?"
       ],
       "actionQuotes": {
         "run": [
-          "پست پیشتاز!‏"
+          "Express mail!"
         ],
         "wave": [
-          "بسته‌ی بغل آوردم"
+          "A parcel full of hugs."
         ]
       },
       "onPetAction": "happy",
@@ -5383,14 +7863,14 @@
     },
     {
       "id": "lop-laleh",
-      "name": "لاله",
+      "name": "Tulip",
       "species": "lop",
-      "title": "رقاص دشت مهتاب",
-      "bio": "گوش‌هایش با موسیقی باد کوک می‌شود. شب‌ها برای شب‌تاب‌ها کلاس رقص رایگان دارد.",
+      "title": "The Moonlit Meadow Dancer",
+      "bio": "Tunes those long ears to the wind. Teaches free dance classes for fireflies after dark.",
       "traits": [
-        "ظریف",
-        "موزون",
-        "رؤیایی"
+        "Graceful",
+        "Rhythmic",
+        "Dreamy"
       ],
       "stats": {
         "energy": 74,
@@ -5407,24 +7887,24 @@
       "accessory": "flower",
       "personalityId": "shy",
       "quotes": [
-        "یک، دو، سه، چرخش",
-        "باد امشب خوش‌ریتمه",
-        "گوشم آهنگ شنید"
+        "One, two, three, twirl.",
+        "The wind has rhythm tonight.",
+        "My ears heard a song."
       ],
       "petQuotes": [
-        "چرخیدم از ذوق",
-        "گوشم رو نوازش کن"
+        "Spinning with delight.",
+        "Stroke my ears, please."
       ],
       "feedQuotes": [
-        "شبدر موزون",
-        "ترد و سه‌ضربی"
+        "Rhythmic clover!",
+        "Crisp, in three-quarter time."
       ],
       "actionQuotes": {
         "dance": [
-          "با من برقص...‏"
+          "Dance with me..."
         ],
         "think": [
-          "گام بعدی چیه؟‏"
+          "What is the next step?"
         ]
       },
       "onPetAction": "dance",
@@ -5438,14 +7918,14 @@
     },
     {
       "id": "panda-shekari",
-      "name": "شکری",
+      "name": "Sugar",
       "species": "panda",
-      "title": "نگهبان جنگل پشمک",
-      "bio": "بامبوهایش پشمکی‌اند؛ برای همین هیچ‌وقت لاغر نشده و هیچ‌وقت هم غمگین.",
+      "title": "The Cotton-Candy Guardian",
+      "bio": "Guards a forest of cotton-candy bamboo. Has never been slim, and has never been sad.",
       "traits": [
-        "تپل",
-        "شاد",
-        "بی‌خیال"
+        "Chubby",
+        "Cheerful",
+        "Carefree"
       ],
       "stats": {
         "energy": 26,
@@ -5462,24 +7942,24 @@
       "accessory": "none",
       "personalityId": "sleepy",
       "quotes": [
-        "بامبوی صورتی دیدی؟‏",
-        "غلت بزنم؟ زدم",
-        "زندگی شیرینه، جداً"
+        "Seen any pink bamboo?",
+        "Shall I roll? Already rolling.",
+        "Life really is sweet."
       ],
       "petQuotes": [
-        "شکمم رو بناز",
-        "غلت از خوشحالی"
+        "Belly rubs, please.",
+        "Rolling with happiness."
       ],
       "feedQuotes": [
-        "پشمک سه‌قلو!‏",
-        "یکی برای تو... نه"
+        "Triple cotton candy!",
+        "One for you... actually, no."
       ],
       "actionQuotes": {
         "dance": [
-          "غلت، غلت، غلت"
+          "Roll, roll, roll."
         ],
         "sleep": [
-          "روی ابر پشمکی"
+          "On a cotton-candy cloud."
         ]
       },
       "onPetAction": "boing",
@@ -5494,14 +7974,374 @@
         "11,10": "#FF9EB8",
         "12,10": "#FF9EB8"
       }
+    },
+    {
+      "id": "lumie",
+      "name": "Lumie",
+      "species": "bloop",
+      "title": "The Pocket Aurora",
+      "bio": "A floating daydreamer who collects tiny moments of wonder.",
+      "traits": [
+        "Dreamy",
+        "Gentle",
+        "Curious"
+      ],
+      "stats": {
+        "energy": 48,
+        "focus": 62,
+        "chaos": 22,
+        "charm": 91
+      },
+      "palette": {
+        "body": "#B9A7F4",
+        "belly": "#E9E1FF",
+        "accent": "#6BDCCF",
+        "cheek": "#FFB6D9"
+      },
+      "personalityId": "sweetheart",
+      "quotes": [
+        "The air feels magical today.",
+        "I saved a little glow for you."
+      ],
+      "actionQuotes": {
+        "aurora_drift": [
+          "Drifting through a dream!"
+        ]
+      },
+      "onPetAction": "love"
+    },
+    {
+      "id": "cinder",
+      "name": "Cinder",
+      "species": "neko",
+      "title": "The Ember Explorer",
+      "bio": "A fearless little cat who sees an adventure around every corner.",
+      "traits": [
+        "Brave",
+        "Playful",
+        "Restless"
+      ],
+      "stats": {
+        "energy": 88,
+        "focus": 45,
+        "chaos": 77,
+        "charm": 70
+      },
+      "palette": {
+        "body": "#E8794A",
+        "belly": "#FFD6A5",
+        "accent": "#913F39",
+        "cheek": "#FF9B89"
+      },
+      "personalityId": "chaotic",
+      "quotes": [
+        "What's over there?",
+        "Race you to the next adventure!"
+      ],
+      "actionQuotes": {
+        "ember_dash": [
+          "Spark-speed ahead!"
+        ]
+      },
+      "onPetAction": "happy"
+    },
+    {
+      "id": "sprig",
+      "name": "Sprig",
+      "species": "lop",
+      "title": "The Garden Keeper",
+      "bio": "A patient bunny who believes every small thing deserves care.",
+      "traits": [
+        "Patient",
+        "Kind",
+        "Hopeful"
+      ],
+      "stats": {
+        "energy": 51,
+        "focus": 82,
+        "chaos": 18,
+        "charm": 84
+      },
+      "palette": {
+        "body": "#A9D58E",
+        "belly": "#EDF5CD",
+        "accent": "#508F63",
+        "cheek": "#F2AAB3"
+      },
+      "accessory": "flower",
+      "personalityId": "shy",
+      "quotes": [
+        "Good things grow slowly.",
+        "A little kindness goes a long way."
+      ],
+      "actionQuotes": {
+        "garden_bloom": [
+          "This one's for you!"
+        ]
+      },
+      "onPetAction": "love"
+    },
+    {
+      "id": "quartz",
+      "name": "Quartz",
+      "species": "mecha",
+      "title": "The Curious Inventor",
+      "bio": "A thoughtful robot with a pocket full of bright ideas.",
+      "traits": [
+        "Clever",
+        "Focused",
+        "Friendly"
+      ],
+      "stats": {
+        "energy": 58,
+        "focus": 95,
+        "chaos": 32,
+        "charm": 64
+      },
+      "palette": {
+        "body": "#90B7C7",
+        "belly": "#DBEDF0",
+        "accent": "#476A83",
+        "cheek": "#F4A6B7"
+      },
+      "accessory": "glasses",
+      "personalityId": "workaholic",
+      "quotes": [
+        "I have an idea!",
+        "Let's make something wonderful."
+      ],
+      "actionQuotes": {
+        "idea_spark": [
+          "Innovation in progress!"
+        ]
+      },
+      "onPetAction": "happy"
+    },
+    {
+      "id": "puddle",
+      "name": "Puddle",
+      "species": "pup",
+      "title": "The Rainy-Day Friend",
+      "bio": "A cheerful pup who finds a reason to dance in any weather.",
+      "traits": [
+        "Loyal",
+        "Bouncy",
+        "Optimistic"
+      ],
+      "stats": {
+        "energy": 83,
+        "focus": 39,
+        "chaos": 63,
+        "charm": 94
+      },
+      "palette": {
+        "body": "#8FBCE5",
+        "belly": "#E1F3FF",
+        "accent": "#4F78AC",
+        "cheek": "#FFB8C5"
+      },
+      "personalityId": "sweetheart",
+      "quotes": [
+        "Every cloud has a puddle!",
+        "You're my favorite forecast."
+      ],
+      "actionQuotes": {
+        "puddle_hop": [
+          "Splash, splash, hooray!"
+        ]
+      },
+      "onPetAction": "love"
     }
   ],
   "customActions": [
     {
+      "id": "mushroom-waltz",
+      "fps": 6,
+      "icon": "music",
+      "name": "Mushroom Waltz",
+      "frames": [
+        {
+          "dx": -1,
+          "dy": 0,
+          "eye": "happy",
+          "leg": "left",
+          "emote": "sparkle"
+        },
+        {
+          "dx": 1,
+          "dy": -1,
+          "eye": "happy",
+          "leg": "right",
+          "armL": "up",
+          "armR": "up",
+          "emote": "hearts"
+        },
+        {
+          "dx": -1,
+          "dy": 0,
+          "eye": "wink",
+          "leg": "left"
+        },
+        {
+          "dx": 1,
+          "dy": 0,
+          "eye": "happy",
+          "leg": "right",
+          "emote": "spark"
+        }
+      ],
+      "moveSpeed": 5,
+      "description": "A tiny twirl beneath an imaginary mushroom umbrella."
+    },
+    {
+      "id": "cloud-drift",
+      "fps": 4,
+      "icon": "cloudRain",
+      "name": "Cloud Drift",
+      "frames": [
+        {
+          "dy": 0,
+          "eye": "normal",
+          "leg": "tuck",
+          "emote": "sparkle"
+        },
+        {
+          "dy": -2,
+          "eye": "closed",
+          "leg": "tuck",
+          "emote": "zzz"
+        },
+        {
+          "dy": -1,
+          "eye": "happy",
+          "leg": "tuck"
+        },
+        {
+          "dy": 0,
+          "eye": "closed",
+          "leg": "tuck",
+          "emote": "zzz"
+        }
+      ],
+      "moveSpeed": 2,
+      "description": "Floats up in a sleepy little cloud loop."
+    },
+    {
+      "id": "puddle-pop",
+      "fps": 8,
+      "icon": "sparkles",
+      "name": "Puddle Pop",
+      "frames": [
+        {
+          "dy": 0,
+          "eye": "happy",
+          "leg": "stand"
+        },
+        {
+          "dy": -4,
+          "eye": "wide",
+          "leg": "tuck",
+          "armL": "up",
+          "armR": "up",
+          "emote": "spark",
+          "mouth": "open"
+        },
+        {
+          "dy": -2,
+          "eye": "happy",
+          "leg": "tuck",
+          "emote": "sparkle"
+        },
+        {
+          "dy": 0,
+          "eye": "wink",
+          "leg": "left"
+        }
+      ],
+      "moveSpeed": 13,
+      "description": "Bounces through a puddle with a very polite splash."
+    },
+    {
+      "id": "snack-sprint",
+      "fps": 8,
+      "icon": "cookie",
+      "name": "Snack Sprint",
+      "frames": [
+        {
+          "dx": -2,
+          "eye": "wide",
+          "leg": "left",
+          "armL": "out",
+          "armR": "out",
+          "emote": "spark"
+        },
+        {
+          "dx": 2,
+          "eye": "happy",
+          "leg": "right",
+          "armL": "out",
+          "armR": "out"
+        },
+        {
+          "dx": -1,
+          "dy": -2,
+          "eye": "wide",
+          "leg": "tuck",
+          "emote": "hearts"
+        },
+        {
+          "dx": 0,
+          "eye": "happy",
+          "leg": "stand",
+          "mouth": "yum"
+        }
+      ],
+      "moveSpeed": 23,
+      "description": "A happy dash toward the snack table and back."
+    },
+    {
+      "id": "tiny-parade",
+      "fps": 5,
+      "icon": "music",
+      "name": "Tiny Parade",
+      "frames": [
+        {
+          "eye": "happy",
+          "leg": "left",
+          "armL": "wave",
+          "armR": "out",
+          "emote": "note"
+        },
+        {
+          "eye": "happy",
+          "leg": "right",
+          "armL": "out",
+          "armR": "wave",
+          "emote": "hearts"
+        },
+        {
+          "eye": "wink",
+          "leg": "left",
+          "armL": "wave",
+          "armR": "out",
+          "emote": "note"
+        },
+        {
+          "eye": "happy",
+          "leg": "right",
+          "armL": "out",
+          "armR": "wave",
+          "emote": "sparkle"
+        }
+      ],
+      "moveSpeed": 8,
+      "description": "A proud little march with a wave for every friend."
+    },
+    {
       "id": "boing",
-      "name": "بوینگ!",
+      "name": "Boing!",
       "icon": "zap",
-      "description": "پرش‌های ژله‌ای با فرود نرم.",
+      "description": "Jelly-like jumps with soft landings.",
       "fps": 7,
       "loop": true,
       "moveSpeed": 6,
@@ -5556,9 +8396,9 @@
     },
     {
       "id": "twinkle",
-      "name": "چشمک ستاره‌ای",
+      "name": "Star Twinkle",
       "icon": "star",
-      "description": "چشمک می‌زند و دورش ستاره می‌ریزد.",
+      "description": "Winks and scatters little stars.",
       "fps": 4,
       "loop": true,
       "moveSpeed": 0,
@@ -5609,9 +8449,9 @@
     },
     {
       "id": "teatime",
-      "name": "عصرانه",
+      "name": "Tea Time",
       "icon": "cookie",
-      "description": "یک استکان گرم و یک نفس عمیق.",
+      "description": "A warm cup and a deep breath.",
       "fps": 3,
       "loop": true,
       "moveSpeed": 0,
@@ -5644,9 +8484,9 @@
     },
     {
       "id": "bouquet",
-      "name": "گل برای تو",
+      "name": "Flowers for You",
       "icon": "heart",
-      "description": "با خجالت یک دسته‌گل تعارف می‌کند.",
+      "description": "Offers a shy little bouquet.",
       "fps": 3,
       "loop": true,
       "moveSpeed": 0,
@@ -5683,9 +8523,9 @@
     },
     {
       "id": "peekaboo",
-      "name": "دالی!",
+      "name": "Peekaboo!",
       "icon": "hand",
-      "description": "قایم می‌شود و ناگهان دالی می‌کند.",
+      "description": "Hides, then pops up with a surprise.",
       "fps": 4,
       "loop": true,
       "moveSpeed": 0,
@@ -5739,9 +8579,9 @@
     },
     {
       "id": "sneeze",
-      "name": "هاپچه",
+      "name": "Sneeze",
       "icon": "cloudRain",
-      "description": "آ... آ... هاپچه!",
+      "description": "Ah... ah... achoo!",
       "fps": 5,
       "loop": true,
       "moveSpeed": 0,
@@ -5791,9 +8631,9 @@
     },
     {
       "id": "moonwalk",
-      "name": "مهتاب‌گردی",
+      "name": "Moonwalk",
       "icon": "moon",
-      "description": "راه رفتن نرم با نُت‌های مهتابی.",
+      "description": "Glides along to moonlit notes.",
       "fps": 6,
       "loop": true,
       "moveSpeed": 9,
@@ -5836,9 +8676,9 @@
     },
     {
       "id": "cozybook",
-      "name": "قصه‌خوانی",
+      "name": "Story Time",
       "icon": "sparkles",
-      "description": "غرق یک قصه‌ی کوچک می‌شود.",
+      "description": "Gets lost in a little story.",
       "fps": 2,
       "loop": true,
       "moveSpeed": 0,
@@ -5866,6 +8706,158 @@
           "mouth": "open",
           "earMood": "up",
           "emote": "sparkle"
+        }
+      ]
+    },
+    {
+      "id": "aurora_drift",
+      "name": "Aurora Drift",
+      "icon": "sparkles",
+      "description": "Float in a gentle, sparkling rhythm.",
+      "fps": 3,
+      "moveSpeed": 0,
+      "frames": [
+        {
+          "dy": 0,
+          "armL": "out",
+          "armR": "out",
+          "eye": "happy",
+          "emote": "sparkle"
+        },
+        {
+          "dy": -2,
+          "dx": 1,
+          "armL": "up",
+          "armR": "out",
+          "eye": "closed"
+        },
+        {
+          "dy": -1,
+          "dx": -1,
+          "armL": "out",
+          "armR": "up",
+          "eye": "happy",
+          "emote": "sparkle"
+        }
+      ]
+    },
+    {
+      "id": "ember_dash",
+      "name": "Ember Dash",
+      "icon": "zap",
+      "description": "Dash forward with spirited little bounds.",
+      "fps": 8,
+      "moveSpeed": 24,
+      "frames": [
+        {
+          "dy": 0,
+          "leg": "left",
+          "armL": "out",
+          "armR": "down",
+          "eye": "wide"
+        },
+        {
+          "dy": -2,
+          "leg": "tuck",
+          "earMood": "up",
+          "emote": "spark"
+        },
+        {
+          "dy": 0,
+          "leg": "right",
+          "armL": "down",
+          "armR": "out",
+          "eye": "happy"
+        }
+      ]
+    },
+    {
+      "id": "garden_bloom",
+      "name": "Garden Bloom",
+      "icon": "heart",
+      "description": "Present a flower with care.",
+      "fps": 3,
+      "moveSpeed": 0,
+      "frames": [
+        {
+          "armL": "hold",
+          "armR": "hold",
+          "prop": "flower",
+          "eye": "normal"
+        },
+        {
+          "dy": -1,
+          "armL": "up",
+          "armR": "hold",
+          "prop": "flower",
+          "eye": "happy",
+          "emote": "hearts"
+        },
+        {
+          "armL": "hold",
+          "armR": "hold",
+          "prop": "flower",
+          "eye": "closed"
+        }
+      ]
+    },
+    {
+      "id": "idea_spark",
+      "name": "Idea Spark",
+      "icon": "laptop",
+      "description": "Work on an invention until inspiration strikes.",
+      "fps": 4,
+      "moveSpeed": 0,
+      "frames": [
+        {
+          "armL": "hold",
+          "armR": "hold",
+          "prop": "laptop",
+          "eye": "focus",
+          "emote": "code"
+        },
+        {
+          "armL": "hold",
+          "armR": "hold",
+          "prop": "laptop",
+          "eye": "focus"
+        },
+        {
+          "dy": -1,
+          "armL": "up",
+          "armR": "up",
+          "eye": "wide",
+          "emote": "spark"
+        }
+      ]
+    },
+    {
+      "id": "puddle_hop",
+      "name": "Puddle Hop",
+      "icon": "music",
+      "description": "Bounce through an imaginary puddle.",
+      "fps": 5,
+      "moveSpeed": 8,
+      "frames": [
+        {
+          "leg": "sit",
+          "armL": "out",
+          "armR": "out",
+          "eye": "happy"
+        },
+        {
+          "dy": -4,
+          "leg": "tuck",
+          "armL": "up",
+          "armR": "up",
+          "emote": "note"
+        },
+        {
+          "dy": 0,
+          "leg": "stand",
+          "armL": "out",
+          "armR": "out",
+          "eye": "happy"
         }
       ]
     }

@@ -1,5 +1,7 @@
 import type {
   AccessoryId,
+  ActionDef,
+  PixelArtFrame,
   ArmPose,
   EarMood,
   EmoteType,
@@ -334,8 +336,10 @@ const ART_TOKENS = new Set('BDHLACOWSGgYyRrTPFNE'.split(''));
 
 /** Validate a custom species. Returns a list of problems (empty = valid). */
 export function validateSpecies(def: Partial<CustomSpeciesDef>): string[] {
-  const errs: string[] = [];
   if (!def || typeof def !== 'object') return ['species must be an object'];
+  const errs: string[] = [];
+  if (def.nativeFacing !== undefined && def.nativeFacing !== 1 && def.nativeFacing !== -1) errs.push('nativeFacing must be 1 or -1');
+  if (def.groundRow !== undefined && (!Number.isInteger(def.groundRow) || def.groundRow < -4 || def.groundRow > 23)) errs.push('groundRow must be an integer from -4 to 23');
   if (!def.id || typeof def.id !== 'string' || !/^[a-z0-9_-]{2,32}$/.test(def.id)) errs.push('id must be 2-32 chars of a-z 0-9 _ -');
   if (def.id && BUILTIN_SPECIES.includes(def.id)) errs.push(`id "${def.id}" is a built-in species`);
   const check = (rows: unknown, name: string) => {
@@ -353,13 +357,131 @@ export function validateSpecies(def: Partial<CustomSpeciesDef>): string[] {
   check(def.art, 'art');
   check(def.artUp, 'artUp');
   check(def.artDroop, 'artDroop');
+  if (def.pixelArt !== undefined) {
+    const art = def.pixelArt;
+    if (!art || typeof art !== 'object' || !art.palette || typeof art.palette !== 'object' || Array.isArray(art.palette)) {
+      errs.push('pixelArt.palette must be a token-to-hex-colour object');
+    } else {
+      for (const [token, color] of Object.entries(art.palette)) {
+        if (token.length !== 1 || token === '.' || token === ' ' || !/^#[0-9a-f]{6}$/i.test(color))
+          errs.push('pixelArt.palette needs single-character tokens and six-digit hex colours');
+      }
+      if (art.paletteSlots !== undefined) {
+        if (!art.paletteSlots || typeof art.paletteSlots !== 'object' || Array.isArray(art.paletteSlots))
+          errs.push('pixelArt.paletteSlots must map source tokens to pet palette slots');
+        else for (const [token, slot] of Object.entries(art.paletteSlots)) {
+          if (!Object.prototype.hasOwnProperty.call(art.palette, token) || !['body', 'belly', 'accent', 'cheek'].includes(slot))
+            errs.push('pixelArt.paletteSlots has an unknown token or palette slot');
+        }
+      }
+      if (!art.animations || typeof art.animations !== 'object' || Array.isArray(art.animations) || !art.animations.idle)
+        errs.push('pixelArt.animations must include idle');
+      else for (const [id, animation] of Object.entries(art.animations)) {
+        if (!animation || !Number.isFinite(animation.fps) || animation.fps < 1 || animation.fps > 16 || typeof animation.loop !== 'boolean')
+          errs.push(`pixelArt.animations.${id} needs fps (1-16) and loop`);
+        if (!Array.isArray(animation?.frames) || !animation.frames.length || animation.frames.length > 64) {
+          errs.push(`pixelArt.animations.${id} needs 1-64 frames`);
+          continue;
+        }
+        for (const rows of animation.frames) {
+          if (!Array.isArray(rows) || !rows.length || rows.length > 24) {
+            errs.push(`pixelArt.animations.${id} frames need 1-24 rows`);
+            continue;
+          }
+          for (const row of rows) {
+            if (typeof row !== 'string' || row.length > 24 || [...row].some((token) => token !== '.' && token !== ' ' && !Object.prototype.hasOwnProperty.call(art.palette, token)))
+              errs.push(`pixelArt.animations.${id} has an invalid row or undefined colour token`);
+          }
+        }
+      }
+    }
+  }
   return errs;
+}
+
+/** Semantic body fallbacks. Effects/props remain those of the selected action. */
+const BODY_FALLBACKS: Record<string, string[]> = {
+  run: ['walk'], love: ['happy'], wave: ['happy'], dance: ['happy'],
+  jump: ['happy'], sad: ['sleep'], grumpy: ['idle'],
+  working: ['idle'], typing: ['idle'], think: ['idle'],
+  eat: ['idle'], play: ['happy'],
+};
+
+export function getSpeciesAnimationIds(species: PetSpecies): string[] {
+  return Object.keys(CUSTOM_SPECIES.get(species)?.pixelArt?.animations ?? {});
+}
+
+/** Pick real authored art rather than an unsupported personality pose in roster previews. */
+export function getSpeciesPreviewAction(species: PetSpecies, preferred = 'idle'): string {
+  const ids = getSpeciesAnimationIds(species);
+  if (!ids.length || ids.includes(preferred)) return preferred;
+  return BODY_FALLBACKS[preferred]?.find((id) => ids.includes(id)) ?? 'idle';
+}
+
+export function getSpeciesActionInfo(species: PetSpecies, action: ActionDef): {
+  kind: 'authored' | 'adapted' | 'procedural' | 'custom'; actionId: string;
+} {
+  if (action.animationSource) return action.animationSource;
+  // Explicit frame art belongs to the action, not to the preview model's species.
+  if (action.frames.some((frame) => frame.sprite)) return { kind: 'custom', actionId: action.id };
+  const ids = getSpeciesAnimationIds(species);
+  if (!ids.length) return { kind: action.category === 'custom' ? 'custom' : 'procedural', actionId: action.id };
+  return { kind: ids.includes(action.id) ? 'authored' : 'adapted', actionId: getSpeciesPreviewAction(species, action.id) };
+}
+
+/** Keep authored bodies alive during generic moves too. Native actions use their exact
+ * frames/timing; adapted actions combine a semantic body cycle with original effects,
+ * props, paint and movement. Explicit sprite remixes are never replaced. */
+export function resolveSpeciesAction(species: PetSpecies, action: ActionDef): ActionDef {
+  if (action.frames.some((frame) => frame.sprite)) return action;
+  const art = CUSTOM_SPECIES.get(species)?.pixelArt;
+  if (!art) return action;
+  const info = getSpeciesActionInfo(species, action);
+  const animation = art.animations[info.actionId];
+  if (!animation) return action;
+  const native = info.kind === 'authored';
+  const effects = action.frames.length ? action.frames : [{ id: 'fallback' }];
+  // A common-multiple cycle preserves every authored and effect frame (bounded to 64).
+  const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : a;
+  const count = native ? animation.frames.length : Math.min(64,
+    animation.frames.length * effects.length / gcd(animation.frames.length, effects.length));
+  return {
+    ...action,
+    animationSource: { kind: native ? 'authored' : 'adapted', actionId: info.actionId },
+    fps: native ? animation.fps : action.id === 'run'
+      ? Math.min(16, animation.fps * 1.5)
+      : Math.min(8, Math.max(animation.fps, Math.min(action.fps, 6))),
+    loop: native ? animation.loop : action.loop,
+    frames: Array.from({ length: count }, (_, index) => ({
+      ...(native ? {} : effects[index % effects.length]),
+      id: `${action.id}-${index + 1}`,
+      sprite: { rows: animation.frames[index % animation.frames.length], palette: art.palette, paletteSlots: art.paletteSlots },
+    })),
+  };
+}
+
+function buildPixelArtLocal(art: PixelArtFrame): PixelBuffer {
+  const buffer = new PixelBuffer();
+  if (!art || !Array.isArray(art.rows) || !art.palette || typeof art.palette !== 'object') return buffer;
+  art.rows.slice(0, 24).forEach((row, y) => {
+    if (typeof row !== 'string') return;
+    for (let x = 0; x < Math.min(row.length, GRID_W); x++) {
+      const color = art.palette[row[x]];
+      if (color && /^#[0-9a-f]{6}$/i.test(color)) {
+        const slot = art.paletteSlots?.[row[x]];
+        const token = slot && ({ body: 'B', belly: 'L', accent: 'A', cheek: 'C' } as const)[slot];
+        buffer.set(x, y, token ?? color);
+      }
+    }
+  });
+  return buffer;
 }
 
 /** Register (or replace) a custom species so pets can use it as `species`. Throws if invalid. */
 export function defineSpecies(def: CustomSpeciesDef): CustomSpeciesDef {
   const errs = validateSpecies(def);
   if (errs.length) throw new Error(`Invalid species: ${errs.join('; ')}`);
+  geometryCache.delete(def.id);
   const clean: CustomSpeciesDef = { ...def, label: def.label || def.id };
   CUSTOM_SPECIES.set(def.id, clean);
   SPECIES_META[def.id] = {
@@ -380,6 +502,7 @@ export function getCustomSpecies(): CustomSpeciesDef[] {
 }
 
 export function removeSpecies(id: string) {
+  geometryCache.delete(id);
   if (CUSTOM_SPECIES.delete(id)) delete SPECIES_META[id];
 }
 
@@ -389,6 +512,11 @@ export function resolveSpecies(species: string): PetSpecies {
 }
 
 function buildCustomLocal(def: CustomSpeciesDef, earMood: EarMood, leg: LegPose, armL: ArmPose, armR: ArmPose): PixelBuffer {
+  if (def.pixelArt) return buildPixelArtLocal({
+    rows: def.pixelArt.animations.idle.frames[0],
+    palette: def.pixelArt.palette,
+    paletteSlots: def.pixelArt.paletteSlots,
+  });
   const b = new PixelBuffer();
   const rows = (earMood === 'up' && def.artUp) || (earMood === 'droop' && def.artDroop) || def.art;
   rows.forEach((row, y) => {
@@ -1346,8 +1474,10 @@ export function renderPetBuffer(
   const armL: ArmPose = frame.armL ?? 'down';
   const armR: ArmPose = frame.armR ?? 'down';
 
-  const local = buildSpeciesLocal(species, earMood, leg, armL, armR, tick);
-  if (CUSTOM_SPECIES.get(species)?.face !== false) {
+  const local = frame.sprite
+    ? buildPixelArtLocal(frame.sprite)
+    : buildSpeciesLocal(species, earMood, leg, armL, armR, tick);
+  if (!frame.sprite && CUSTOM_SPECIES.get(species)?.face !== false) {
     drawFace(local, species, frame.eye ?? 'normal', frame.mouth ?? meta.defaultMouth, opts.blink ?? false, opts.eyeLook);
   }
 
@@ -1390,6 +1520,36 @@ export function renderPetBuffer(
 
   if (!opts.skipFrameOverrides && frame.overrides) out.applyOverrides(frame.overrides);
   return out;
+}
+
+/** Direction audit: these source bodies face left; all other catalog bodies face right
+ * or front. Imported definitions can override nativeFacing without changing their art. */
+const LEFT_FACING = new Set(['mochi', 'neko', 'tabby', 'kitty', 'lop', 'fox', 'foxette',
+  'critter-snail', 'critter-kiwi', 'critter-seahorse']);
+const geometryCache = new Map<string, { groundOffsetY: number; nativeFacing: 1 | -1; groundRow: number }>();
+/** Presentation metadata; raw authored matrices and editor/export source art stay unchanged. */
+export function getSpriteGeometry(species: PetSpecies) {
+  species = resolveSpecies(species);
+  let geometry = geometryCache.get(species);
+  if (!geometry) {
+    const definition = CUSTOM_SPECIES.get(species);
+    const idle = definition?.pixelArt;
+    // Measure the same fitted, outlined resting body that the renderer actually draws.
+    // Raw local art can exceed the viewBox and be nudged/resampled during composition.
+    const reference = renderPetBuffer(species, 'none', undefined, { id: 'geometry-reference',
+      eye: 'normal', leg: 'stand', ...(idle ? { sprite: { rows: idle.animations.idle.frames[0], palette: idle.palette, paletteSlots: idle.paletteSlots } } : {}) }, 0, 0);
+    const hover = SPECIES_META[species].hoverBase + (species === 'bloop' ? -1 : 0);
+    const groundRow = definition?.groundRow ?? (pixelBounds(reference)?.maxY ?? 21) - hover;
+    geometry = { groundRow, groundOffsetY: 21 - groundRow,
+      nativeFacing: definition?.nativeFacing ?? (LEFT_FACING.has(species) ? -1 : 1) };
+    geometryCache.set(species, geometry);
+  }
+  return { ...geometry };
+}
+/** facing is a world direction, not an instruction to blindly mirror every species. */
+export function spritePresentation(species: PetSpecies, facing: 1 | -1 = 1) {
+  const geometry = getSpriteGeometry(species);
+  return { ...geometry, flip: facing !== geometry.nativeFacing };
 }
 
 export function renderPetMatrix(

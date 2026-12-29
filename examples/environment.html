@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PixelPet — DOM environment</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 16px; color: #292333; background: #f5f8ef; font: 16px/1.6 system-ui, sans-serif; }
+    main { max-width: 840px; margin: auto; }
+    h1 { line-height: 1.2; }
+    #world { position: relative; height: 460px; overflow: hidden; border: 2px solid; border-radius: 16px; background: #fff6e5; }
+    [data-pet-surface] { position: absolute; border: 2px solid; border-radius: 12px; background: white; padding: 10px; text-align: center; font-weight: bold; }
+    #shelf { left: 15%; top: 170px; width: 50%; height: 64px; }
+    #card { right: 5%; top: 310px; width: 42%; height: 80px; }
+    #buddy { z-index: 2; cursor: grab; }
+    #buddy:active { cursor: grabbing; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    button, a { color: inherit; }
+    button { font: inherit; cursor: pointer; padding: 6px 12px; border: 1px solid; border-radius: 8px; background: white; }
+    #status { min-height: 26px; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>A pet, gravity, and ordinary DIVs</h1>
+  <p>No React or physics dependency. Flick with mouse or touch to throw; speed follows your release gesture.
+    Focus the pet to walk with arrow keys or jump with Space.</p>
+  <div id="world">
+    <div id="shelf" data-pet-surface>DIV shelf</div>
+    <div id="card" data-pet-surface>DIV card</div>
+    <div id="buddy" tabindex="0" role="button" aria-label="Pet: arrow keys walk, Space jumps"></div>
+  </div>
+  <div class="controls">
+    <button id="left">Walk left</button><button id="stop">Stop</button>
+    <button id="right">Walk right</button><button id="jump">Jump</button>
+    <button id="reset">Reset</button><button id="platform">Hide / show shelf</button>
+    <button id="motion">Pause / resume physics</button>
+  </div>
+  <p id="status" role="status">Falling…</p>
+  <p><code>createEnvironment → addPet → walk / jump / moveTo / impulse → destroy</code></p>
+  <p><a href="../#/api">Complete API reference and examples</a> · <a href="../">Back to Pixel Meadow</a></p>
+</main>
+<script type="module">
+  import { mount, createEnvironment } from '../lib/pixel-pet.js';
+  const world = document.querySelector('#world');
+  const anchor = document.querySelector('#buddy');
+  const shelf = document.querySelector('#shelf');
+  const status = document.querySelector('#status');
+  const player = mount(anchor, { pet: 'mochi', size: 72 });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) player.pause();
+  let action = 'idle', facing = 1, paused = false;
+  const environment = createEnvironment(world, {
+    collision: 'solid', support: 'center', restitution: 0.25, wallRestitution: 0.65,
+    onEvent(event) {
+      if (event.type === 'land') status.textContent = `Landed on ${event.surface?.textContent ?? 'the ground'}.`;
+      if (event.type === 'leave') status.textContent = 'In the air…';
+    },
+  });
+  const buddy = environment.addPet(anchor, {
+    width: 72, height: 78, x: world.clientWidth * 0.3, y: 5,
+    onUpdate(body) {
+      const next = body.dragging ? 'happy' : !body.grounded ? 'jump' : Math.abs(body.vx) > 1 ? 'walk' : 'idle';
+      if (next !== action) { action = next; player.setAction(action); }
+      const direction = body.vx ? (body.vx > 0 ? 1 : -1) : facing;
+      if (direction !== facing) { facing = direction; player.setFacing(facing); }
+    },
+  });
+  document.querySelector('#left').onclick = () => buddy.walk(-100);
+  document.querySelector('#stop').onclick = () => buddy.walk(0);
+  document.querySelector('#right').onclick = () => buddy.walk(100);
+  document.querySelector('#jump').onclick = () => buddy.jump();
+  document.querySelector('#reset').onclick = () => buddy.moveTo(world.clientWidth * 0.3, 5);
+  document.querySelector('#platform').onclick = () => { shelf.hidden = !shelf.hidden; environment.step(0); };
+  document.querySelector('#motion').onclick = () => {
+    paused = !paused;
+    if (paused) environment.pause(); else environment.start();
+  };
+  anchor.onkeydown = (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault(); buddy.walk(event.key === 'ArrowLeft' ? -100 : 100);
+    } else if (event.key === ' ') { event.preventDefault(); buddy.jump(); }
+  };
+  anchor.onkeyup = (event) => { if (event.key.startsWith('Arrow')) buddy.walk(0); };
+  anchor.onblur = () => buddy.walk(0);
+  // Framework hosts should run both cleanup calls on component unmount.
+  // pagehide does not tear down bfcache pages; they must be able to resume.
+  addEventListener('pagehide', (event) => { if (!event.persisted) { environment.destroy(); player.destroy(); } });
+</script>
+</body>
+</html>

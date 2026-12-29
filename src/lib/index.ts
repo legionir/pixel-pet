@@ -17,9 +17,12 @@ import type {
   FrameSpec,
   PetPack,
   PetSpec,
+  PixelArtFrame,
+  PixelAnimation,
+  AnimationSource,
 } from '../pets/types';
 import { BUILTIN_ACTIONS, ACTION_TEMPLATES, makeFrame } from '../pets/actions';
-import { DEFAULT_PETS, PERSONALITIES, chooseAutonomousAction, quoteFor } from '../pets/pets';
+import { DEFAULT_PETS, PERSONALITIES, chooseAutonomousAction, quoteFor, getRosterIdleAction } from '../pets/pets';
 import { NEED_EFFECTS, defaultNeeds, tickNeeds, moodLabel } from '../pets/needs';
 import {
   ACCESSORY_LIST,
@@ -30,13 +33,20 @@ import {
   defineSpecies,
   getCustomSpecies,
   matrixToPaths,
+  getSpriteGeometry,
+  spritePresentation,
   removeSpecies,
   renderPetMatrix,
+  resolveSpeciesAction,
+  getSpeciesAnimationIds,
+  getSpeciesPreviewAction,
+  getSpeciesActionInfo,
   validateSpecies,
 } from '../pets/sprites';
 import { buildTokenMap, resolveColor, FIXED_TOKENS, PALETTE_THEMES } from '../pets/color';
+import { CATALOG_PETS, CATALOG_ACTIONS, registerCatalogSpecies } from '../pets/catalog';
 
-export type { AccessoryId, ActionDef, CustomSpeciesDef, FrameSpec, PetPack, PetSpec };
+export type { AccessoryId, ActionDef, CustomSpeciesDef, FrameSpec, PetPack, PetSpec, PixelArtFrame, PixelAnimation, AnimationSource };
 
 export const VERSION = '2.2.0';
 
@@ -57,10 +67,17 @@ export {
   getCustomSpecies,
   removeSpecies,
   renderPetMatrix,
+  resolveSpeciesAction,
+  getSpeciesAnimationIds,
+  getSpeciesPreviewAction,
+  getSpeciesActionInfo,
   matrixToPaths,
+  getSpriteGeometry,
+  spritePresentation,
   buildTokenMap,
   resolveColor,
   chooseAutonomousAction,
+  getRosterIdleAction,
   quoteFor,
   defaultNeeds,
   tickNeeds,
@@ -69,24 +86,26 @@ export {
 
 /* ------------------------------ registries ------------------------------- */
 
+registerCatalogSpecies();
+
 const extraPets = new Map<string, PetSpec>();
 const extraActions = new Map<string, ActionDef>();
 
 export function listPets(): PetSpec[] {
-  const out = DEFAULT_PETS.filter((p) => !extraPets.has(p.id));
+  const out = CATALOG_PETS.filter((p) => !extraPets.has(p.id));
   return [...out, ...extraPets.values()];
 }
 
 export function listActions(): ActionDef[] {
-  return [...BUILTIN_ACTIONS.filter((a) => !extraActions.has(a.id)), ...extraActions.values()];
+  return [...BUILTIN_ACTIONS, ...CATALOG_ACTIONS].filter((a) => !extraActions.has(a.id)).concat([...extraActions.values()]);
 }
 
 export function getPet(id: string): PetSpec | undefined {
-  return extraPets.get(id) ?? DEFAULT_PETS.find((p) => p.id === id);
+  return extraPets.get(id) ?? CATALOG_PETS.find((p) => p.id === id);
 }
 
 export function getAction(id: string): ActionDef | undefined {
-  return extraActions.get(id) ?? BUILTIN_ACTIONS.find((a) => a.id === id);
+  return extraActions.get(id) ?? BUILTIN_ACTIONS.find((a) => a.id === id) ?? CATALOG_ACTIONS.find((a) => a.id === id);
 }
 
 /** Build a complete PetSpec from a partial one (missing fields get friendly defaults). */
@@ -181,7 +200,7 @@ export function loadPack(pack: PetPack): { species: number; pets: number; action
 export interface RenderOpts {
   /** Width in CSS px (height = size * 27/24). Default 120. */
   size?: number;
-  /** 1 = face right (default), -1 = mirrored. */
+  /** World direction: 1 = right (default), -1 = left; source art orientation is respected. */
   facing?: 1 | -1;
   shadow?: boolean;
   blink?: boolean;
@@ -204,14 +223,15 @@ function resolveAction(a: ActionDef | string): ActionDef {
 /** Render one frame to an SVG string. */
 export function renderSVG(pet: PetSpec | string, action: ActionDef | string = 'idle', frameIndex = 0, opts: RenderOpts = {}): string {
   const p = resolvePet(pet);
-  const a = resolveAction(action);
+  const a = resolveSpeciesAction(p.species, resolveAction(action));
   const frames = a.frames.length ? a.frames : [makeFrame()];
-  const idx = ((frameIndex % frames.length) + frames.length) % frames.length;
+  const idx = a.loop ? ((frameIndex % frames.length) + frames.length) % frames.length : Math.max(0, Math.min(frames.length - 1, frameIndex));
   const matrix = renderPetMatrix(p.species, p.accessory, p.pixelEdits, frames[idx], idx, frameIndex, { blink: opts.blink, eyeLook: opts.eyeLook });
   const paths = matrixToPaths(matrix, p.palette, VIEWBOX_Y_MIN);
   const size = opts.size ?? 120;
   const h = (size * VIEWBOX_HEIGHT) / 24;
-  const flip = opts.facing === -1 ? ' transform="translate(24,0) scale(-1,1)"' : '';
+  const presentation = spritePresentation(p.species, opts.facing ?? 1);
+  const flip = ` transform="translate(0 ${presentation.groundOffsetY})${presentation.flip ? ' translate(24,0) scale(-1,1)' : ''}"`;
   const shadow = opts.shadow === false ? '' : '<rect x="5" y="22" width="14" height="1" fill="rgba(42,36,51,0.17)"/>';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${h}" viewBox="0 ${VIEWBOX_Y_MIN} 24 ${VIEWBOX_HEIGHT}" shape-rendering="crispEdges" style="overflow:visible">${shadow}<g${flip}>${paths
     .map((x) => `<path d="${x.d}" fill="${x.color}"/>`)
@@ -227,11 +247,12 @@ export function renderToCanvas(
   opts: { x?: number; y?: number; scale?: number; facing?: 1 | -1; eyeLook?: { dx: number; dy: number } } = {},
 ) {
   const p = resolvePet(pet);
-  const a = resolveAction(action);
+  const a = resolveSpeciesAction(p.species, resolveAction(action));
   const frames = a.frames.length ? a.frames : [makeFrame()];
-  const idx = ((frameIndex % frames.length) + frames.length) % frames.length;
+  const idx = a.loop ? ((frameIndex % frames.length) + frames.length) % frames.length : Math.max(0, Math.min(frames.length - 1, frameIndex));
   const matrix = renderPetMatrix(p.species, p.accessory, p.pixelEdits, frames[idx], idx, frameIndex, { eyeLook: opts.eyeLook });
   const map = buildTokenMap(p.palette);
+  const presentation = spritePresentation(p.species, opts.facing ?? 1);
   const s = opts.scale ?? 4;
   const ox = opts.x ?? 0;
   const oy = opts.y ?? 0;
@@ -239,16 +260,16 @@ export function renderToCanvas(
     row.forEach((tok, c) => {
       const col = resolveColor(tok, map);
       if (!col) return;
-      const cx = opts.facing === -1 ? 23 - c : c;
+      const cx = presentation.flip ? 23 - c : c;
       ctx.fillStyle = col;
-      ctx.fillRect(ox + cx * s, oy + r * s, s, s);
+      ctx.fillRect(ox + cx * s, oy + (r + presentation.groundOffsetY) * s, s, s);
     }),
   );
 }
 
 /** Export every frame of an action as a horizontal PNG sprite strip (data URL). Browser only. */
 export function spriteSheetDataURL(pet: PetSpec | string, action: ActionDef | string = 'idle', scale = 8): string {
-  const a = resolveAction(action);
+  const a = resolveSpeciesAction(resolvePet(pet).species, resolveAction(action));
   const n = Math.max(1, a.frames.length);
   const canvas = document.createElement('canvas');
   canvas.width = 24 * scale * n;
@@ -278,7 +299,8 @@ export function mount(
   const el = typeof target === 'string' ? (document.querySelector(target) as HTMLElement | null) : target;
   if (!el) throw new Error(`PixelPet.mount: element not found (${String(target)})`);
   let pet = resolvePet(opts.pet);
-  let action = resolveAction(opts.action ?? 'idle');
+  let requestedAction = resolveAction(opts.action ?? 'idle');
+  let action = resolveSpeciesAction(pet.species, requestedAction);
   let facing: 1 | -1 = opts.facing ?? 1;
   let tick = 0;
   let timer: number | null = null;
@@ -303,14 +325,18 @@ export function mount(
   return {
     element: el,
     setAction(a) {
-      action = resolveAction(a);
+      requestedAction = resolveAction(a);
+      action = resolveSpeciesAction(pet.species, requestedAction);
       tick = 0;
       draw();
       if (timer !== null) start();
     },
     setPet(p) {
       pet = resolvePet(p);
+      action = resolveSpeciesAction(pet.species, requestedAction);
+      tick = 0;
       draw();
+      if (timer !== null) start();
     },
     setFacing(f) {
       facing = f;
@@ -334,7 +360,7 @@ export function mount(
  *   <pixel-pet pet="ember" action="happy" src="./my-pack.json" size="120"></pixel-pet>
  *
  * Attributes: pet (id, default "mochi"), action (default "idle"), size (px width,
- * default 120), facing ("-1" mirrors), shadow ("false" hides the floor shadow),
+ * default 120), facing ("-1" faces left), shadow ("false" hides the floor shadow),
  * static (render one frame instead of animating), frame (frame index for static),
  * src (URL of a pack JSON to loadPack() before rendering).
  * The element is also auto-registered when this module loads in a browser.
@@ -416,3 +442,15 @@ export function definePixelPetElement(tagName = 'pixel-pet'): boolean {
 
 // Auto-register in browsers (script-tag / bundler side effect); harmless elsewhere.
 definePixelPetElement();
+
+// Reusable, framework-free environment and deterministic physics APIs.
+export { createEnvironment } from '../environment/dom';
+export type { EnvironmentOptions, EnvironmentEvent, EnvironmentPetOptions, EnvironmentPet, PetEnvironment } from '../environment/dom';
+export { createPhysicsWorld, WORLD_FLOOR } from '../environment/physics';
+export type { Rect, PhysicsSurface, PhysicsBody, PhysicsOptions, PhysicsEvent, BodyPatch, PhysicsWorld } from '../environment/physics';
+
+export { estimateReleaseVelocity, DEFAULT_THROW } from '../environment/velocity';
+export type { MotionSample, ThrowOptions } from '../environment/velocity';
+export type { PhysicsSettings } from '../environment/physics';
+
+export type { PetNeeds, PetPalette, PetSpecies, PixelOverrides } from '../pets/types';

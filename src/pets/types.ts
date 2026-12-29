@@ -61,8 +61,24 @@ export interface PetPalette {
   cheek: string; // 'C' blush
 }
 
+/** A complete hand-drawn body in local 24-column coordinates. Dot/space is transparent. */
+export interface PixelArtFrame {
+  rows: string[];
+  palette: Record<string, string>;
+  /** Map selected source colours to editable pet palette slots. Unbound colours stay exact. */
+  paletteSlots?: Record<string, keyof PetPalette>;
+}
+
+export interface PixelAnimation {
+  fps: number;
+  loop: boolean;
+  frames: string[][];
+}
+
 export interface FrameSpec {
   id: string;
+  /** Optional complete body, before accessories, permanent paint and frame overrides. */
+  sprite?: PixelArtFrame;
   dy?: number; // vertical bounce (-5..4)
   dx?: number; // horizontal lean (-3..3)
   earMood?: EarMood;
@@ -91,6 +107,12 @@ export type ActionIcon =
   | 'hand'
   | 'star';
 
+export interface AnimationSource {
+  kind: 'authored' | 'adapted';
+  /** The body animation being used; the selected action ID remains unchanged. */
+  actionId: string;
+}
+
 export interface ActionDef {
   id: string;
   name: string;
@@ -103,6 +125,8 @@ export interface ActionDef {
   moveSpeed: number;
   frames: FrameSpec[];
   createdAt?: number;
+  /** Playback-only metadata supplied by resolveSpeciesAction. Not required in packs. */
+  animationSource?: AnimationSource;
 }
 
 export interface PetStats {
@@ -149,11 +173,22 @@ export type SceneId = 'lab' | 'night' | 'meadow' | 'arcade';
  * (unless face: false). Feet stand on y = 20, so the body usually spans y = 4..19.
  */
 export interface CustomSpeciesDef {
+  /** Direction of the unmirrored art. 1 = right/front (default), -1 = left. */
+  nativeFacing?: 1 | -1;
+  /** Optional standing contact row (inclusive). Auto-detected from resting body otherwise. */
+  groundRow?: number;
   id: string;
   label: string;
   /** Pixel art rows (24 chars). Tokens: B body, D shade, H highlight, L belly, A accent, C cheek,
    *  O outline, W white, S screen, G/g grey, Y/y yellow, R/r red, T blue, P purple, F green, N brown, '.' empty. */
   art: string[];
+  /** Optional authored animations. Rows use this palette, not the engine colour tokens.
+   * Idle provides the resting body and animated fallback for other actions. */
+  pixelArt?: {
+    palette: Record<string, string>;
+    paletteSlots?: Record<string, keyof PetPalette>;
+    animations: Record<string, PixelAnimation>;
+  };
   /** Optional art used when earMood is 'up' (excited) or 'droop' (sad/sleepy). */
   artUp?: string[];
   artDroop?: string[];

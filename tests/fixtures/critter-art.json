@@ -1,0 +1,356 @@
+{
+  "art": {
+    "critter-axolotl": "6678d466507e413b192be18497059b3f192ab1df6c828185b63360fd958f1743",
+    "critter-red-panda": "01a2f0d02254ccd977a6dd95a17fb1a621d54c0aedd70a0a1b9533cd8dad6d2a",
+    "critter-corgi": "a667ed43d48da93327d681f144c68c5fc91e9658e56aee8bc1f9ee10fdac26d0",
+    "critter-penguin": "64a958921762f0917d4a56b2a7554577afac53b71acd3930300ece1427680dd1",
+    "critter-slime": "e1fec59eaafa2bb8a12023819b2d8b0afb5b36d1165ff68c767ef155cd3dbcfa",
+    "critter-fox": "c7a1ea9b54011941320f8dca6e83d5c47308ba20c9784446b7bfc9d6bcfdbadb",
+    "critter-duck": "bedf71ddba5f6ad851e664f635df29cdca988daf791c4afa5d9fce89df3577d9",
+    "critter-mushroom": "e957d01c66c7e7a58f6d88829d8144527cac6438f78cf9719c6ba2286ed0c929",
+    "critter-cat": "934ecd75f767d5bbed117daf55512f3368f4ac4842df00d72c2a2930a166e719",
+    "critter-chameleon": "8d48fac04d020ff5e6151e8c95cdd67aeea1e9f057fd8a79b2134833485f2b45",
+    "critter-owl": "66768f0552fa8ac144b0ff834d7f41761cd0f54aaf2739cc6f4351bc48ce7039",
+    "critter-octopus": "16c8650e715cc0691ff9566aa04c3001bc8544226166997888b900fccf9b8546",
+    "critter-dragon": "32f0416e441e6d6f04cc644f63b202e6fdea8a93c3aa9b8301386a4467b18388",
+    "critter-bunny": "d497b71ddb674b960a55086007866aec3e6fed0d67121093092ed105d7559179",
+    "critter-bee": "de7c9a5561513e5c42d4c72f96a383715bdbac1fc4f535a829f17f6f529ce844",
+    "critter-bear": "17a6fda1dab49421274b3772a96e2bc09160ac93cef74af13745d9f32721722b",
+    "critter-ghost": "24e9899e11b40fe26d03cd06372d83f4625bb2c27686aa8c85e5c4de456a7355",
+    "critter-hedgehog": "1af4d726556b0dcd2faf4c5ac448d85210b85d2f9f7e6b7dc501bbe34f0b948b",
+    "critter-koala": "0191a1abf0f128b9c3f7be7c08b45c483422b84ee3ea6a4ab1adf7bc3a75d04c",
+    "critter-robot": "181324c6286c69884efb8f5ee21e837a65cee9424a395721023212a0ea2fea6a",
+    "critter-turtle": "51225313869835460efffc5e7812d3c2e54532b13b5746721afc723992caab3b",
+    "critter-bat": "e42e39f259811838f106714900aa7788fa0d2742bf5d28a8893ec1d133366b86",
+    "critter-deer": "4244c40583dd79d5e42717850ad41103ca75fb9d5e99fa6c434ca5adc676fc1b",
+    "critter-chick": "1d4255af0313ce5139a03c4d0b0f1499843df7b26f0a96e34bd0a99d72fda38f",
+    "critter-platypus": "cdad1a9bfaef072195bc60a070e7a706d4342622cdbe3a42660ce02263a0de00",
+    "critter-raccoon": "93fdf21d9e958ba6944de11f21f5d4c012a876ae91906522abe353d1a72e64bb",
+    "critter-unicorn": "d2236ec7e81127f6255e4d92757a39c4c5ca30ae3bd89c8d393bd7aa7486e1fd",
+    "critter-pufferfish": "810e8a1b9234e03f53e95223fb756f75cf381c0ec10521dd76401e1fd8656336",
+    "critter-cactus": "1279c271b3a4eae2b0748e1e794ef7722b122c1c769f92ae9ba582164d676e56",
+    "critter-hamster": "8c894a830b2cc44ca96725b42de5eca9f6dcdbf4282781b049345f29b274f867",
+    "critter-otter": "ea38bef0157f9b29b9894c97b4f4bb8ac77b05efb0e178ce61030c3e7c4c9f41",
+    "critter-shiba": "cfa6c601ad80f1519e16437c70539abb6cbdf55579aafe3adf6ecac95dc2e0e0",
+    "critter-capybara": "e11991d64d8636157273e650ec588ba77fcaa94d0455a699de610048ae42df62",
+    "critter-narwhal": "18563baa19567d6100194a4b8c26a5ba6bd9217e5192b276833feb79362aaabf",
+    "critter-alpaca": "b501c51e3328162c0afd897b99cf130e10b91e775c02b9006c4d21e736e33b1e",
+    "critter-seal": "2777331550f105f64bd64bb81da34f9a554cb06c94825de0ccbbee5890021a1f",
+    "critter-fennec": "3f18209eb185b1b728b6efe058befed002462af6f277b8c0ea218b0a529fdb85",
+    "critter-crab": "b6726a1e26e34401bc9a6f2417e9dcbcd266e6b4731023c03f90fd4800843415",
+    "critter-jellyfish": "bbc0f3ac679a7f0edd0d8d7e572837907de086e823a2b8a8be32841da2a8e47a",
+    "critter-ladybug": "91c2e82d43ce50b0f2b24687bdcacf992c69047dd7a3dc2fda4f8ae0108745f8",
+    "critter-snail": "fa3450ff8082b2c2b3f30331faa231750ec6f640643e05a59ea9b1966461c84a",
+    "critter-kiwi": "df570cac2c4c4c814e9787cb91716a02f02b62eff348c95eba7f2b2794c09177",
+    "critter-whale": "542b2dec51ecd28c71a48b40af2827a2931db7b8d5a38c2fd327ae8e9ac4c837",
+    "critter-monkey": "6765f8dc2f96e8cb3b38af509ada32115685fdab4d0a6f3072c7a629890bba5c",
+    "critter-sloth": "1b25a410bc45b36c375d4d3d404bf695197b5afea004980168f551d6c023aeeb",
+    "critter-flamingo": "3f86142ab13d8a21126913ea917e3d17636efb5b86fec713297e1d48b685e15e",
+    "critter-panda": "01db7b767a73c5f37c98b55f8e804b347895aeca556bdb6182702985f8421e36",
+    "critter-toucan": "d9537c756faa6cf0c1be897202e140e240e5f6d5a2b559b018ae2c9ec66783fd",
+    "critter-squirrel": "9c4f6bfa1b074777124ebeb8ac5221e11c4b20916d9ec46a6d412aa6983a9540",
+    "critter-seahorse": "54dcd49775769fd0ec2ce40a6057ffced3ed0daaa08120b5978145e245a5278f"
+  },
+  "profiles": {
+    "char_bubbles": {
+      "name": "Bubbles",
+      "personality": "Playful and curious aquatic friend who loves swimming in gentle circles and blowing heart-shaped bubbles.",
+      "favoriteFood": "Water Fleas",
+      "favoriteToy": "Sparkly Sea Pebble"
+    },
+    "char_rusty": {
+      "name": "Rusty",
+      "personality": "A cheerful treetop acrobat who loves climbing tall branches and eating crisp, juicy apples.",
+      "favoriteFood": "Bamboo Shoots",
+      "favoriteToy": "Rope Swing"
+    },
+    "char_waffles": {
+      "name": "Waffles",
+      "personality": "An energetic puppy with short stubby legs, a bouncy heart, and an endless love for belly rubs.",
+      "favoriteFood": "Peanut Butter Biscuit",
+      "favoriteToy": "Squeaky Tennis Ball"
+    },
+    "char_pippin": {
+      "name": "Pippin",
+      "personality": "A dapper little gentleman who loves belly-sliding across fresh powder and collecting polished pebbles.",
+      "favoriteFood": "Silver Sardines",
+      "favoriteToy": "Snow Globe"
+    },
+    "char_gooey": {
+      "name": "Gooey",
+      "personality": "Bouncy and sweet, leaves a sparkly trail wherever it hops and loves warm, gentle hugs.",
+      "favoriteFood": "Sugar Gel Drops",
+      "favoriteToy": "Trampoline"
+    },
+    "char_fenn": {
+      "name": "Fenn",
+      "personality": "A clever woodland trickster who enjoys midnight games of hide-and-seek among the autumn leaves.",
+      "favoriteFood": "Wild Blackberries",
+      "favoriteToy": "Pinecone"
+    },
+    "char_quax": {
+      "name": "Quax",
+      "personality": "Loves puddle jumping on rainy afternoons and cheering everyone up with an enthusiastic quack.",
+      "favoriteFood": "Pond Bread Crusts",
+      "favoriteToy": "Yellow Rain Hat"
+    },
+    "char_spore": {
+      "name": "Spore",
+      "personality": "A quiet forest guardian who softly glows under the full moon and speaks with gentle whispers.",
+      "favoriteFood": "Morning Dewdrops",
+      "favoriteToy": "Moss Pillow"
+    },
+    "char_mochi": {
+      "name": "Mochi",
+      "personality": "A certified nap connoisseur and master of purring on the softest blankets in the room.",
+      "favoriteFood": "Tuna Sashimi",
+      "favoriteToy": "Feather Wand"
+    },
+    "char_pascal": {
+      "name": "Pascal",
+      "personality": "Masters the art of blending into the background, but always stands out with a warm and loving heart.",
+      "favoriteFood": "Crispy Crickets",
+      "favoriteToy": "Kaleidoscope"
+    },
+    "char_hootie": {
+      "name": "Hootie",
+      "personality": "A wise nighttime bookworm who wears imaginary spectacles and hoots calming forest lullabies.",
+      "favoriteFood": "Golden Acorns",
+      "favoriteToy": "Old Pocket Watch"
+    },
+    "char_inky": {
+      "name": "Inky",
+      "personality": "A creative explorer of coral reefs who paints wonderful underwater murals with lavender ink.",
+      "favoriteFood": "Tiny Shrimp",
+      "favoriteToy": "Rainbow Seashell"
+    },
+    "char_ignis": {
+      "name": "Ignis",
+      "personality": "A tiny emerald drake whose sneezes produce mini sparks of warm, colorful party confetti.",
+      "favoriteFood": "Spicy Chili Berries",
+      "favoriteToy": "Glowing Crystal"
+    },
+    "char_marshmallow": {
+      "name": "Marshmallow",
+      "personality": "As soft as a cloud, thumps its back foot gently whenever it spots freshly picked sweet clover.",
+      "favoriteFood": "Baby Carrots",
+      "favoriteToy": "Plush Carrot"
+    },
+    "char_buzzie": {
+      "name": "Buzzie",
+      "personality": "An industrious little pollinator with a sweet tooth for golden honey and fragrant wildflower nectar.",
+      "favoriteFood": "Clover Nectar",
+      "favoriteToy": "Velvet Sunflower"
+    },
+    "char_barnaby": {
+      "name": "Barnaby",
+      "personality": "A gentle giant in training who gives the warmest, most reassuring bear hugs in the entire forest.",
+      "favoriteFood": "Honeycomb Pot",
+      "favoriteToy": "Wooden Carving"
+    },
+    "char_boo": {
+      "name": "Boo",
+      "personality": "A friendly pastel phantom who loves hosting moonlit tea parties and floating through bookshelf walls.",
+      "favoriteFood": "Ethereal Marshmallows",
+      "favoriteToy": "Silver Lantern"
+    },
+    "char_prickles": {
+      "name": "Prickles",
+      "personality": "A bit spiky on the outside but ultra-cuddly within, carries sweet red apples on its back for friends.",
+      "favoriteFood": "Sweet Apples",
+      "favoriteToy": "Leaf Blanket"
+    },
+    "char_gumdrop": {
+      "name": "Gumdrop",
+      "personality": "A champion sleeper who loves hugging eucalyptus trees and daydreaming under sunny blue skies.",
+      "favoriteFood": "Eucalyptus Leaves",
+      "favoriteToy": "Tree Branch Cushion"
+    },
+    "char_beep": {
+      "name": "Beep",
+      "personality": "A friendly micro-bot programmed to dispense warm virtual hugs and cheerful electronic beeps.",
+      "favoriteFood": "Solar Energy Cubes",
+      "favoriteToy": "Brass Gear"
+    },
+    "char_shelly": {
+      "name": "Shelly",
+      "personality": "A slow and steady traveler who carries a tiny, thriving botanical moss garden upon her shell.",
+      "favoriteFood": "Crisp Lettuce",
+      "favoriteToy": "Smooth River Stone"
+    },
+    "char_echo": {
+      "name": "Echo",
+      "personality": "Loves hanging upside down from cozy rafters and singing supersonic friendship melodies at dusk.",
+      "favoriteFood": "Sweet Mango Slices",
+      "favoriteToy": "Little Silver Bell"
+    },
+    "char_bramble": {
+      "name": "Bramble",
+      "personality": "A graceful forest fawn who tiptoes among the morning dew and dances alongside fluttering butterflies.",
+      "favoriteFood": "Wild Raspberries",
+      "favoriteToy": "Flower Garland"
+    },
+    "char_nugget": {
+      "name": "Nugget",
+      "personality": "A fluffy golden hatchling who peeps happily at every sunrise and still wears part of its eggshell.",
+      "favoriteFood": "Millet Seeds",
+      "favoriteToy": "Straw Nest"
+    },
+    "char_pebble": {
+      "name": "Pebble",
+      "personality": "A mysterious freshwater swimmer with a secret agent demeanor who loves collecting shiny river stones.",
+      "favoriteFood": "Freshwater Snails",
+      "favoriteToy": "Brown Fedora"
+    },
+    "char_bandit": {
+      "name": "Bandit",
+      "personality": "A crafty treasure scavenger who washes every snack carefully in the brook before taking a bite.",
+      "favoriteFood": "Shiny Grapes",
+      "favoriteToy": "Vintage Key"
+    },
+    "char_starlight": {
+      "name": "Starlight",
+      "personality": "A magical foal whose radiant golden horn brings shimmering rainbows and sweet, peaceful dreams.",
+      "favoriteFood": "Sugared Star Drops",
+      "favoriteToy": "Prism Pendant"
+    },
+    "char_puffy": {
+      "name": "Puffy",
+      "personality": "Puffs up into a round yellow balloon when startled, then floats gracefully with an apologetic grin.",
+      "favoriteFood": "Sea Kelp Flakes",
+      "favoriteToy": "Coral Ring"
+    },
+    "char_prickly": {
+      "name": "Prickly",
+      "personality": "A sweet desert bloom in a terracotta pot who loves basking under the warm afternoon sunshine.",
+      "favoriteFood": "Fresh Water Mist",
+      "favoriteToy": "Clay Saucer"
+    },
+    "char_cheeks": {
+      "name": "Cheeks",
+      "personality": "Stores secret sunflower seeds in giant chubby cheek pouches for midnight snacking sessions.",
+      "favoriteFood": "Striped Sunflower Seeds",
+      "favoriteToy": "Spinning Wheel"
+    },
+    "char_skipper": {
+      "name": "Skipper",
+      "personality": "playful, affectionate, always floats with a favorite pebble",
+      "favoriteFood": "Clam Tart",
+      "favoriteToy": "Shiny River Pebble"
+    },
+    "char_yuzu": {
+      "name": "Yuzu",
+      "personality": "loyal, dramatic, zooms around the room at dusk",
+      "favoriteFood": "Grilled Salmon Bite",
+      "favoriteToy": "Squeaky Toast"
+    },
+    "char_tangerine": {
+      "name": "Tangerine",
+      "personality": "zen, unbothered, balances citrus fruits on its head",
+      "favoriteFood": "Yuzu Melon",
+      "favoriteToy": "Warm Wooden Tub"
+    },
+    "char_lumi": {
+      "name": "Lumi",
+      "personality": "dreamy, gentle, loves stargazing from icy lagoons",
+      "favoriteFood": "Frosty Shrimp",
+      "favoriteToy": "Starlight Ring"
+    },
+    "char_fluff": {
+      "name": "Fluff",
+      "personality": "dramatic, cozy, prances whenever complimented",
+      "favoriteFood": "Crisp Clover",
+      "favoriteToy": "Rainbow Pom-Pom"
+    },
+    "char_boop": {
+      "name": "Boop",
+      "personality": "bouncy, cheerful, claps its flippers for snacks",
+      "favoriteFood": "Chilled Herring",
+      "favoriteToy": "Striped Beach Ball"
+    },
+    "char_dunes": {
+      "name": "Dunes",
+      "personality": "alert, curious, hears snack wrappers from miles away",
+      "favoriteFood": "Honey Dates",
+      "favoriteToy": "Feather Wand"
+    },
+    "char_snappy": {
+      "name": "Snappy",
+      "personality": "feisty, rhythmic, dances sideways to any beat",
+      "favoriteFood": "Seaweed Crisps",
+      "favoriteToy": "Mini Conch Shell"
+    },
+    "char_glimmer": {
+      "name": "Glimmer",
+      "personality": "serene, luminous, pulses softly when happy",
+      "favoriteFood": "Glowing Plankton",
+      "favoriteToy": "Bubble Wand"
+    },
+    "char_dotty": {
+      "name": "Dotty",
+      "personality": "lucky, energetic, loves sunbathing on big petals",
+      "favoriteFood": "Morning Dewdrop",
+      "favoriteToy": "Daisy Petal Boat"
+    },
+    "char_escar": {
+      "name": "Escar",
+      "personality": "patient, artistic, leaves sparkling trails behind",
+      "favoriteFood": "Crisp Lettuce Leaf",
+      "favoriteToy": "Painted Marble"
+    },
+    "char_pips": {
+      "name": "Pips",
+      "personality": "shy, round, scurries quickly when excited",
+      "favoriteFood": "Sweet Fig",
+      "favoriteToy": "Mossy Twig"
+    },
+    "char_splash": {
+      "name": "Splash",
+      "personality": "cheerful, musical, sings underwater lullabies",
+      "favoriteFood": "Krill Smoothie",
+      "favoriteToy": "Floating Rubber Duck"
+    },
+    "char_bongo": {
+      "name": "Bongo",
+      "personality": "mischievous, acrobatic, juggles anything within reach",
+      "favoriteFood": "Golden Banana",
+      "favoriteToy": "Juggling Rings"
+    },
+    "char_noodle": {
+      "name": "Noodle",
+      "personality": "chill, cuddly, takes scenic naps on low branches",
+      "favoriteFood": "Tender Hibiscus Leaf",
+      "favoriteToy": "Plush Vine"
+    },
+    "char_coral": {
+      "name": "Coral",
+      "personality": "graceful, poised, strikes fabulous poses on one leg",
+      "favoriteFood": "Pink Shrimp",
+      "favoriteToy": "Ribbon Streamer"
+    },
+    "char_bao": {
+      "name": "Bao",
+      "personality": "clumsy, sweet, tumbles down hills just for fun",
+      "favoriteFood": "Fresh Bamboo Shoot",
+      "favoriteToy": "Roly-Poly Ball"
+    },
+    "char_mango": {
+      "name": "Mango",
+      "personality": "chatty, vibrant, tosses berries high before catching them",
+      "favoriteFood": "Ruby Berries",
+      "favoriteToy": "Wooden Perch Swing"
+    },
+    "char_hazel": {
+      "name": "Hazel",
+      "personality": "hyper, organized, hides snacks in secret corners",
+      "favoriteFood": "Roasted Acorn",
+      "favoriteToy": "Tiny Pine Cone"
+    },
+    "char_ripple": {
+      "name": "Ripple",
+      "personality": "gentle, whimsical, blows sparkling bubble chains",
+      "favoriteFood": "Sea Sparkles",
+      "favoriteToy": "Coral Hoop"
+    }
+  }
+}

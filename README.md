@@ -1,8 +1,10 @@
-# 🐾 Pixel Pet — BitBuddy Pet Lab v2
+# Pixel Meadow — PixelPet Playground
 
-Eleven tiny pixel pets with real personalities **and** needs. Watch them live in a habitat, test every character × every action in the gallery, recolor and hand‑paint them, build your own animations, and export everything.
+237 tiny pixel pets with real personalities **and** needs. Watch them live in a habitat, test every character × every action in the gallery, recolor and hand‑paint them, build your own animations, and export everything.
 
 **Live demo:** https://legionir.github.io/pixel-pet/
+
+**Pixel Meadow** is the default English demo, with a scrolling parade and stepped pixel cards connected to the complete pet lab.
 
 This repo merges the best parts of three earlier prototypes:
 
@@ -34,8 +36,6 @@ The engine is also published as a framework-free bundle, so you (or an AI agent)
 | CDN mirror | https://cdn.jsdelivr.net/gh/legionir/pixel-pet@main/lib/pixel-pet.umd.js |
 | Playground (paste a pack, preview all pets) | https://legionir.github.io/pixel-pet/examples/playground.html |
 | Example pack (frog species + pet + action) | [`examples/frog-pack.json`](examples/frog-pack.json) |
-| Ten new pets pack (dragon, fox, owl, penguin, axolotl, mushroom, octopus, unicorn, turtle, bat — 10 custom species + 10 signature actions) | [`examples/ten-new-pets-pack.json`](examples/ten-new-pets-pack.json) |
-| From-zips pack (60 characters merged from the six uploaded zip packs, ids prefixed `z1-`–`z6-`; auto-loaded into the app roster & gallery) | [`examples/from-zips-pack.json`](examples/from-zips-pack.json) |
 
 ```html
 <div id="pet"></div>
@@ -60,11 +60,15 @@ Import a pack into the app with **Code / Export → Import .json Pack** or **pas
 ## Using it
 
 - **Habitat** – the room. Click a pet to boop it, click the floor to send the selected pet there, or steer with ← → / A D. *Snack* drops a treat, *Play* and *Nap* fix needs, *Party!* gets everyone dancing. Toggle *Personality AI* to let pets decide for themselves. The room starts empty: use the room picker below the stage (or the house button on any pet/profile) to invite characters in or move them out (persisted).
-- **Pets** – every pet side by side. Click a pet to open its full profile: details, stats, palette, species art, every action with live preview, frame strip and PNG downloads (sprite sheet + portrait); from there jump into Customize, the Action Lab or the room.
+- **Pets** – the default home page. Search all 237 pets by name, title, species or trait; filter custom/classic bodies or device-local favorites. Browse 30 cards at a time, load more, or show everyone. Choose one action for everyone or each pet, inspect card stats, pause previews, or let their personalities lead. Click a pet to open its full profile: details, stats, palette, species art, every action with live preview, frame strip and PNG downloads (sprite sheet + portrait); copy/download a self-contained single-pet JSON pack; from there jump into Customize, the Action Lab or the room.
 - **Studio** – paint a brand-new 24×24 character from scratch (body art + face paint over the auto face, eye position/spacing presets, limbs, mouth style, palette, stats) and save it straight into the roster.
 - **Customize** – part of the pet profile flow (open it from a pet's profile): 1‑click color themes, accessories, personality sliders and a pixel paint editor.
 - **Action Lab** – remix or create actions frame by frame (eyes, mouth, arms, legs, props, emotes, hand‑painted pixels) and export PNG sprite sheets.
-- **Code / Export** – export/import JSON packs of pets and custom actions.
+- **Code / Export** – export/import JSON packs of pets and custom actions. The hero's **Copy full pack** and **Download JSON** include the current roster, custom bodies, and actions, including your edits.
+
+The meadow works as a static, single-file site: no database, account, `/api/pack`, or `/api/hearts` is needed. Favorites are explicitly local to the device, not shared vote totals. Existing habitat picks, needs, edits, bonds, actions and imports keep their original storage keys. Factory reset restores the full catalog and clears local favorites and room picks.
+
+The parade has a pause control, and sprite previews respect reduced-motion preferences. The layout supports small screens and keyboard navigation, with search labels, visible focus, and focus trapping in pet profiles. Fonts are bundled locally (no external font requests); see [`docs/FONT_LICENSES.md`](docs/FONT_LICENSES.md).
 
 ## Codex desktop pets
 
@@ -83,7 +87,7 @@ The package is prepared as `@legionir/pixel-pet` (the unscoped name `pixel-pet` 
 ```bash
 npm run build:lib     # ESM + UMD bundles into lib/
 npm run build:types   # .d.ts into types/
-npm pack --dry-run    # preview the tarball (12 files, ~51 kB)
+npm pack --dry-run    # preview the package contents and size
 npm publish --access public   # rebuilds via prepublishOnly first
 ```
 
@@ -100,7 +104,7 @@ npm publish --access public   # rebuilds via prepublishOnly first
 | Scenes | `src/components/Scenes.tsx` |
 | Sounds | `src/utils/sound.ts` |
 
-Add an entry and the habitat buttons, gallery and autopilot pick it up automatically.
+Add an entry and the habitat buttons, gallery and autopilot pick it up automatically. The shared factory roster in `src/pets/catalog.ts` also loads the example packs for both the app and the framework-free library.
 
 ```ts
 // src/pets/actions.ts
@@ -116,20 +120,41 @@ Add an entry and the habitat buttons, gallery and autopilot pick it up automatic
 
 Frame options: eyes `normal wide happy closed sad heart wink focus` · mouth `smile cat open o sad flat yum beak` · arms `down up out wave hold` · legs `stand left right tuck sit` · props `laptop hammer coffee onigiri book gamepad flower ball` · emotes `hearts tear zzz note spark sparkle code steam question`.
 
----
 
-## راهنمای فارسی
+## Factory catalog
 
-ده حیوان خانگی پیکسلی با شخصیت و نیازهای واقعی. این مخزن نقاط قوت سه پروژه را روی **BitBuddy** (که کامل‌ترین شخصی‌سازی را داشت) ادغام کرده است:
+The app, ESM/UMD library, and `<pixel-pet>` component share **237 factory pets**, **162 custom species** (plus the 10 built-in bodies), and **93 actions** (15 built-in + 78 custom actions). No manual import is required. Existing saves gain the new factory pets without losing edits, and factory reset restores the entire catalog.
 
-- **از BitBuddy:** محیط زندگی با ۴ صحنه، هوش شخصیتی، استودیوی شخصی‌سازی (تم رنگ، شخصیت، نقاشی پیکسلی)، آزمایشگاه اکشن با ویرایشگر فریم و خروجی PNG، خروجی/ورودی JSON، صدای چیپ‌تیون
-- **از Mochi:** گربه‌ی Momo، نیازهای تاماگوچی (سیری، انرژی، شادی) که با زمان تغییر می‌کنند و رفتار را هدایت می‌کنند، نشان حالت، کنترل با کیبورد (← → یا A / D)، دکمه‌های Play و Nap، صحنه‌ی چمنزار با نرده
-- **از Pixel Pals:** کاراکترهای Tora، Biscuit، Clover و Bamboo، گالری کارت‌به‌کارت همه‌ی کاراکترها با نوار «Everyone»، جمله‌های مخصوص هر اکشن، راهنمای «Make it yours»، اکشن‌های Play و Think و Grumpy
+The catalog includes 50 hand-drawn animated characters, with 806 pixel-art frames (including six secondary-motion improvements) and per-species animation timing. Custom species may provide a `pixelArt` palette and named animations; `resolveSpeciesAction(species, action)` supplies the appropriate frames, fps and loop setting. These bodies work in the app, SVG/canvas library renderers, PNG sheets and Codex exports, and travel with normal JSON exports. Existing token-art species and custom actions remain supported.
 
-**اجرا:** `npm install` و بعد `npm run dev`. خروجی `npm run build` یک فایل HTML تکی است.
+Profiles show **Character art** for every body, including a rendered 24×24 resting pose for procedural species. **Character animations** lists genuine hand-drawn cycles, **Adapted actions** explains when a body cycle is reused with effects/props/movement, and **Extra moves** lists referenced custom actions separately. Procedural bodies retain their **Standard actions**. The lightning marker means featured, not necessarily a unique signature.
 
-**دمو آنلاین:** با هر push روی `main`، نسخه‌ی دمو خودکار روی GitHub Pages به‌روز می‌شود.
+Roster previews choose available body animations rather than unsupported personality poses. Run reuses Walk at a brisker cadence; Love/Wave/Dance use Happy, and work/thinking moves use animated Idle with their original props and effects. Explicit hand-painted action frames take precedence. The 50 hand-drawn characters have differentiated personality presets and stats based on their biographies. A one-time save migration updates former factory defaults and the three previously static cycles, preserving edited fields, palettes, imported bodies, and user-modified animation frames.
 
-**شخصی‌سازی بدون کد:** از تب‌های Customize و Action Lab. **با کد:** همه چیز داده است؛ کافیست به `DEFAULT_PETS` یا `BUILTIN_ACTIONS` یک مورد اضافه کنید تا دکمه‌ها، گالری و هوش خودکار آن را بشناسند. میزان اثر هر اکشن روی نیازها در `src/pets/needs.ts` تنظیم می‌شود.
+Validation:
 
-**ساخت کاراکتر بیشتر با ایجنت:** فایل `docs/AGENT_GUIDE.md` همه‌ی قواعد (ساختار JSON، توکن‌های رنگ، شبکه‌ی ۲۴×۲۴ برای پیکسل‌آرت گونه‌های جدید، اکشن‌ها و یک قالب پرامپت) را دارد. لینک خام آن را همراه لینک باندل `https://legionir.github.io/pixel-pet/lib/pixel-pet.umd.js` به ایجنت بدهید؛ خروجی ایجنت یک پک JSON است که در تب Code / Export (یا Playground) ایمپورت می‌شود.
+```bash
+npm run typecheck
+npm test             # builds the library, validates catalog data and renders all pet/action frames
+npm run build:all
+npm run build:types
+```
+
+## Gravity and DOM platforms
+
+The independent **Playground** page (`#/playground`) contains **Try it: drag the pet onto the page**,
+with adjustable gravity, mouse/touch flick-to-throw, wall/platform rebound, jumping,
+walking and ordinary DIVs as solid objects or one-way platforms. Center support prevents
+pets balancing on transparent sprite corners. All resting bodies share a contact baseline
+and world-facing direction respects each species’ source art.
+Use the same framework-free `createEnvironment(container, options)` API to attach
+an existing renderer; it supplies `addPet`, surface discovery, landing events,
+pause/resume and cleanup. Pet handles provide `walk`, `jump`, `moveTo`, `impulse`
+and `getState`. `createPhysicsWorld` exposes the deterministic non-DOM layer.
+
+Try the [standalone HTML example](examples/environment.html) (serve the repository over HTTP).
+See [Environment integration](docs/ENVIRONMENTS.md) for a complete ready-to-use
+example, React/DOM ownership rules, units, lifecycle, and physics limitations.
+
+The separate **API** page (`#/api`) renders the [complete public API reference](docs/API.md),
+including every public method, configuration option, event, lifecycle rule, and examples.

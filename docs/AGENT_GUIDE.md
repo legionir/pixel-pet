@@ -31,6 +31,7 @@ Return **one JSON object** (no comments, no trailing commas):
 }
 ```
 
+- Use English for all names, titles, biographies, traits, dialogue, species labels and action descriptions.
 - A pet may use a **built-in species** or one defined in the same pack.
 - Ids are lowercase `a-z 0-9 _ -`. Do not reuse built-in ids unless you mean to override that pet.
 - Built-in pet ids: `mochi byte pip bloop dot tora biscuit clover bamboo momo peep`.
@@ -78,6 +79,8 @@ Recolor any of them with `palette` and decorate with `pixelEdits` — that is of
 | `face` | bool, default `true` | eyes, mouth and blush are drawn automatically; set `false` if you draw the face yourself |
 | `eyeC0`, `eyeY` | numbers, default 8 and 11 | left eye occupies columns `eyeC0..eyeC0+1`, rows `eyeY..eyeY+2`; the right eye mirrors at `23-x`. Blush sits 2 px left/below. Mouth is always around row 14, columns 9–14 |
 | `defaultMouth` | `smile cat open o sad flat yum` | |
+| `nativeFacing` | 1 or -1, default right/front | Direction of unmirrored art: use -1 for left-facing bodies. World-facing renderers mirror as needed. |
+| `groundRow` | optional integer -4…23 | Resting contact row; otherwise measured from the fitted resting body. Display aligns standing feet without changing source artwork. |
 | `floating` | bool | hovers and bobs like `bloop` |
 
 **Grid & layout rules**
@@ -132,6 +135,31 @@ Any other character in `art` is rejected by the validator.
 }
 ```
 
+### 4.5 Hand-drawn animated bodies
+
+For fully authored bodies, a custom species can additionally define:
+
+```ts
+pixelArt: {
+  palette: { X: '#202030', B: '#80c8a0' },
+  paletteSlots: { B: 'body' }, // optional: body | belly | accent | cheek
+  animations: {
+    idle: { fps: 3, loop: true, frames: [rowsA, rowsB] },
+    walk: { fps: 6, loop: true, frames: [rowsC, rowsD] },
+  },
+}
+```
+
+Each `rowsA` etc. is 1–24 strings of at most 24 characters, in local coordinates (row 0 = y 0). Dot or space means transparent; every other character must exist in `pixelArt.palette` as a six-digit hex colour. Each animation has 1–64 frames, `fps` from 1–16 and a boolean `loop`. **Idle is required**; it is the animated fallback when no semantically matching body cycle exists. Keep an ordinary engine-token `art` silhouette too, and set `face: false`, `limbs: 'none'`, `autoOutline: false` for complete hand-drawn creatures.
+
+Names in `animations` are action IDs. Use a built-in action ID or include a corresponding custom action in the pack so it can be selected. Optional `paletteSlots` makes individual source tokens respond to the pet's editable palette; initialize those pet palette slots to the same hex colours to preserve the original appearance. Other colours remain exact.
+
+The app, library players, SVG/canvas renderers and exporters select the appropriate frames and timing automatically. Low-level integrations should call `resolveSpeciesAction(speciesId, action)` before iterating frames or scheduling playback. Action Lab remixes store each complete body as `FrameSpec.sprite = { rows, palette, paletteSlots? }`; accessories, permanent paint, shifts, props and final frame overrides still work. Automatic pose/face controls only affect procedural bodies, not facial pixels already drawn into an authored frame.
+
+`getSpeciesAnimationIds(species)` lists authored action IDs. `getSpeciesPreviewAction(species, preferred)` selects a real authored preview (procedural bodies keep their original preference). `getSpeciesActionInfo(species, action)` reports `authored`, `adapted`, `procedural` or `custom`; resolved actions carry optional `animationSource: { kind, actionId }` metadata. IDs and movement speed always remain those of the selected action, not its body fallback. Native animation timing is unchanged. Adapted Run uses Walk at 1.5× fps (capped at 16); other adaptations use a gentle cadence, bounded at 8 fps. The body and effect phases cycle together, capped at 64 frames.
+
+Standard adaptations: Run → Walk; Love/Wave/Dance/Jump → Happy; Sad → Sleep; work/thinking/eating → Idle (unless that action has its own authored frames). Props, emotes, offsets and pixel overrides stay active. Explicit `FrameSpec.sprite` frames are never replaced, so remixes remain portable. Profile labels distinguish authored cycles, adaptations and extra custom moves; a 24×24 resting-body preview is available for every species.
+
 ## 5. Actions (`customActions[]`)
 
 | Field | Type | Notes |
@@ -142,7 +170,7 @@ Any other character in `art` is rejected by the validator.
 | `description` | string | |
 | `fps` | 1–16 | frames per second |
 | `moveSpeed` | 0–36 | 0 = stays put; ~8 = stroll; ~30 = zoomies |
-| `frames` | Frame[] | 1–12 frames, played in a loop |
+| `frames` | Frame[] | Up to 64 frames accepted by imports/playback (the builder normally adds up to 12); `loop` defaults to true |
 
 **Frame fields** (all optional):
 
@@ -157,6 +185,7 @@ Any other character in `art` is rejected by the validator.
 | `mouth` | `smile cat open o sad flat yum` (omit for the species default) |
 | `prop` | `none laptop hammer coffee onigiri book gamepad flower ball` |
 | `emote` | `none hearts tear zzz note spark sparkle code steam question` |
+| `sprite` | optional complete hand-drawn body (`{ rows, palette, paletteSlots? }`), before accessories and paint |
 | `overrides` | `{ "x,y": token-or-hex }` per-frame pixel paint (sparks, sweat drops…) |
 
 Built-in action ids you can reference in `onPetAction`, `onFeedAction` and `actionQuotes`: `idle walk run happy love sad working typing sleep eat dance wave play think grumpy`.
@@ -192,6 +221,8 @@ import * as PixelPet from 'https://legionir.github.io/pixel-pet/lib/pixel-pet.js
 | `renderToCanvas(ctx, pet, action, frame, {x, y, scale, facing})` | draw on a canvas |
 | `spriteSheetDataURL(pet, action, scale)` | PNG strip of all frames |
 | `mount(el, {pet, action, size})` | animated player |
+| `createEnvironment(container, options)` | gravity, scoped DIV platforms, drag, landing events and cleanup; see [environment guide](ENVIRONMENTS.md) |
+| `createPhysicsWorld(options)` | deterministic non-DOM physics for canvas and other hosts |
 | `renderPetMatrix(...)` | raw token matrix (27 rows × 24 cols, y −4…22) for inspection |
 
 **Self-check for agents:** in Node you can bundle/import `lib/pixel-pet.js`, call `loadPack(pack)` and make sure `errors` is empty, then print `renderPetMatrix(species, 'none', undefined, getAction('idle').frames[0], 0, 0)` as ASCII to eyeball the sprite before handing it over.
@@ -208,3 +239,5 @@ import * as PixelPet from 'https://legionir.github.io/pixel-pet/lib/pixel-pet.js
 ## 8. Prompt template
 
 > Using the PixelPet agent guide (https://raw.githubusercontent.com/legionir/pixel-pet/main/docs/AGENT_GUIDE.md), create a pack with **N** new characters: _[describe them]_. Use built-in species where they fit; otherwise design a custom species as 24-column pixel art following §4. Give each pet a palette, stats, personality, quotes and `actionQuotes`, plus one signature custom action. Return only the JSON pack.
+
+Complete runtime methods, physics settings and per-method examples are on the separate [API reference](API.md) page (app: `#/api`). The physical Playground is at `#/playground`.

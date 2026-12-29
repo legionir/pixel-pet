@@ -1,22 +1,21 @@
 import { useState } from 'react';
+import { MakeItYours } from './MakeItYours';
 import { BookOpen, Check, Copy, ExternalLink, ShieldCheck, Sparkles, Terminal } from 'lucide-react';
 import { BUILTIN_ACTIONS as ENGINE_ACTIONS } from '../pets/actions';
-import { SPECIES_META } from '../pets/sprites';
+import { SPECIES_META, BUILTIN_SPECIES } from '../pets/sprites';
 import { playSfx } from '../utils/sound';
 
-const PROMPT_FA = `با استفاده از راهنمای پیکسل‌پت (https://raw.githubusercontent.com/legionir/pixel-pet/main/docs/AGENT_GUIDE.md)، یک پک با N شخصیت جدید بساز: [توضیحشان بده]. هرجا گونه‌ی آماده جور نبود، گونه‌ی جدید را با پیکسل‌آرت ۲۴ ستونی طبق بخش ۴ طراحی کن. به هر شخصیت پالت رنگ، آمار، شخصیت، جمله‌ها و actionQuotes بده، به‌علاوه یک اکشن امضای اختصاصی. لازم نیست گونه‌ها واقعی باشند. فقط JSON پک را برگردان.`;
-
-const PROMPT_EN = `Using the PixelPet agent guide (https://raw.githubusercontent.com/legionir/pixel-pet/main/docs/AGENT_GUIDE.md), create a pack with N new characters: [describe them]. Use built-in species where they fit; otherwise design a custom species as 24-column pixel art following §4. Give each pet a palette, stats, personality, quotes and actionQuotes, plus one signature custom action. Species do not have to be real. Return only the JSON pack.`;
+const PROMPT_EN = `Using the PixelPet agent guide (https://raw.githubusercontent.com/legionir/pixel-pet/main/docs/AGENT_GUIDE.md), create a pack with N new characters: [describe them]. Use built-in species where they fit; otherwise design a custom species as 24-column pixel art following §4. Give each pet a palette, stats, personality, quotes and actionQuotes, plus one signature custom action. Species do not have to be real. Use English for every name, title, description, trait and speech line. Return only the JSON pack.`;
 
 const LINKS: { label: string; href: string }[] = [
   { label: 'Agent guide (raw)', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/docs/AGENT_GUIDE.md' },
+  { label: 'Complete API reference and examples', href: '#/api' },
+  { label: 'Standalone environment demo', href: 'https://legionir.github.io/pixel-pet/examples/environment.html' },
   { label: 'Playground', href: 'https://legionir.github.io/pixel-pet/examples/playground.html' },
   { label: 'Bundle — <script> (global PixelPet)', href: 'https://legionir.github.io/pixel-pet/lib/pixel-pet.umd.js' },
   { label: 'Bundle — ES module', href: 'https://legionir.github.io/pixel-pet/lib/pixel-pet.js' },
   { label: 'CDN mirror (jsDelivr)', href: 'https://cdn.jsdelivr.net/gh/legionir/pixel-pet@main/lib/pixel-pet.umd.js' },
   { label: 'Frog example pack', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/examples/frog-pack.json' },
-  { label: 'Ten new pets pack (agent)', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/examples/ten-new-pets-pack.json' },
-  { label: 'From-zips pack (60 pets)', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/examples/from-zips-pack.json' },
 ];
 
 const CHECKLIST = [
@@ -48,16 +47,16 @@ const TOKENS: [string, string, string][] = [
 ];
 
 export function Guide() {
-  const [copied, setCopied] = useState<'fa' | 'en' | null>(null);
+  const [copied, setCopied] = useState(false);
 
-  const copy = async (text: string, which: 'fa' | 'en') => {
+  const copy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
       playSfx('click');
-      setCopied(which);
-      window.setTimeout(() => setCopied(null), 1600);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
     } catch {
-      setCopied(null);
+      setCopied(false);
     }
   };
 
@@ -75,6 +74,18 @@ export function Guide() {
         </p>
       </div>
 
+      <section className="pixel-card p-5">
+        <h3 className="font-pixel text-xl font-bold">Embed pets in a physical world</h3>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+          Try gravity, solid DIVs, flick-to-throw, dragging and jumping on the separate Playground page.
+          Use <code>createEnvironment(container)</code> and <code>addPet(element, options)</code> in any framework.
+          Pet handles provide <code>walk</code>, <code>jump</code>, <code>moveTo</code> and <code>impulse</code>;
+          landing events identify the supporting element. Call <code>destroy()</code> when leaving the page.
+          For canvas or other hosts, use the independent <code>createPhysicsWorld</code> API.
+          Choose solid collisions or one-way top edges; see the complete API page for setup, every method, examples and limits.
+        </p>
+      </section>
+
       {/* Prompt template */}
       <section className="pixel-card overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink bg-butter px-4 py-3">
@@ -82,18 +93,12 @@ export function Guide() {
             <Terminal size={20} /> Prompt template (§8)
           </h3>
           <div className="flex gap-2">
-            <button type="button" onClick={() => copy(PROMPT_FA, 'fa')} className="pixel-btn px-3 py-1.5 text-xs font-bold bg-card">
-              {copied === 'fa' ? <Check size={14} /> : <Copy size={14} />} Copy فارسی
-            </button>
-            <button type="button" onClick={() => copy(PROMPT_EN, 'en')} className="pixel-btn px-3 py-1.5 text-xs font-bold bg-card">
-              {copied === 'en' ? <Check size={14} /> : <Copy size={14} />} Copy English
+            <button type="button" onClick={() => copy(PROMPT_EN)} className="pixel-btn px-3 py-1.5 text-xs font-bold bg-card">
+              {copied ? <Check size={14} /> : <Copy size={14} />} Copy English
             </button>
           </div>
         </div>
         <div className="p-4 space-y-3">
-          <pre dir="rtl" className="whitespace-pre-wrap rounded-xl border-2 border-dashed border-ink/25 bg-paper px-4 py-3 text-[13px] font-semibold leading-7 text-ink/85 text-right">
-            {PROMPT_FA}
-          </pre>
           <pre dir="ltr" className="whitespace-pre-wrap rounded-xl border-2 border-dashed border-ink/25 bg-paper px-4 py-3 text-left font-mono text-[12px] leading-6 text-ink/75">
             {PROMPT_EN}
           </pre>
@@ -144,7 +149,7 @@ export function Guide() {
           <h3 className="font-pixel text-xl font-bold mb-3">Built-in species (§4.1)</h3>
           <div className="flex flex-wrap gap-1.5">
             {Object.entries(SPECIES_META)
-              .filter(([id]) => !id.startsWith('z'))
+              .filter(([id]) => BUILTIN_SPECIES.includes(id))
               .map(([id, meta]) => (
                 <span key={id} className="rounded-full border border-ink/40 bg-white px-2.5 py-1 text-[11px] font-bold" title={meta.label}>
                   <span className="font-mono">{id}</span> · {meta.label}
@@ -152,8 +157,7 @@ export function Guide() {
               ))}
           </div>
           <p className="text-xs text-ink-soft mt-3">
-            Plus the custom species from imported packs (frog, dragon, fox, the 60 zip-pack species with{' '}
-            <span className="font-mono">z1-</span>/<span className="font-mono">z2-</span>/<span className="font-mono">z3-</span>/<span className="font-mono">z4-</span>/<span className="font-mono">z5-</span>/<span className="font-mono">z6-</span> badges…)
+            Custom bodies are also available throughout the gallery, Studio and Habitat.
           </p>
         </section>
 
@@ -173,9 +177,11 @@ export function Guide() {
         </section>
       </div>
 
-      {/* Links + zip packs note */}
+      <MakeItYours />
+
+      {/* Documentation links */}
       <section className="pixel-card p-5">
-        <h3 className="font-pixel text-xl font-bold mb-3">Links &amp; bundled packs</h3>
+        <h3 className="font-pixel text-xl font-bold mb-3">Documentation &amp; examples</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {LINKS.map((l) => (
             <a
@@ -191,9 +197,8 @@ export function Guide() {
           ))}
         </div>
         <p className="text-xs text-ink-soft mt-4 leading-relaxed">
-          The 60 characters from the six uploaded zip packs ship with the app (badged <b>ZIP 1–6</b> in the
-          Pets page) — they start outside the room, and the room picker under the Habitat stage (or the house button on each pet card) moves a pet into or out of
-          the Habitat. That choice is remembered between visits.
+          Use the room picker under the Habitat stage, or the house button on a pet card, to invite a
+          companion into the room or move them out. Your choices are remembered between visits.
         </p>
       </section>
     </div>
