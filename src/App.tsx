@@ -405,6 +405,9 @@ export default function App() {
               command={habitatCommand}
             />
             <div className="mt-6">
+              <PetDragDemo pets={pets} roomIds={habitatIdSet} allActions={allActions} />
+            </div>
+            <div className="mt-6">
               <RoomPicker
                 pets={pets}
                 allActions={allActions}
@@ -422,9 +425,6 @@ export default function App() {
                   scrollToWorkspace();
                 }}
               />
-            </div>
-            <div className="mt-6">
-              <PetDragDemo pets={pets} roomIds={habitatIdSet} allActions={allActions} />
             </div>
           </>
         )}

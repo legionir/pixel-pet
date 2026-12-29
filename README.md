@@ -139,3 +139,16 @@ npm test             # builds the library, validates catalog data and renders al
 npm run build:all
 npm run build:types
 ```
+
+## Gravity and DOM platforms
+
+The Habitat tab includes **Try it: drag the pet onto the page**, with gravity,
+mouse/touch dragging, jumping, walking and ordinary DIVs as one-way platforms.
+Use the same framework-free `createEnvironment(container, options)` API to attach
+an existing renderer; it supplies `addPet`, surface discovery, landing events,
+pause/resume and cleanup. Pet handles provide `walk`, `jump`, `moveTo`, `impulse`
+and `getState`. `createPhysicsWorld` exposes the deterministic non-DOM layer.
+
+Try the [standalone HTML example](examples/environment.html) (serve the repository over HTTP).
+See [Environment integration](docs/ENVIRONMENTS.md) for a complete ready-to-use
+example, React/DOM ownership rules, units, lifecycle, and physics limitations.

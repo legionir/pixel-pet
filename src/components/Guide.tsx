@@ -9,6 +9,8 @@ const PROMPT_EN = `Using the PixelPet agent guide (https://raw.githubusercontent
 
 const LINKS: { label: string; href: string }[] = [
   { label: 'Agent guide (raw)', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/docs/AGENT_GUIDE.md' },
+  { label: 'Gravity & DOM platforms — integration guide', href: 'https://legionir.github.io/pixel-pet/docs/ENVIRONMENTS.md' },
+  { label: 'Standalone environment demo', href: 'https://legionir.github.io/pixel-pet/examples/environment.html' },
   { label: 'Playground', href: 'https://legionir.github.io/pixel-pet/examples/playground.html' },
   { label: 'Bundle — <script> (global PixelPet)', href: 'https://legionir.github.io/pixel-pet/lib/pixel-pet.umd.js' },
   { label: 'Bundle — ES module', href: 'https://legionir.github.io/pixel-pet/lib/pixel-pet.js' },
@@ -71,6 +73,18 @@ export function Guide() {
           pets join the Habitat &amp; Pets pages for good.
         </p>
       </div>
+
+      <section className="pixel-card p-5">
+        <h3 className="font-pixel text-xl font-bold">Embed pets in a physical world</h3>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+          Try gravity, DIV platforms, dragging and jumping in the Habitat playground.
+          Use <code>createEnvironment(container)</code> and <code>addPet(element, options)</code> in any framework.
+          Pet handles provide <code>walk</code>, <code>jump</code>, <code>moveTo</code> and <code>impulse</code>;
+          landing events identify the supporting element. Call <code>destroy()</code> when leaving the page.
+          For canvas or other hosts, use the independent <code>createPhysicsWorld</code> API.
+          Platforms are one-way top edges, not solid walls; see the integration guide below for setup and limits.
+        </p>
+      </section>
 
       {/* Prompt template */}
       <section className="pixel-card overflow-hidden">

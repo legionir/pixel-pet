@@ -162,10 +162,11 @@ export function Habitat({
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
+    setStageW(el.clientWidth);
     const ro = new ResizeObserver(() => setStageW(el.clientWidth));
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [pets.length > 0]);
   const crowd = pets.length > 6 ? 0.82 : 1;
   const petSize = Math.round((stageW < 480 ? (pets.length > 6 ? 76 : 72) : stageW < 760 ? 92 : 116) * crowd);
   const k = petSize / 116;
@@ -463,6 +464,7 @@ export function Habitat({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
+      if (e.defaultPrevented || t?.closest?.('#pet-playground')) return;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
       const key = e.key.toLowerCase();
       const dir = key === 'arrowleft' || key === 'a' ? -1 : key === 'arrowright' || key === 'd' ? 1 : 0;
@@ -608,6 +610,7 @@ export function Habitat({
             return (
               <div
                 key={s.id}
+                data-habitat-pet={s.id}
                 onClick={(e) => {
                   e.stopPropagation();
                   boopPet(spec.id);
@@ -617,10 +620,26 @@ export function Habitat({
                   left: `${s.x}%`,
                   bottom: laneBottom(s.lane),
                   transform: 'translateX(-50%)',
-                  zIndex: 10 + s.lane * 4,
+                  zIndex: s.bubble ? 120 + s.lane : 10 + s.lane * 4,
                   transition: 'left 120ms linear, bottom 200ms ease',
                 }}
               >
+                {/* One moving anchor for pet, tail and speech: never separate timelines. */}
+                {s.bubble && (() => {
+                  const width = Math.min(220, Math.max(80, stageW - 16));
+                  const center = stageW * s.x / 100;
+                  const offset = Math.max(width / 2 + 8 - center, Math.min(0, stageW - 8 - width / 2 - center));
+                  return (
+                    <div data-pet-speech={s.id} className="pointer-events-none absolute bottom-full left-1/2 mb-2" style={{ width, transform: 'translateX(-50%)' }}>
+                      <div style={{ position: 'relative', left: offset, transition: 'left 120ms linear' }}>
+                        <div className="animate-pop rounded-xl border-2 border-ink bg-[#FFFDF8] px-3 py-1 text-center font-pixel text-sm font-bold text-ink shadow-[3px_3px_0_#2A2433] break-words">
+                          {s.bubble}
+                        </div>
+                      </div>
+                      <span data-speech-tail className="absolute left-1/2 -bottom-[5px] h-3 w-3 -translate-x-1/2 rotate-45 border-r-2 border-b-2 border-ink bg-[#FFFDF8]" />
+                    </div>
+                  );
+                })()}
                 {/* Selection ring on floor */}
                 {selected && (
                   <div
@@ -662,30 +681,6 @@ export function Habitat({
               </svg>
             </div>
           )}
-
-          {/* Speech bubbles overlay */}
-          <div className="pointer-events-none absolute inset-0 z-[120]">
-            {simPets.map((s) => {
-              if (!s.bubble) return null;
-              const clampedX = Math.min(82, Math.max(18, s.x));
-              return (
-                <div
-                  key={s.id}
-                  className="absolute animate-pop"
-                  style={{
-                    left: `${clampedX}%`,
-                    bottom: laneBottom(s.lane) + Math.round(petSize * 1.16),
-                    transform: 'translateX(-50%)',
-                  }}
-                >
-                  <div className="relative whitespace-nowrap rounded-xl border-2 border-ink bg-[#FFFDF8] px-3 py-1 font-pixel text-sm font-bold text-ink shadow-[3px_3px_0_#2A2433]">
-                    {s.bubble}
-                    <span className="absolute left-1/2 -bottom-[7px] h-3 w-3 -translate-x-1/2 rotate-45 border-r-2 border-b-2 border-ink bg-[#FFFDF8]" />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
 
           {/* Floating heart / text effects */}
           <div className="pointer-events-none absolute inset-0 z-[130]">

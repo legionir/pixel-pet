@@ -219,6 +219,8 @@ import * as PixelPet from 'https://legionir.github.io/pixel-pet/lib/pixel-pet.js
 | `renderToCanvas(ctx, pet, action, frame, {x, y, scale, facing})` | draw on a canvas |
 | `spriteSheetDataURL(pet, action, scale)` | PNG strip of all frames |
 | `mount(el, {pet, action, size})` | animated player |
+| `createEnvironment(container, options)` | gravity, scoped DIV platforms, drag, landing events and cleanup; see [environment guide](ENVIRONMENTS.md) |
+| `createPhysicsWorld(options)` | deterministic non-DOM physics for canvas and other hosts |
 | `renderPetMatrix(...)` | raw token matrix (27 rows × 24 cols, y −4…22) for inspection |
 
 **Self-check for agents:** in Node you can bundle/import `lib/pixel-pet.js`, call `loadPack(pack)` and make sure `errors` is empty, then print `renderPetMatrix(species, 'none', undefined, getAction('idle').frames[0], 0, 0)` as ASCII to eyeball the sprite before handing it over.

@@ -436,3 +436,9 @@ export function definePixelPetElement(tagName = 'pixel-pet'): boolean {
 
 // Auto-register in browsers (script-tag / bundler side effect); harmless elsewhere.
 definePixelPetElement();
+
+// Reusable, framework-free environment and deterministic physics APIs.
+export { createEnvironment } from '../environment/dom';
+export type { EnvironmentOptions, EnvironmentEvent, EnvironmentPetOptions, EnvironmentPet, PetEnvironment } from '../environment/dom';
+export { createPhysicsWorld, WORLD_FLOOR } from '../environment/physics';
+export type { Rect, PhysicsSurface, PhysicsBody, PhysicsOptions, PhysicsEvent, BodyPatch, PhysicsWorld } from '../environment/physics';

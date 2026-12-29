@@ -309,6 +309,14 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
       await click(button('Habitat'));
       assert.doesNotMatch(container.textContent, /ZIP [1-6]|uploaded zip/i);
       assert.ok(container.textContent.includes('All characters'));
+      const playground = container.querySelector('#pet-playground');
+      assert.ok(playground, 'drag demo remains available even in an empty room');
+      assert.equal(playground.querySelectorAll('[data-pet-zone]').length, 5);
+      const roomHeading = [...container.querySelectorAll('h2, h3')].find((el) => el.textContent.includes('All characters'));
+      assert.ok(playground.compareDocumentPosition(roomHeading) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING,
+        'physics playground is promoted above the long room picker');
+      assert.ok(playground.querySelector('[data-pet-drag][tabindex="0"]'));
+      assert.match(playground.textContent, /createEnvironment/);
       await click(button('Pets'));
     });
     await act(async () => root.unmount());
@@ -357,6 +365,25 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
     assert.equal(saved().scene, 'meadow');
     assert.equal(saved().bond.mochi, 42);
     assert.deepEqual(JSON.parse(localStorage.getItem('bitbuddy-habitat-ids-v1')), ['mochi', 'my-friend']);
+
+    await t.test('Habitat speech and pet share one motion anchor, independent of pop animation', async () => {
+      await click(button('Habitat'));
+      const speech = container.querySelector('[data-pet-speech="mochi"]');
+      assert.ok(speech, 'first pet speaks on room entry');
+      const anchor = speech.closest('[data-habitat-pet]');
+      assert.equal(anchor.dataset.habitatPet, 'mochi');
+      assert.ok(anchor.querySelector('svg[aria-label="My Mochi"]'));
+      assert.match(anchor.style.transition, /left 120ms linear/);
+      assert.equal(speech.classList.contains('animate-pop'), false, 'pop cannot override the positioning transform');
+      assert.ok(speech.querySelector('.animate-pop'));
+      assert.ok(speech.querySelector('[data-speech-tail]'));
+      const keyErrors = [];
+      const onError = (event) => keyErrors.push(event.message);
+      dom.window.addEventListener('error', onError);
+      await act(async () => dom.window.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'ArrowRight' })));
+      dom.window.removeEventListener('error', onError);
+      assert.deepEqual(keyErrors, [], 'keyboard shortcuts tolerate non-element event targets');
+    });
 
     await click(button('Pets'));
     assert.match(container.textContent, /238 pets/);
