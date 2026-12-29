@@ -1,0 +1,5873 @@
+{
+  "app": "bitbuddy",
+  "version": 2,
+  "species": [
+    {
+      "id": "bobacup",
+      "label": "Boba Cup",
+      "art": [
+        "........................",
+        "..............AA........",
+        "..............AA........",
+        "..............WW........",
+        "..............AA........",
+        "........LLLLLLLL........",
+        "......LLLLLLLLLLLL......",
+        ".....LLLLLLLLLLLLLL.....",
+        "....GGGGGGGGGGGGGGGG....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BHBBBBBBBBBBHB.....",
+        ".....BHBBBBBBBBBBHB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "......BSBBSBBSBBSB......",
+        "......BBBSBBBBSBBB......",
+        "......BSBBBSSBBBSB......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "..............AA........",
+        "..............AA........",
+        "..............WW........",
+        "..............AA........",
+        "..............WW........",
+        "........LLLLLLLL........",
+        "......LLLLLLLLLLLL......",
+        ".....LLLLLLLLLLLLLL.....",
+        "....GGGGGGGGGGGGGGGG....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BHBBBBBBBBBBHB.....",
+        ".....BHBBBBBBBBBBHB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "......BSBBSBBSBBSB......",
+        "......BBBSBBBBSBBB......",
+        "......BSBBBSSBBBSB......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "..............AA........",
+        "..............AA........",
+        "..............WW........",
+        "........LLLLLLLL........",
+        "......LLLLLLLLLLLL......",
+        ".....LLLLLLLLLLLLLL.....",
+        "....GGGGGGGGGGGGGGGG....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BHBBBBBBBBBBHB.....",
+        ".....BHBBBBBBBBBBHB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "......BSBBSBBSBBSB......",
+        "......BBBSBBBBSBBB......",
+        "......BSBBBSSBBBSB......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "cactling",
+      "label": "Potted Cactling",
+      "art": [
+        "........................",
+        "........................",
+        "..........AAAA..........",
+        ".........AAAAAA.........",
+        ".........AAYYAA.........",
+        "..........AAAA..........",
+        "........BBBBBBBB........",
+        ".......BDWBBBBWDB.......",
+        "......BBDBBDDBBDBB......",
+        "......BWBBBDDBBBWB......",
+        ".....BDBBBBBBBBBBDB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....WBBBBBBBBBBBBW.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BDBBBBBBBBBBDB.....",
+        ".....BWBBBBBBBBBBWB.....",
+        "....AAAAAAAAAAAAAAAA....",
+        ".....NNNNNNNNNNNNNN.....",
+        ".....NNNNNNNNNNNNNN.....",
+        ".........BBBBBB.........",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "..........AAAA..........",
+        ".........AAAAAA.........",
+        ".........AAYYAA.........",
+        "..........AAAA..........",
+        "........................",
+        "........BBBBBBBB........",
+        ".......BDWBBBBWDB.......",
+        "......BBDBBDDBBDBB......",
+        "......BWBBBDDBBBWB......",
+        ".....BDBBBBBBBBBBDB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....WBBBBBBBBBBBBW.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BDBBBBBBBBBBDB.....",
+        ".....BWBBBBBBBBBBWB.....",
+        "....AAAAAAAAAAAAAAAA....",
+        ".....NNNNNNNNNNNNNN.....",
+        ".....NNNNNNNNNNNNNN.....",
+        ".........BBBBBB.........",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "..........AAAA..........",
+        ".........AAAAAA.........",
+        ".........AAYYAA.........",
+        "........BBBBBBBB........",
+        ".......BDWBBBBWDB.......",
+        "......BBDBBDDBBDBB......",
+        "......BWBBBDDBBBWB......",
+        ".....BDBBBBBBBBBBDB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....WBBBBBBBBBBBBW.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BDBBBBBBBBBBDB.....",
+        ".....BWBBBBBBBBBBWB.....",
+        "....AAAAAAAAAAAAAAAA....",
+        ".....NNNNNNNNNNNNNN.....",
+        ".....NNNNNNNNNNNNNN.....",
+        ".........BBBBBB.........",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "mushling",
+      "label": "Mushling",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        ".......AWWAAAAWWA.......",
+        ".....AAAAAAWWAAAAAA.....",
+        "....AAAAAAWWWWAAAAAA....",
+        "...AAAAAAAWWWWAAAAAAA...",
+        "..AAAWWAAAAWWAAAAWWAAA..",
+        "..AAAWWAAAAAAAAAAWWAAA..",
+        "..AAAAAAAAAAAAAAAAAAAA..",
+        "..ALLLLLLLLLLLLLLLLLLA..",
+        "......BBBBBBBBBBBB......",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBLLLLLLLLBB......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "jellune",
+      "label": "Moon Jelly",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........BBBBBBBB........",
+        "......BHBBBAABBBBB......",
+        ".....BHBBBABBABBBBB.....",
+        "....BBHBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....LBLBLBLLBLBLBL.....",
+        ".....AA.L.AAAA.L.AA.....",
+        ".....AA.L.AAAA.L.AA.....",
+        ".....AA.L.AAAA.L.AA.....",
+        "........L......L........",
+        "........L......L........",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........BBBBBBBB........",
+        "......BHBBBAABBBBB......",
+        ".....BHBBBABBABBBBB.....",
+        "....BBHBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....LBLBLBLLBLBLBL.....",
+        ".....AA.L.AAAA.L.AA.....",
+        ".....AA.L.AAAA.L.AA.....",
+        ".....AA.L.AAAA.L.AA.....",
+        ".....AA.L.AAAA.L.AA.....",
+        "........L......L........",
+        "........L......L........"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........BBBBBBBB........",
+        "......BHBBBAABBBBB......",
+        ".....BHBBBABBABBBBB.....",
+        "....BBHBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....LBLBLBLLBLBLBL.....",
+        ".....AA.L.AAAA.L.AA.....",
+        ".....AA.L.AAAA.L.AA.....",
+        "........L......L........",
+        "........L......L........",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 10,
+      "defaultMouth": "smile",
+      "limbs": "none",
+      "floating": true
+    },
+    {
+      "id": "dumpli",
+      "label": "Steamed Dumpling",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        ".........BBBBBB.........",
+        "..........BBBB..........",
+        "..........DBBD..........",
+        ".........DBDDBD.........",
+        ".......BDBBDDBBDB.......",
+        ".......DBBBBBBBBD.......",
+        "......BBBBBBBBBBBB......",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBLLLLLLBBBBB....",
+        ".....BBLLLLLLLLLLBB.....",
+        ".......BLLLLLLLLB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "starlet",
+      "label": "Wish Star",
+      "art": [
+        "........................",
+        "........................",
+        "...........BB...........",
+        "..........BBBB..........",
+        "..........BHHB..........",
+        ".........BBBBBB.........",
+        ".........BHBBHB.........",
+        "........BBBBBBBB........",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        ".BBHHBBBBBBBBBBBBBBBBBB.",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBLLLLBBBBBB....",
+        "...BBBBBBLLLLLLBBBBBB...",
+        "...BBBBBBBLLLLBBBBBBB...",
+        "...BBBBBB......BBBBBB...",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "legs"
+    },
+    {
+      "id": "moonbun",
+      "label": "Sleepy Moon",
+      "art": [
+        "........................",
+        "...........AAAAAA.......",
+        "..........AAAAAAAAA.....",
+        ".........AAAAYAAAAAA....",
+        "........AAYAAAAAAAAAA...",
+        ".......AAAAAAAAYA..AA...",
+        ".......AAAAAYAAAA..AA...",
+        "......LLLLLLLLLLLL.WWW..",
+        "......LLLLLLLLLLLL.WWW..",
+        "......BBBBBBBBBBBB......",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BDBBBBBBBBBBBBDB....",
+        "....BDBBBBBBBBBBBBDB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBDBBBBBBBBDDB.....",
+        "......BBBBBBBBBBDB......",
+        ".......BBBBBBBBBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "...........AAAAAA.......",
+        "..........AAAAAAAAA.....",
+        ".........AAAAYAAAAAA....",
+        "........AAYAAAAAAAAAA...",
+        ".......AAAAAAAAYA..AA...",
+        ".......AAAAAYAAAA..WWW..",
+        "......LLLLLLLLLLLL.WWW..",
+        "......LLLLLLLLLLLL......",
+        "......BBBBBBBBBBBB......",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BDBBBBBBBBBBBBDB....",
+        "....BDBBBBBBBBBBBBDB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBDBBBBBBBBDDB.....",
+        "......BBBBBBBBBBDB......",
+        ".......BBBBBBBBBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "...........AAAAAA.......",
+        "..........AAAAAAAAA.....",
+        ".........AAAAYAAAAAA....",
+        "........AAYAAAAAAAAAA...",
+        ".......AAAAAAAAYA..AA...",
+        ".......AAAAAYAAAA..AA...",
+        "......LLLLLLLLLLLL.AA...",
+        "......LLLLLLLLLLLL.WWW..",
+        "......BBBBBBBBBBBB.WWW..",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BDBBBBBBBBBBBBDB....",
+        "....BDBBBBBBBBBBBBDB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBDBBBBBBBBDDB.....",
+        "......BBBBBBBBBBDB......",
+        ".......BBBBBBBBBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "dragonette",
+      "label": "Pocket Dragon",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "......Y..........Y......",
+        "......YY........YY......",
+        ".......YB..AA..BY.......",
+        ".......BB..AA..BB.......",
+        "..........AAAA..........",
+        ".AA......BBAABB......AA.",
+        ".AAA..BBBBBBBBBBBB..AAA.",
+        ".AAAABBBBBBBBBBBBBBAAAA.",
+        "..AAABBBBBBBBBBBBBBAAA..",
+        "...ABBBBBBBBBBBBBBBBA...",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB.A..",
+        ".....BBBBBLLLLBBBBB..AA.",
+        ".....BBBLLLLLLLLBBBBBB..",
+        "......BBLYYYYYYLBB.BBB..",
+        ".......BLLLLLLLLB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        "........................",
+        "......Y..........Y......",
+        "......YY........YY......",
+        ".......YB......BY.......",
+        ".......BB..AA..BB.......",
+        "...........AA...........",
+        ".AA.......AAAA.......AA.",
+        ".AAA.....BBAABB.....AAA.",
+        ".AAAA.BBBBBBBBBBBB.AAAA.",
+        "..AAABBBBBBBBBBBBBBAAA..",
+        "...AABBBBBBBBBBBBBBAA...",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB.A..",
+        ".....BBBBBLLLLBBBBB..AA.",
+        ".....BBBLLLLLLLLBBBBBB..",
+        "......BBLYYYYYYLBB.BBB..",
+        ".......BLLLLLLLLB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "......Y..........Y......",
+        "......YY...AA...YY......",
+        ".......YB..AA..BY.......",
+        ".......BB.AAAA.BB.......",
+        ".........BBAABB.........",
+        ".AA...BBBBBBBBBBBB...AA.",
+        ".AAA.BBBBBBBBBBBBBB.AAA.",
+        ".AAAABBBBBBBBBBBBBBAAAA.",
+        "..AABBBBBBBBBBBBBBBBAA..",
+        "...ABBBBBBBBBBBBBBBBA...",
+        "....BBBBBBBBBBBBBBBB.A..",
+        ".....BBBBBLLLLBBBBB..AA.",
+        ".....BBBLLLLLLLLBBBBBB..",
+        "......BBLYYYYYYLBB.BBB..",
+        ".......BLLLLLLLLB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "axolu",
+      "label": "Star Axolotl",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "...A................A...",
+        "...AA..............AA...",
+        "....AA............AA....",
+        ".AA..A.BBDBBBBDBB.A..AA.",
+        "..AAA.BBBBBDDBBBBB.AAA..",
+        "....ABBBBBBBBBBBBBBA....",
+        ".AAABBBBBBBBBBBBBBBBAAA.",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBLLLLLLLLBB......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "...A................A...",
+        "...AA..............AA...",
+        "....AA............AA....",
+        ".AA..................AA.",
+        "..AAAA.BBDBBBBDBB.AAAA..",
+        "......BBBBBDDBBBBB......",
+        ".AAAABBBBBBBBBBBBBBAAAA.",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBLLLLLLLLBB......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "...A................A...",
+        "...AA..............AA...",
+        "....AA.BBDBBBBDBB.AA....",
+        ".AA...BBBBBDDBBBBB...AA.",
+        "..AAABBBBBBBBBBBBBBAAA..",
+        "....BBBBBBBBBBBBBBBB....",
+        ".AAABBBBBBBBBBBBBBBBAAA.",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBLLLLLLLLBB......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 7,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "snailo",
+      "label": "Galaxy Snail",
+      "art": [
+        "........................",
+        "........................",
+        ".........AAAAAA.........",
+        "........AAAAAAAA........",
+        ".......AALLLLLLAA.......",
+        "......AALLLAALLLAA......",
+        ".BB...AALLAAAALLAA...BB.",
+        ".BB...AALAALLAALAA...BB.",
+        "..B...AALLAAAALLAA...B..",
+        "..B...AALLLLLLLLAA...B..",
+        "..B...AAALLLLLLAAA...B..",
+        "..B...BBBBBBBBBBBB...B..",
+        "..B.BBBBBBBBBBBBBBBB.B..",
+        "..B.BBBBBBBBBBBBBBBB.B..",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "..BBBBBLLLLLLLLLLBBBBB..",
+        "..BBBBBLLLLLLLLLLBBBBB..",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        ".........AAAAAA.........",
+        "........AAAAAAAA........",
+        ".......AALLLLLLAA.......",
+        ".BB...AALLLAALLLAA...BB.",
+        ".BB...AALLAAAALLAA...BB.",
+        "..B...AALAALLAALAA...B..",
+        "..B...AALLAAAALLAA...B..",
+        "..B...AALLLLLLLLAA...B..",
+        "..B...AAALLLLLLAAA...B..",
+        "..B...BBBBBBBBBBBB...B..",
+        "..B.BBBBBBBBBBBBBBBB.B..",
+        "..B.BBBBBBBBBBBBBBBB.B..",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "..BBBBBLLLLLLLLLLBBBBB..",
+        "..BBBBBLLLLLLLLLLBBBBB..",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        ".........AAAAAA.........",
+        "........AAAAAAAA........",
+        ".......AALLLLLLAA.......",
+        "......AALLLAALLLAA......",
+        "......AALLAAAALLAA......",
+        ".BB...AALAALLAALAA...BB.",
+        ".BB...AALLAAAALLAA...BB.",
+        "..B...AALLLLLLLLAA...B..",
+        "..B...AAALLLLLLAAA...B..",
+        "..B...BBBBBBBBBBBB...B..",
+        "..B.BBBBBBBBBBBBBBBB.B..",
+        "..B.BBBBBBBBBBBBBBBB.B..",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "..BBBBBLLLLLLLLLLBBBBB..",
+        "..BBBBBLLLLLLLLLLBBBBB..",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 7,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "none"
+    },
+    {
+      "id": "octopom",
+      "label": "Pom Octopus",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "..........BBBB..........",
+        ".......BBBBBBBBBB.......",
+        "......BHBBBBBBABBB......",
+        ".....BHBBBBBBBBBABB.....",
+        "....BBHBBBBBBBBABBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        ".BBBBB.BBB.BB.BBB.BBBBB.",
+        ".BBABA.BBB.BB.BBB.ABABB.",
+        ".......BBB.AA.BBB.......",
+        ".......ABA....ABA.......",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        "........................",
+        "..........BBBB..........",
+        ".......BBBBBBBBBB.......",
+        "......BHBBBBBBABBB......",
+        ".....BHBBBBBBBBBABB.....",
+        "....BBHBBBBBBBBABBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".BBBBBBBBBBBBBBBBBBBBBB.",
+        ".BBBBB.BBB.BB.BBB.BBBBB.",
+        ".BBABA.BBB.BB.BBB.ABABB.",
+        ".......BBB.AA.BBB.......",
+        ".......ABA....ABA.......",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "..........BBBB..........",
+        ".......BBBBBBBBBB.......",
+        "......BHBBBBBBABBB......",
+        ".....BHBBBBBBBBBABB.....",
+        "....BBHBBBBBBBBABBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        "..BBBB.BBB.BB.BBB.BBBB..",
+        ".BBABA.BBB.BB.BBB.ABABB.",
+        ".......BBB.AA.BBB.......",
+        ".......ABA....ABA.......",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 10,
+      "defaultMouth": "smile",
+      "limbs": "none"
+    },
+    {
+      "id": "ufoni",
+      "label": "Saucer Buddy",
+      "art": [
+        "........................",
+        ".......AA......AA.......",
+        ".......AA......AA.......",
+        "........g......g........",
+        "........gBBBBBBg........",
+        ".......BBBBBBBBBB.......",
+        "......BHBBBBBBBBBB......",
+        ".....BHBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "...GGGGGGGGGGGGGGGGGG...",
+        "..AAAAAAAAAAAAAAAAAAAA..",
+        ".AAAYAWAYAWAAWAYAWAYAAA.",
+        "..AAAAAAAAAAAAAAAAAAAA..",
+        "....AAAAAAAAAAAAAAAA....",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        ".......AA......AA.......",
+        ".......AA......AA.......",
+        "........g......g........",
+        "........g......g........",
+        "........gBBBBBBg........",
+        ".......BBBBBBBBBB.......",
+        "......BHBBBBBBBBBB......",
+        ".....BHBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "...GGGGGGGGGGGGGGGGGG...",
+        "..AAAAAAAAAAAAAAAAAAAA..",
+        ".AAAYAWAYAWAAWAYAWAYAAA.",
+        "..AAAAAAAAAAAAAAAAAAAA..",
+        "....AAAAAAAAAAAAAAAA....",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        ".......AA......AA.......",
+        ".......AA......AA.......",
+        "........gBBBBBBg........",
+        ".......BBBBBBBBBB.......",
+        "......BHBBBBBBBBBB......",
+        ".....BHBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "...GGGGGGGGGGGGGGGGGG...",
+        "..AAAAAAAAAAAAAAAAAAAA..",
+        ".AAAYAWAYAWAAWAYAWAYAAA.",
+        "..AAAAAAAAAAAAAAAAAAAA..",
+        "....AAAAAAAAAAAAAAAA....",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 10,
+      "defaultMouth": "smile",
+      "limbs": "none",
+      "floating": true
+    },
+    {
+      "id": "puddi",
+      "label": "Caramel Pudding",
+      "art": [
+        "..............F.........",
+        ".............F..........",
+        "...........RR...........",
+        "..........RWRR..........",
+        "..........RRRR..........",
+        "...........RR...........",
+        ".......AAAAAAAAAA.......",
+        "......AAAAAAAAAAAA......",
+        "......AAAAAAAAAAAA......",
+        ".....AABAABAABAABAA.....",
+        ".....ABBABBBBBBABBA.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBLLLLLLLLLLBBBB...",
+        "...BBBBBLLLLLLLLBBBBB...",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "..............F.........",
+        "...........RRF..........",
+        "..........RRRR..........",
+        "..........RWRR..........",
+        "...........RR...........",
+        "........................",
+        ".......AAAAAAAAAA.......",
+        "......AAAAAAAAAAAA......",
+        "......AAAAAAAAAAAA......",
+        ".....AABAABAABAABAA.....",
+        ".....ABBABBBBBBABBA.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBLLLLLLLLLLBBBB...",
+        "...BBBBBLLLLLLLLBBBBB...",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "avocuddle",
+      "label": "Avocuddle",
+      "art": [
+        "..............FF........",
+        ".............FFF........",
+        "............NFF.........",
+        "........................",
+        "........BBBBBBBB........",
+        ".......BBBBLLBBBB.......",
+        ".......BBLLLLLLBB.......",
+        "......BBLLLLLLLLBB......",
+        "......BBLLLLLLLLBB......",
+        "......BBLLLLLLLLBB......",
+        "......BBLLLLLLLLBB......",
+        ".....BLLLLLLLLLLLLB.....",
+        "....BBLLLLLLLLLLLLBB....",
+        "....BBLLLLLLLLLLLLBB....",
+        "....BBLLLLLLLLLLLLBB....",
+        "....BBLLLLLLLLLLLLBB....",
+        "....BBLLLLLLLLLLLLBB....",
+        ".....BBLLLyNNNLLLBB.....",
+        "......BBLNNNNNNLBB......",
+        ".......BBBNNNNBBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "lanternix",
+      "label": "Wish Lantern",
+      "art": [
+        "........................",
+        "..........yyyy..........",
+        "..........y..y..........",
+        "........AAAAAAAA........",
+        "........AAAAAAAA........",
+        "........BBBBBBBB........",
+        "......BBDBBLLBBDBB......",
+        ".....BBBDBLLLLBDBBB.....",
+        "....BDBBBBLLLLBBBBDB....",
+        "....BDBBBBBBBBBBBBDB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....DBBBBBBBBBBBBBBD....",
+        "....DBBBBBBBBBBBBBBD....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....DBBBBBBBBBBBBD.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".......BBBBBBBBBB.......",
+        "........AAAAAAAA........",
+        "...........YY...........",
+        "...........YY...........",
+        "...........YY...........",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "..........yyyy..........",
+        "..........y..y..........",
+        "........AAAAAAAA........",
+        "........AAAAAAAA........",
+        "........BBBBBBBB........",
+        "......BBDBBLLBBDBB......",
+        ".....BBBDBLLLLBDBBB.....",
+        "....BDBBBBLLLLBBBBDB....",
+        "....BDBBBBBBBBBBBBDB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....DBBBBBBBBBBBBBBD....",
+        "....DBBBBBBBBBBBBBBD....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....DBBBBBBBBBBBBD.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".......BBBBBBBBBB.......",
+        "........AAAAAAAA........",
+        "...........YY...........",
+        "...........YY...........",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms",
+      "floating": true
+    },
+    {
+      "id": "acornut",
+      "label": "Acornling",
+      "art": [
+        "........................",
+        "..............FFF.......",
+        "...........NNFFF........",
+        "...........NN...........",
+        "...........NN...........",
+        "......AAAAAAAAAAAA......",
+        "....AANAAANAAANAAAAA....",
+        "...AANAAANAAANAAANAAA...",
+        "...ANAAANAAANAAANAAAN...",
+        "...NAAANAAANAAANAAANA...",
+        "...AAAAAAAAAAAAAAAAAA...",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBLLLLLLLLBB......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "..............FFF.......",
+        ".............FFF........",
+        "...........NN...........",
+        "...........NN...........",
+        "...........NN...........",
+        "......AAAAAAAAAAAA......",
+        "....AANAAANAAANAAAAA....",
+        "...AANAAANAAANAAANAAA...",
+        "...ANAAANAAANAAANAAAN...",
+        "...NAAANAAANAAANAAANA...",
+        "...AAAAAAAAAAAAAAAAAA...",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBLLLLLLLLBB......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "...........NN.FFF.......",
+        "...........NNFFF........",
+        "...........NN...........",
+        "......AAAAAAAAAAAA......",
+        "....AANAAANAAANAAAAA....",
+        "...AANAAANAAANAAANAAA...",
+        "...ANAAANAAANAAANAAAN...",
+        "...NAAANAAANAAANAAANA...",
+        "...AAAAAAAAAAAAAAAAAA...",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBLLLLLLLLBB......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "hedgepuff",
+      "label": "Hedgepuff",
+      "art": [
+        "........................",
+        "........................",
+        "...........AA...........",
+        "........A..AA..A........",
+        ".....A..AA.AA.AA..A.....",
+        ".....AA.AAAAAAAA.AA.....",
+        "......AAALAAAALAAA......",
+        "..AA.ALAAAAAAAAAALA.AA..",
+        "....AAAAAAAAAAAAAAAA....",
+        "....ABBBAAAAAAAABBBA....",
+        "...ALBCBAABBBBAABCBLA...",
+        ".AAAABBBBBBBBBBBBBBAAAA.",
+        "...AAABBBBBBBBBBBBAAA...",
+        "...LABBBBBBBBBBBBBBAL...",
+        "...AABBBBBBBBBBBBBBAA...",
+        ".AA.ABBBBBBBBBBBBBBA.AA.",
+        "....ABBBBBBBBBBBBBBA....",
+        ".....ABBBLLLLLLBBBA.....",
+        "......BBLLLLLLLLBB......",
+        "........BLLLLLLB........",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "...........AA...........",
+        "........A......A........",
+        ".....A.....AA.....A.....",
+        "........AA.AA.AA........",
+        ".....AA.AAAAAAAA.AA.....",
+        "..A...AAALAAAALAAA...A..",
+        "...A.ALAAAAAAAAAALA.A...",
+        "....ABBBAAAAAAAABBBA....",
+        "....ABCBAAAAAAAABCBA....",
+        "...ALBBBAABBBBAABBBLA...",
+        ".AAAABBBBBBBBBBBBBBAAAA.",
+        "...AAABBBBBBBBBBBBAAA...",
+        "...LABBBBBBBBBBBBBBAL...",
+        "...AABBBBBBBBBBBBBBAA...",
+        ".AA.ABBBBBBBBBBBBBBA.AA.",
+        "....ABBBBBBBBBBBBBBA....",
+        ".....ABBBLLLLLLBBBA.....",
+        "......BBLLLLLLLLBB......",
+        "........BLLLLLLB........",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "...........AA...........",
+        "........AA.AA.AA........",
+        ".....AA.AAAAAAAA.AA.....",
+        "......AAALAAAALAAA......",
+        "...A.ALAAAAAAAAAALA.A...",
+        "..A.AAAAAAAAAAAAAAAA.A..",
+        "....AAAAAAAAAAAAAAAA....",
+        "...ALBBBAABBBBAABBBLA...",
+        ".AAAABCBBBBBBBBBBCBAAAA.",
+        "...AAABBBBBBBBBBBBAAA...",
+        "...LABBBBBBBBBBBBBBAL...",
+        "...AABBBBBBBBBBBBBBAA...",
+        ".AA.ABBBBBBBBBBBBBBA.AA.",
+        "....ABBBBBBBBBBBBBBA....",
+        ".....ABBBLLLLLLBBBA.....",
+        "......BBLLLLLLLLBB......",
+        "........BLLLLLLB........",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "owlet",
+      "label": "Dusk Owlet",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "....A..............A....",
+        "....BA............AB....",
+        "....BBBB........BBBB....",
+        "....BBBB........BBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBLLLBBBBLLLBB.....",
+        ".....BLLLLLBBLLLLLB.....",
+        "....BLLLLLLLLLLLLLLB....",
+        "....BLLLLLLyyLLLLLLB....",
+        "....BBLLLLLyyLLLLLBB....",
+        "....BBBLLLBBBBLLLBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBABABAABABABB.....",
+        "......BBABABBABABB......",
+        ".......BBABBBBABB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        "........................",
+        "....A..............A....",
+        "....BA............AB....",
+        "....BBBB........BBBB....",
+        "....BBBB........BBBB....",
+        ".....BBB........BBB.....",
+        ".......BBBBBBBBBB.......",
+        ".....BBLLLBBBBLLLBB.....",
+        ".....BLLLLLBBLLLLLB.....",
+        "....BLLLLLLLLLLLLLLB....",
+        "....BLLLLLLyyLLLLLLB....",
+        "....BBLLLLLyyLLLLLBB....",
+        "....BBBLLLBBBBLLLBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBABABAABABABB.....",
+        "......BBABABBABABB......",
+        ".......BBABBBBABB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "....A..............A....",
+        "....BA............AB....",
+        "....BBBB........BBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBLLLBBBBLLLBB.....",
+        ".....BLLLLLBBLLLLLB.....",
+        "....BLLLLLLLLLLLLLLB....",
+        "....BLLLLLLyyLLLLLLB....",
+        "....BBLLLLLyyLLLLLBB....",
+        "....BBBLLLBBBBLLLBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBABABAABABABB.....",
+        "......BBABABBABABB......",
+        ".......BBABBBBABB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 10,
+      "defaultMouth": "o",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "unipuff",
+      "label": "Puffy Unicorn",
+      "art": [
+        "........................",
+        "...........YY...........",
+        "...........YY...........",
+        "...........YY...........",
+        "..........YYYY..........",
+        ".....BB...yYYy...BB.....",
+        ".....BAB..YYYY..BAB.....",
+        ".....BABB.YyyY.BBAB.....",
+        "......BAAAAPPP.BBB......",
+        "......AAAPPTTBB.........",
+        "......AAPTBBBBBBBB......",
+        ".....BAPBBBBBBBBBBB.....",
+        "....PPBBBBBBBBBBBBB.....",
+        "....PBBBBBBBBBBBBBBBA...",
+        "....PBBBBBBBBBBBBBBBAA..",
+        "....BBBBBBBBBBBBBBBBAA..",
+        ".....BBBBBBBBBBBBBBAAA..",
+        ".....BBBBLLLLLLBBBBAAA..",
+        "......BBLLLLLLLLBB.AA...",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "...........YY...........",
+        "...........YY...........",
+        "...........YY...........",
+        ".....BB...YYYY...BB.....",
+        ".....BAB..yYYy..BAB.....",
+        ".....BABB.YYYY.BBAB.....",
+        "......BBB.YyyY.BBB......",
+        ".......AAAAPPP..........",
+        "......AAAPPTTBB.........",
+        "......AAPTBBBBBBBB......",
+        ".....BAPBBBBBBBBBBB.....",
+        "....PPBBBBBBBBBBBBB.....",
+        "....PBBBBBBBBBBBBBBBA...",
+        "....PBBBBBBBBBBBBBBBAA..",
+        "....BBBBBBBBBBBBBBBBAA..",
+        ".....BBBBBBBBBBBBBBAAA..",
+        ".....BBBBLLLLLLBBBBAAA..",
+        "......BBLLLLLLLLBB.AA...",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "...........YY...........",
+        "...........YY...........",
+        "...........YY...........",
+        "..........YYYY..........",
+        "..........yYYy..........",
+        ".....BB...YYYY...BB.....",
+        ".....BAB..YyyY..BAB.....",
+        ".....BAAAAAPPP.BBAB.....",
+        "......AAAPPTTBBBBB......",
+        "......AAPTBBBBBBBB......",
+        ".....BAPBBBBBBBBBBB.....",
+        "....PPBBBBBBBBBBBBB.....",
+        "....PBBBBBBBBBBBBBBBA...",
+        "....PBBBBBBBBBBBBBBBAA..",
+        "....BBBBBBBBBBBBBBBBAA..",
+        ".....BBBBBBBBBBBBBBAAA..",
+        ".....BBBBLLLLLLBBBBAAA..",
+        "......BBLLLLLLLLBB.AA...",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "volcanito",
+      "label": "Baby Volcano",
+      "art": [
+        "...............Y........",
+        ".......A................",
+        "........................",
+        "..........YAAY..........",
+        ".........YYYYYY.........",
+        "........AAAAAAAA........",
+        "........AAAAAAAA........",
+        ".......ABAABBAABA.......",
+        ".......ABBABBABBA.......",
+        "......BBBBABBABBBB......",
+        "......BBBBBBBBBBBB......",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BDBBBBBBBBBBBBDB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BDBDBBBBBBBBBBDBDB...",
+        "...BBDBBBLLLLLLBBBDBB...",
+        "...BBBBBBBLLLLBBBBBBB...",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        ".......A.......Y........",
+        "........................",
+        "..........YAAY..........",
+        ".........YYYYYY.........",
+        "........................",
+        "........AAAAAAAA........",
+        "........AAAAAAAA........",
+        ".......ABAABBAABA.......",
+        ".......ABBABBABBA.......",
+        "......BBBBABBABBBB......",
+        "......BBBBBBBBBBBB......",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BDBBBBBBBBBBBBDB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BDBDBBBBBBBBBBDBDB...",
+        "...BBDBBBLLLLLLBBBDBB...",
+        "...BBBBBBBLLLLBBBBBBB...",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "...............Y........",
+        "........................",
+        ".......A................",
+        "........................",
+        "..........YAAY..........",
+        "........AYYYYYYA........",
+        "........AAAAAAAA........",
+        ".......ABAABBAABA.......",
+        ".......ABBABBABBA.......",
+        "......BBBBABBABBBB......",
+        "......BBBBBBBBBBBB......",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BDBBBBBBBBBBBBDB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BDBDBBBBBBBBBBDBDB...",
+        "...BBDBBBLLLLLLBBBDBB...",
+        "...BBBBBBBLLLLBBBBBBB...",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "pineapplet",
+      "label": "Pineapplet",
+      "art": [
+        "........................",
+        ".......F...FF...F.......",
+        ".......FF.FFFF.FF.......",
+        "........FFFFFFFF........",
+        "......FF.FFFFFF.FF......",
+        ".......FFFFFFFFFF.......",
+        "........FFFFFFFF........",
+        "........ABBAABBA........",
+        "......BABBABBABBAB......",
+        ".....BABBABBBBABBAB.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....BBABBABBABBABB.....",
+        "......ABBABBBBABBA......",
+        ".......BABBAABBAB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        ".......F...FF...F.......",
+        ".......FF.FFFF.FF.......",
+        "........FFFFFFFF........",
+        "......FF.FFFFFF.FF......",
+        ".......FFFFFFFFFF.......",
+        "........FFFFFFFF........",
+        "........................",
+        "........ABBAABBA........",
+        "......BABBABBABBAB......",
+        ".....BABBABBBBABBAB.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....BBABBABBABBABB.....",
+        "......ABBABBBBABBA......",
+        ".......BABBAABBAB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        ".......F...FF...F.......",
+        ".......FF.FFFF.FF.......",
+        "........FFFFFFFF........",
+        "......FF.FFFFFF.FF......",
+        ".......FFFFFFFFFF.......",
+        "........ABBAABBA........",
+        "......BABBABBABBAB......",
+        ".....BABBABBBBABBAB.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....BBABBABBABBABB.....",
+        "......ABBABBBBABBA......",
+        ".......BABBAABBAB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "sproutling",
+      "label": "Sproutling",
+      "art": [
+        "........................",
+        "........................",
+        ".....FFF........FFF.....",
+        "....FFFFFF....FFFFFF....",
+        "....FAFFFFF..FFFFFAF....",
+        ".....FFFFFFFFFFFFFF.....",
+        ".......FF..FF..FF.......",
+        "...........FF...........",
+        "...........FF...........",
+        ".........BBBBBB.........",
+        ".......DBBBBBBBBD.......",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BDBBBBBBBBBBDB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBLLLLLLLLBB......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        ".....FFF........FFF.....",
+        "....FFFFFF....FFFFFF....",
+        "....FAFFFFF..FFFFFAF....",
+        ".....FFFFFF..FFFFFF.....",
+        ".......FF..FF..FF.......",
+        "...........FF...........",
+        "...........FF...........",
+        "...........FF...........",
+        ".........BBBBBB.........",
+        ".......DBBBBBBBBD.......",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BDBBBBBBBBBBDB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBLLLLLLLLBB......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        ".....FFF........FFF.....",
+        "....FFFFFF....FFFFFF....",
+        "....FAFFFFFFFFFFFFAF....",
+        ".....FFFFFFFFFFFFFF.....",
+        ".......FF..FF..FF.......",
+        "...........FF...........",
+        ".........BBBBBB.........",
+        ".......DBBBBBBBBD.......",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BDBBBBBBBBBBDB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBLLLLLLLLBB......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "toastie",
+      "label": "Buttered Toast",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "......AAAAAAAAAAAA......",
+        "....AABBBYYYYYBBBBAA....",
+        "...AABBBBYWYYYYBBBBAA...",
+        "...ABBBBBYYYYYYBBBBBA...",
+        "...ABBBBBBYYYYBBBBBBA...",
+        "....ABBBBBBYBBBBBBBA....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....ABDBBBBBBBBDBA.....",
+        ".....ABBBDBBBBDBBBA.....",
+        ".....AAAAAAAAAAAAAA.....",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "teapotty",
+      "label": "Tiny Teapot",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "..........AAAA..........",
+        "..........AAAA..........",
+        "........................",
+        ".......AAAAAAAAAA.......",
+        ".BB....AAAAAAAAAA.......",
+        ".BBB..BLLLLLLLLLLBAAAA..",
+        "..BBBBBBBBBBBBBBBBBAAAA.",
+        "..BBBBBBBBBBBBBBBBB..AA.",
+        "...BBBBBBBBBBBBBBBB..AA.",
+        "....BBBBBBBBBBBBBBB..AA.",
+        ".....BBBBBBBBBBBBBBAAAA.",
+        ".....BBBBBBBBBBBBBBAAA..",
+        ".....BBBBBALLABBBBB.....",
+        "......BBBAYLLYABBB......",
+        ".......BBBALLABBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "..........AAAA..........",
+        "..........AAAA..........",
+        "..........AAAA..........",
+        ".......AAAAAAAAAA.......",
+        ".......AAAAAAAAAA.......",
+        ".BB.....BAAAAAAB........",
+        ".BBB..BLLLLLLLLLLBAAAA..",
+        "..BBBBBBBBBBBBBBBBBAAAA.",
+        "..BBBBBBBBBBBBBBBBB..AA.",
+        "...BBBBBBBBBBBBBBBB..AA.",
+        "....BBBBBBBBBBBBBBB..AA.",
+        ".....BBBBBBBBBBBBBBAAAA.",
+        ".....BBBBBBBBBBBBBBAAA..",
+        ".....BBBBBALLABBBBB.....",
+        "......BBBAYLLYABBB......",
+        ".......BBBALLABBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "legs"
+    },
+    {
+      "id": "mothling",
+      "label": "Velvet Moth",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "......NN........NN......",
+        ".......N.N....N.N.......",
+        "......N.N......N.N......",
+        "...AAAA.N......N.AAAA...",
+        "..AAAAAA.N....N.AAAAAA..",
+        "..AAYAAAA.BBBB.AAAAYAA..",
+        "..AYYYAABBBBBBBBAAYYYA..",
+        ".AAYSYABBBBBBBBBBAYSYA..",
+        "..AAYABBBBBBBBBBBBAYAA..",
+        "..AAAABBBBBBBBBBBBAAAA..",
+        "..AAAABBBBBBBBBBBBAAAA..",
+        "...AAABBBBBBBBBBBBAAA...",
+        "...AAABBBBBBBBBBBBAAA...",
+        "..AAAALBLBLLLLBLBLAAAA..",
+        "..AASALLLLLLLLLLLLASAA..",
+        "...AAAALBLBLLBLBLAAAA...",
+        "....AA..BBBBBBBB..AA....",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        ".......N........N.......",
+        "......N..........N......",
+        ".......N.N....N.N.......",
+        "...AAAN.N......N.NAAA...",
+        "..AAAAAAN......NAAAAAA..",
+        "..AAYAAAAN....NAAAAYAA..",
+        "..AYYYAAA.BBBB.AAAYYYA..",
+        ".AAYSYAABBBBBBBBAAYSYA..",
+        "..AAYAABBBBBBBBBBAAYAA..",
+        "..AAAABBBBBBBBBBBBAAAA..",
+        "..AAAABBBBBBBBBBBBAAAA..",
+        "...AAABBBBBBBBBBBBAAA...",
+        "....AABBBBBBBBBBBBAA....",
+        "...AAABBBBBBBBBBBBAAA...",
+        "..AAAALBLBLLLLBLBLAAAA..",
+        "..AASALLLLLLLLLLLLASAA..",
+        "...AAAALBLBLLBLBLAAAA...",
+        "....AA..BBBBBBBB..AA....",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "......N..........N......",
+        ".......N.N....N.N.......",
+        "......N.N......N.N......",
+        "........N......N........",
+        "...AAAA..N....N..AAAA...",
+        "..AAAAAA..BBBB..AAAAAA..",
+        "..AAYAAABBBBBBBBAAAYAA..",
+        "..AYYYABBBBBBBBBBAYYYA..",
+        ".AAYSYBBBBBBBBBBBBYSYA..",
+        "..AAYABBBBBBBBBBBBAYAA..",
+        "..AAAABBBBBBBBBBBBAAAA..",
+        "..AAAABBBBBBBBBBBBAAAA..",
+        "...AAABBBBBBBBBBBBAAA...",
+        "..AAAALBLBLLLLBLBLAAAA..",
+        "..AASALLLLLLLLLLLLASAA..",
+        "...AAAALBLBLLBLBLAAAA...",
+        "....AA..BBBBBBBB..AA....",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "legs"
+    },
+    {
+      "id": "foxette",
+      "label": "Ember Fox",
+      "art": [
+        "........................",
+        "........................",
+        "....A..............A....",
+        "....AB............BA....",
+        "....BAB..........BAB....",
+        "....BAAB........BAAB....",
+        "....BAABB......BBAAB....",
+        "....BBABBB....BBBABB....",
+        "....BBBBBB....BBBBBB....",
+        ".........BBBBBB.........",
+        "......BBBBBBBBBBBBLLLL..",
+        ".....BBBBBBBBBBBBBBLLL..",
+        ".....BBBBBBBBBBBBBBLLB..",
+        "....BBBBBBBEEBBBBBBBBBB.",
+        "....BBLLBBBBBBBBLLBBBBB.",
+        "....LLLLLLBBBBLLLLLLBBB.",
+        "....LLLLLLLLLLLLLLLLBB..",
+        "....LLLLLLLLLLLLLLLLBB..",
+        "......LLLLLLLLLLLL.BB...",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "....A..............A....",
+        "....AB............BA....",
+        "....BAB..........BAB....",
+        "....BAAB........BAAB....",
+        "....BAABB......BBAAB....",
+        "....BBABBB....BBBABB....",
+        "....BBBBBB....BBBBBB....",
+        "........................",
+        ".........BBBBBB.........",
+        "......BBBBBBBBBBBBLLLL..",
+        ".....BBBBBBBBBBBBBBLLL..",
+        ".....BBBBBBBBBBBBBBLLB..",
+        "....BBBBBBBEEBBBBBBBBBB.",
+        "....BBLLBBBBBBBBLLBBBBB.",
+        "....LLLLLLBBBBLLLLLLBBB.",
+        "....LLLLLLLLLLLLLLLLBB..",
+        "....LLLLLLLLLLLLLLLLBB..",
+        "......LLLLLLLLLLLL.BB...",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "....A..............A....",
+        "....AB............BA....",
+        "....BAB..........BAB....",
+        "....BAAB........BAAB....",
+        "....BAABB......BBAAB....",
+        "....BBABBB....BBBABB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "......BBBBBBBBBBBBLLLL..",
+        ".....BBBBBBBBBBBBBBLLL..",
+        ".....BBBBBBBBBBBBBBLLB..",
+        "....BBBBBBBEEBBBBBBBBBB.",
+        "....BBLLBBBBBBBBLLBBBBB.",
+        "....LLLLLLBBBBLLLLLLBBB.",
+        "....LLLLLLLLLLLLLLLLBB..",
+        "....LLLLLLLLLLLLLLLLBB..",
+        "......LLLLLLLLLLLL.BB...",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "cat",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "deerling",
+      "label": "Blossom Fawn",
+      "art": [
+        "........A......A........",
+        ".....N..N......N..N.....",
+        "....ANN.N......N.NNA....",
+        "......NNN......NNN......",
+        "........NN....NN........",
+        ".........N....N.........",
+        ".........N....N.........",
+        ".........N....N.........",
+        "..BBB..............BBB..",
+        "..BAAB...BBLLBB...BAAB..",
+        "...BBBLBBLBBBBLBBLBBB...",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....LBBBBBBBBBBBBL.....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......LBLLLLLLLLBL......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........A......A........",
+        ".....N..N......N..N.....",
+        "....ANN.N......N.NNA....",
+        "......NNN......NNN......",
+        "........NN....NN........",
+        ".........N....N.........",
+        ".........N....N.........",
+        "..BBB....N....N....BBB..",
+        "..BAAB............BAAB..",
+        "...BBB...BBLLBB...BBB...",
+        "......LBBLBBBBLBBL......",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....LBBBBBBBBBBBBL.....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......LBLLLLLLLLBL......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........A......A........",
+        ".....N..N......N..N.....",
+        "....ANN.N......N.NNA....",
+        "......NNN......NNN......",
+        "........NN....NN........",
+        ".........N....N.........",
+        ".........N....N.........",
+        ".........N....N.........",
+        "........................",
+        "..BBB....BBLLBB....BBB..",
+        "..BAABLBBLBBBBLBBLBAAB..",
+        "...BBBBBBBBBBBBBBBBBB...",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....LBBBBBBBBBBBBL.....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......LBLLLLLLLLBL......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "strawbit",
+      "label": "Strawbit",
+      "art": [
+        "........................",
+        "........................",
+        "...........FF...........",
+        "...........FF...........",
+        "...........FF...........",
+        ".......FFFFFFFFFF.......",
+        ".....FFFFFFFFFFFFFF.....",
+        "....FFBFFBFFFFBFFBFF....",
+        "....BBBBFBBFFBBFBBBB....",
+        "...BBHYBBBBBBBBBBYBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BYBBBBBBBBBBBBBBYB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....YBBBBBBBBBBBBBBY....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BYBYBBYYBBYBYB.....",
+        ".....BBBBYBBBBYBBBB.....",
+        "......BBBBBBBBBBBB......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        "...........FF...........",
+        "...........FF...........",
+        ".......FFFFFFFFFF.......",
+        ".....FFFFFFFFFFFFFF.....",
+        "....FFBFFBFFFFBFFBFF....",
+        ".....BBBFBBFFBBFBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "...BBHYBBBBBBBBBBYBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BYBBBBBBBBBBBBBBYB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....YBBBBBBBBBBBBBBY....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BYBYBBYYBBYBYB.....",
+        ".....BBBBYBBBBYBBBB.....",
+        "......BBBBBBBBBBBB......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "...........FF...........",
+        "...........FF...........",
+        "...........FF...........",
+        "...........FF...........",
+        "......BFFFFFFFFFFB......",
+        ".....FFFFFFFFFFFFFF.....",
+        "....FFBFFBFFFFBFFBFF....",
+        "...BBHYBFBBFFBBFBYBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BYBBBBBBBBBBBBBBYB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....YBBBBBBBBBBBBBBY....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BYBYBBYYBBYBYB.....",
+        ".....BBBBYBBBBYBBBB.....",
+        "......BBBBBBBBBBBB......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "dropling",
+      "label": "Dew Drop",
+      "art": [
+        "........................",
+        "...........BBB..........",
+        "...........BB...........",
+        "..........BBBB..........",
+        "..........BBBB..........",
+        ".........BWBBBB.........",
+        ".........BBBBBB.........",
+        "........BWBBBBBB........",
+        ".......BWBBBBBBBB.......",
+        "......BWBBBBBBBBBB......",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBLLLLLLBBBBB....",
+        "....BBBLLLLLLLLLLBBB....",
+        ".....BBLLLLLLLLLLBB.....",
+        "......BBBLLLLLLBBB......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "...........BB...........",
+        "...........BB...........",
+        "..........BBBB..........",
+        "..........BBBB..........",
+        ".........BWBBBB.........",
+        ".........BBBBBB.........",
+        "........BWBBBBBB........",
+        ".......BWBBBBBBBB.......",
+        "......BWBBBBBBBBBB......",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBLLLLLLBBBBB....",
+        "....BBBLLLLLLLLLLBBB....",
+        ".....BBLLLLLLLLLLBB.....",
+        "......BBBLLLLLLBBB......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "...........BB.B.........",
+        "...........BB...........",
+        "..........BBBB..........",
+        "..........BBBB..........",
+        ".........BWBBBB.........",
+        ".........BBBBBB.........",
+        "........BWBBBBBB........",
+        ".......BWBBBBBBBB.......",
+        "......BWBBBBBBBBBB......",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBLLLLLLBBBBB....",
+        "....BBBLLLLLLLLLLBBB....",
+        ".....BBLLLLLLLLLLBB.....",
+        "......BBBLLLLLLBBB......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "cupcakey",
+      "label": "Royal Cupcake",
+      "art": [
+        "........................",
+        "..........AAAA..........",
+        ".........AAWAAA.........",
+        "........AAAAAAAA........",
+        "......AALLLLLLLLAA......",
+        ".....AAAAAAAAAAAAAA.....",
+        ".....AAAATAAAAAYAWA.....",
+        "...AAALLLLLLLLLLLLAAA...",
+        "...AAAAAAAAAAAAAAAYAA...",
+        "...AAAYAAAAAATAAAAAAA...",
+        ".....AAAAAAAAAAAAAA.....",
+        ".....ABBBBBBBBBBBBA.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "......BBBBBBBBBBBB......",
+        "......BDBBDBBDBBDB......",
+        "......BDBBDBBDBBDB......",
+        "......BDBBDBBDBBDB......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "tvbit",
+      "label": "Retro Telly",
+      "art": [
+        "........................",
+        "........................",
+        ".......R........R.......",
+        "........g......g........",
+        ".........g....g.........",
+        "..........g..g..........",
+        ".........gggggg.........",
+        "....AAAAAAAAAAAAAAAA....",
+        "...AAABBBBBBBBBBBBAAA...",
+        "...AABBWBBBBBBBBBBBAA...",
+        "...AABWBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AAABBBBBBBBBBBBAAA...",
+        "...AAASSSSAAAAAYARAAA...",
+        "....AAAAAAAAAAAAAAAA....",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        ".......R........R.......",
+        "........g......g........",
+        "........................",
+        ".........g....g.........",
+        "..........g..g..........",
+        ".........gggggg.........",
+        "....AAAAAAAAAAAAAAAA....",
+        "...AAABBBBBBBBBBBBAAA...",
+        "...AABBWBBBBBBBBBBBAA...",
+        "...AABWBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AAABBBBBBBBBBBBAAA...",
+        "...AAASSSSAAAAAYARAAA...",
+        "....AAAAAAAAAAAAAAAA....",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        ".......R........R.......",
+        "........gg....gg........",
+        "..........g..g..........",
+        ".........gggggg.........",
+        "....AAAAAAAAAAAAAAAA....",
+        "...AAABBBBBBBBBBBBAAA...",
+        "...AABBWBBBBBBBBBBBAA...",
+        "...AABWBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AABBBBBBBBBBBBBBAA...",
+        "...AAABBBBBBBBBBBBAAA...",
+        "...AAASSSSAAAAAYARAAA...",
+        "....AAAAAAAAAAAAAAAA....",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "legs"
+    },
+    {
+      "id": "whalet",
+      "label": "Puddle Whale",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        ".........TT..TT.........",
+        "........T..TW..T........",
+        "...........TT...........",
+        "...........WT...........",
+        "...........TT...........",
+        "...........TT....BB..BB.",
+        "...........TT....BBBBBB.",
+        "......BBBBBBBBBBBB.BB...",
+        ".....BBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBLLLLLLLLLLBBB....",
+        ".....BLLGLGLLGLGLLB.....",
+        "......LLLGLLLLGLLL......",
+        "........LLLLLLLL........",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        ".........TT..TT.........",
+        "........T..TT..T........",
+        "...........TW...........",
+        "...........TT...........",
+        "...........WT...........",
+        "...........TT....BB..BB.",
+        "...........TT....BBBBBB.",
+        "...........TT......BB...",
+        "......BBBBBBBBBBBB.BB...",
+        ".....BBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBLLLLLLLLLLBBB....",
+        ".....BLLGLGLLGLGLLB.....",
+        "......LLLGLLLLGLLL......",
+        "........LLLLLLLL........",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        ".........TT.WTT.........",
+        "........T..TT..T........",
+        "...........WT...........",
+        "...........TT...........",
+        "...........TT...........",
+        "...........TT....BB..BB.",
+        "......BBBBBBBBBBBBBBBBB.",
+        ".....BBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBLLLLLLLLLLBBB....",
+        ".....BLLGLGLLGLGLLB.....",
+        "......LLLGLLLLGLLL......",
+        "........LLLLLLLL........",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms"
+    },
+    {
+      "id": "penguish",
+      "label": "Scarfy Penguin",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "..........B..B..........",
+        ".........BBBBBB.........",
+        ".......BBBBBBBBBB.......",
+        "......BBBBBBBBBBBB......",
+        ".....BBLLLLBBLLLLBB.....",
+        ".....BLLLLLLLLLLLLB.....",
+        "....BBLLLLLLLLLLLLBB....",
+        "....BLLLLLLLLLLLLLLB....",
+        "....BBLLLLLyyLLLLLBB....",
+        "....BBLLLLLLLLLLLLBB....",
+        "....BBBLLLLLLLLLLBBB....",
+        ".....BBBLLLLLLLLBBB.....",
+        "....AAAAAAAAAAAAAAAA....",
+        "......BLLLLLLLLAAB......",
+        ".......LLLLLLLLLA.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "..........B..B..........",
+        "........................",
+        ".........BBBBBB.........",
+        ".......BBBBBBBBBB.......",
+        "......BBBBBBBBBBBB......",
+        ".....BBLLLLBBLLLLBB.....",
+        ".....BLLLLLLLLLLLLB.....",
+        "....BBLLLLLLLLLLLLBB....",
+        "....BLLLLLLLLLLLLLLB....",
+        "....BBLLLLLyyLLLLLBB....",
+        "....BBLLLLLLLLLLLLBB....",
+        "....BBBLLLLLLLLLLBBB....",
+        ".....BBBLLLLLLLLBBB.....",
+        "....AAAAAAAAAAAAAAAA....",
+        "......BLLLLLLLLAAB......",
+        ".......LLLLLLLLLA.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        ".........BBBBBB.........",
+        ".......BBBBBBBBBB.......",
+        "......BBBBBBBBBBBB......",
+        ".....BBLLLLBBLLLLBB.....",
+        ".....BLLLLLLLLLLLLB.....",
+        "....BBLLLLLLLLLLLLBB....",
+        "....BLLLLLLLLLLLLLLB....",
+        "....BBLLLLLyyLLLLLBB....",
+        "....BBLLLLLLLLLLLLBB....",
+        "....BBBLLLLLLLLLLBBB....",
+        ".....BBBLLLLLLLLBBB.....",
+        "....AAAAAAAAAAAAAAAA....",
+        "......BLLLLLLLLAAB......",
+        ".......LLLLLLLLLA.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "sheepuff",
+      "label": "Cloud Sheep",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "...........LL...........",
+        ".........LLLLLL.........",
+        "......LLLLGLLLLLLL......",
+        ".....LLGLLLLLLLLGLL.....",
+        ".....LLLLLLLLLLLLLL.....",
+        "....LLLLLLLLLLLLLLLL....",
+        "...LLGLLLLLLLLLLLLLLL...",
+        "..LBBLLLBBLLLLBBLLLBBL..",
+        "..BBALLBBBBBBBBBBLLABB..",
+        "..BBLLBBBBBBBBBBBBLLBB..",
+        "...LLLBBBBBBBBBBBBLLL...",
+        "...LLLBBBBBBBBBBBBLLL...",
+        "..LLGLBBBBBBBBBBBBLGLL..",
+        "..LLLLLBBBBBBBBBBLLLLL..",
+        "..LLLLLLBBBBBBBBLLLLLL..",
+        "...LLLGLLLGLLGLLLGLLL...",
+        "....LLLLLLLLLLLLLLLL....",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        "........................",
+        "...........LL...........",
+        ".........LLLLLL.........",
+        "......LLLLGLLLLLLL......",
+        ".....LLGLLLLLLLLGLL.....",
+        ".....LLLLLLLLLLLLLL.....",
+        "....LLLLLLLLLLLLLLLL....",
+        "...BBGLLLLLLLLLLLLLBB...",
+        "..BBALLLBBLLLLBBLLLABB..",
+        "..BBLLLBBBBBBBBBBLLLBB..",
+        "..LLLLBBBBBBBBBBBBLLLL..",
+        "...LLLBBBBBBBBBBBBLLL...",
+        "...LLLBBBBBBBBBBBBLLL...",
+        "..LLGLBBBBBBBBBBBBLGLL..",
+        "..LLLLLBBBBBBBBBBLLLLL..",
+        "..LLLLLLBBBBBBBBLLLLLL..",
+        "...LLLGLLLGLLGLLLGLLL...",
+        "....LLLLLLLLLLLLLLLL....",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "...........LL...........",
+        ".........LLLLLL.........",
+        "......LLLLGLLLLLLL......",
+        ".....LLGLLLLLLLLGLL.....",
+        ".....LLLLLLLLLLLLLL.....",
+        "....LLLLLLLLLLLLLLLL....",
+        "...LLGLLLLLLLLLLLLLLL...",
+        "..LLLLLLBBLLLLBBLLLLLL..",
+        "..LBBLLBBBBBBBBBBLLBBL..",
+        "..BBALBBBBBBBBBBBBLABB..",
+        "..BBLLBBBBBBBBBBBBLLBB..",
+        "...LLLBBBBBBBBBBBBLLL...",
+        "..LLGLBBBBBBBBBBBBLGLL..",
+        "..LLLLLBBBBBBBBBBLLLLL..",
+        "..LLLLLLBBBBBBBBLLLLLL..",
+        "...LLLGLLLGLLGLLLGLLL...",
+        "....LLLLLLLLLLLLLLLL....",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "dinoko",
+      "label": "Button Dino",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "...........AA...........",
+        "..........AAAA..........",
+        ".......A..AAAA..A.......",
+        "......AAA.AAAA.AAA......",
+        "......AAA......AAA......",
+        "...A..BBBBBBBBBBBB..A...",
+        "...AABABBBBBBBBBBABAA...",
+        ".....ABBBBBBBBBBBBA.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB.A..",
+        "....BBBBBBBBBBBBBBBB.BB.",
+        "....BBBBBBLLLLBBBBBBBBB.",
+        ".....BBBLLLLLLLLBBBBBB..",
+        ".....BBBLLLLLLLLBBBBBB..",
+        ".......BLLLLLLLLB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        "........................",
+        "...........AA...........",
+        "..........AAAA..........",
+        ".......A..AAAA..A.......",
+        "......AAA.AAAA.AAA......",
+        "......AAA......AAA......",
+        "........................",
+        "...A..BBBBBBBBBBBB..A...",
+        "...AABABBBBBBBBBBABAA...",
+        ".....ABBBBBBBBBBBBA.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB.A..",
+        "....BBBBBBBBBBBBBBBB.BB.",
+        "....BBBBBBLLLLBBBBBBBBB.",
+        ".....BBBLLLLLLLLBBBBBB..",
+        ".....BBBLLLLLLLLBBBBBB..",
+        ".......BLLLLLLLLB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "...........AA...........",
+        "..........AAAA..........",
+        ".......A..AAAA..A.......",
+        "......AAA.AAAA.AAA......",
+        "...A..BBBBBBBBBBBB..A...",
+        "...AABABBBBBBBBBBABAA...",
+        ".....ABBBBBBBBBBBBA.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB.A..",
+        "....BBBBBBBBBBBBBBBB.BB.",
+        "....BBBBBBLLLLBBBBBBBBB.",
+        ".....BBBLLLLLLLLBBBBBB..",
+        ".....BBBLLLLLLLLBBBBBB..",
+        ".......BLLLLLLLLB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "crabbit",
+      "label": "Bubble Crab",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        ".A..A..............A..A.",
+        ".AA.A..............A.AA.",
+        ".AAAA..............AAAA.",
+        "..AA................AA..",
+        "..BB................BB..",
+        "...B....DBBBBBBD....B...",
+        "...BB.BBBBDBBDBBBB.BB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        ".BB..BBBLLLLLLLLBBB..BB.",
+        ".BB...BLLLLLLLLLLB...BB.",
+        ".......BLLLLLLLLB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        "........................",
+        ".A..A..............A..A.",
+        ".AA.A..............A.AA.",
+        ".AAAA..............AAAA.",
+        "..AA................AA..",
+        "..BB................BB..",
+        "...B................B...",
+        "........DBBBBBBD........",
+        "...BB.BBBBDBBDBBBB.BB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        ".BB..BBBLLLLLLLLBBB..BB.",
+        ".BB...BLLLLLLLLLLB...BB.",
+        ".......BLLLLLLLLB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        ".A..A..............A..A.",
+        ".AA.A..............A.AA.",
+        ".AAAA..............AAAA.",
+        "..AA................AA..",
+        "..BB....DBBBBBBD....BB..",
+        "...BB.BBBBDBBDBBBB.BB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "...BBBBBBBBBBBBBBBBBB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "..BBBBBBBBBBBBBBBBBBBB..",
+        ".BB..BBBLLLLLLLLBBB..BB.",
+        ".BB...BLLLLLLLLLLB...BB.",
+        ".......BLLLLLLLLB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "legs"
+    },
+    {
+      "id": "conelet",
+      "label": "Gelato Cone",
+      "art": [
+        "........................",
+        "........................",
+        "..........AWAA..........",
+        "..........AAAA..........",
+        "..........AAAA..........",
+        "........BBBAABBB........",
+        "......BBYBBBBBBABB......",
+        ".....BBBBBBTBBBBBBB.....",
+        ".....BABBBBBBBBBYBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBTB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBNBBBBBBBBBBNBB....",
+        "......NNBNNyyNNBNN......",
+        ".......NNNyNNyNNN.......",
+        "........NyNNNNyN........",
+        ".........NNyyNN.........",
+        "..........NNNN..........",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "..........AAAA..........",
+        "..........AWAA..........",
+        "..........AAAA..........",
+        "...........AA...........",
+        "........BBBBBBBB........",
+        "......BBYBBBBBBABB......",
+        ".....BBBBBBTBBBBBBB.....",
+        ".....BABBBBBBBBBYBB.....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBTB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBBBBBBBBB.....",
+        "....BBNBBBBBBBBBBNBB....",
+        "......NNBNNyyNNBNN......",
+        ".......NNNyNNyNNN.......",
+        "........NyNNNNyN........",
+        ".........NNyyNN.........",
+        "..........NNNN..........",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 10,
+      "defaultMouth": "smile",
+      "limbs": "arms"
+    },
+    {
+      "id": "giftling",
+      "label": "Surprise Box",
+      "art": [
+        "........................",
+        "........................",
+        "......AAA......AAA......",
+        ".....AALAA....AALAA.....",
+        ".....AALLAAAAAALLAA.....",
+        "......AAAAALLAAAAA......",
+        "...BBBBBBBAAAABBBBBBB...",
+        "...BBLBBBBAAAABBBBLBB...",
+        "...BBBBBLBAAAABLBBBBB...",
+        "...BDDDDDDAAAADDDDDDB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBLBAAAABLBBBB....",
+        "....BLBBBBAAAABBBBLB....",
+        "....BBBBBBAAAABBBBBB....",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "......AAA......AAA......",
+        ".....AALAA....AALAA.....",
+        ".....AALLAAAAAALLAA.....",
+        "......AAAAAAAAAAAA......",
+        "...........LL...........",
+        "...BBBBBBBAAAABBBBBBB...",
+        "...BBLBBBBAAAABBBBLBB...",
+        "...BBBBBLBAAAABLBBBBB...",
+        "...BDDDDDDAAAADDDDDDB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBLBAAAABLBBBB....",
+        "....BLBBBBAAAABBBBLB....",
+        "....BBBBBBAAAABBBBBB....",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "......AAA......AAA......",
+        ".....AALAA....AALAA.....",
+        ".....AALLAALLAALLAA.....",
+        "...BBBBBBBAAAABBBBBBB...",
+        "...BBLBBBBAAAABBBBLBB...",
+        "...BBBBBLBAAAABLBBBBB...",
+        "...BDDDDDDAAAADDDDDDB...",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBLBAAAABLBBBB....",
+        "....BLBBBBAAAABBBBLB....",
+        "....BBBBBBAAAABBBBBB....",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    },
+    {
+      "id": "beebop",
+      "label": "Bumble Bop",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........SS....SS........",
+        ".........S....S.........",
+        "..........S..S..........",
+        "..........S..S..........",
+        "..WWWW...LLLLLL...WWWW..",
+        "..WWWWWSSLLLLLLSSWWWWW..",
+        ".WTWWWBBBLBLLBLBBBWWWTW.",
+        ".WTWWBBBBBBBBBBBBBBWWTW.",
+        "..WTWBBBBBBBBBBBBBBWTW..",
+        "..WWBBBBBBBBBBBBBBBBWW..",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....SSSSSSSSSSSSSS.....",
+        "......BBBBBBBBBBBB......",
+        "........SSSSSSSS........",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        "........................",
+        "........SS....SS........",
+        "........................",
+        ".........S....S.........",
+        "..........S..S..........",
+        "..WWWW....S..S....WWWW..",
+        "..WWWWW..LLLLLL..WWWWW..",
+        ".WTWWWWSSLLLLLLSSWWWWTW.",
+        ".WTWWWBBBLBLLBLBBBWWWTW.",
+        "..WTWBBBBBBBBBBBBBBWTW..",
+        "..WWWBBBBBBBBBBBBBBWWW..",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....SSSSSSSSSSSSSS.....",
+        "......BBBBBBBBBBBB......",
+        "........SSSSSSSS........",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........SS....SS........",
+        "..........S..S..........",
+        "..........S..S..........",
+        ".........LLLLLL.........",
+        "..WWWW.SSLLLLLLSS.WWWW..",
+        "..WWWWBBBLBLLBLBBBWWWW..",
+        ".WTWWBBBBBBBBBBBBBBWWTW.",
+        ".WTWWBBBBBBBBBBBBBBWWTW.",
+        "..WTBBBBBBBBBBBBBBBBTW..",
+        "..WWBBBBBBBBBBBBBBBBWW..",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....SSSSSSSSSSSSSS.....",
+        "......BBBBBBBBBBBB......",
+        "........SSSSSSSS........",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "legs",
+      "floating": true
+    },
+    {
+      "id": "koalume",
+      "label": "Dream Koala",
+      "art": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "...BBBB..........BBBB...",
+        "..BBAABB...BB...BBAABB..",
+        "..BAAAAB..BBBB..BAAAAB..",
+        "..BAAAAB.BBBBBB.BAAAAB..",
+        "..BBAABBBBBBBBBBBBAABB..",
+        "...BBBBBBBBBBBBBBBBBB...",
+        ".....BBBBBBSSBBBBBB.....",
+        "....BBBBBBBSSBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBLLLLLLLLBB......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artUp": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "...BBBB..........BBBB...",
+        "..BBAABB........BBAABB..",
+        "..BAAAAB...BB...BAAAAB..",
+        "..BAAAAB..BBBB..BAAAAB..",
+        "..BBAABB.BBBBBB.BBAABB..",
+        "...BBBBBBBBBBBBBBBBBB...",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBBBSSBBBBBB.....",
+        "....BBBBBBBSSBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBLLLLLLLLBB......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "artDroop": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "...BBBB....BB....BBBB...",
+        "..BBAABB..BBBB..BBAABB..",
+        "..BAAAAB.BBBBBB.BAAAAB..",
+        "..BAAABBBBBBBBBBBBAAAB..",
+        "..BBABBBBBBBBBBBBBBABB..",
+        "...BBBBBBBBSSBBBBBBBB...",
+        "....BBBBBBBSSBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        "....BBBBBBBBBBBBBBBB....",
+        ".....BBBBBBBBBBBBBB.....",
+        ".....BBBBLLLLLLBBBB.....",
+        "......BBLLLLLLLLBB......",
+        ".......BBLLLLLLBB.......",
+        "........................",
+        "........................",
+        "........................"
+      ],
+      "eyeC0": 8,
+      "eyeY": 11,
+      "defaultMouth": "smile",
+      "limbs": "arms+legs"
+    }
+  ],
+  "pets": [
+    {
+      "id": "boba-lulu",
+      "name": "لولو",
+      "species": "bobacup",
+      "title": "بانوی مرواریدهای چای",
+      "bio": "لیوانی که یک شب در کافه‌ای خیالی بیدار شد و از آن روز قل‌قل می‌خندد. مرواریدهایش را به اسم صدا می‌زند.",
+      "traits": [
+        "شیرین",
+        "پرحرف",
+        "قلقلکی"
+      ],
+      "stats": {
+        "energy": 72,
+        "focus": 40,
+        "chaos": 45,
+        "charm": 94
+      },
+      "palette": {
+        "body": "#E8B98F",
+        "belly": "#FFF7EA",
+        "accent": "#FF7FA5",
+        "cheek": "#FF8E9C"
+      },
+      "accessory": "none",
+      "personalityId": "sweetheart",
+      "quotes": [
+        "قل قل قل!‏",
+        "یخ زیاد لطفاً",
+        "مرواریدم کو؟‏"
+      ],
+      "petQuotes": [
+        "هورت! خوشم اومد",
+        "نی‌ام قلقلک شد!‏"
+      ],
+      "feedQuotes": [
+        "شکر صد درصد!‏",
+        "یه جرعه دیگه"
+      ],
+      "actionQuotes": {
+        "dance": [
+          "تکونم بده تا هم بخورم"
+        ],
+        "sleep": [
+          "خُر... قُل... خُر"
+        ]
+      },
+      "onPetAction": "love",
+      "onFeedAction": "happy"
+    },
+    {
+      "id": "cacto-tighi",
+      "name": "تیغی",
+      "species": "cactling",
+      "title": "بغل‌کن محتاط",
+      "bio": "کاکتوس گلدانی که عاشق بغل است و برای هر بغل دستکش تعارف می‌کند. گل سرش فقط موقع خوشحالی عطر می‌دهد.",
+      "traits": [
+        "مهربان",
+        "محتاط",
+        "صبور"
+      ],
+      "stats": {
+        "energy": 35,
+        "focus": 62,
+        "chaos": 15,
+        "charm": 92
+      },
+      "palette": {
+        "body": "#7CCB86",
+        "belly": "#F3FFE4",
+        "accent": "#FF7FB0",
+        "cheek": "#FF9DB0"
+      },
+      "accessory": "none",
+      "personalityId": "shy",
+      "quotes": [
+        "بغل؟ با دستکش!‏",
+        "سالی یه بار آب کافیه",
+        "آفتاب، رفیق قدیمی"
+      ],
+      "petQuotes": [
+        "آخ نگفتی؟ خدا رو شکر",
+        "گلم باز شد!‏"
+      ],
+      "feedQuotes": [
+        "یه قطره آب! جشنه!‏",
+        "سیر شدم تا بهار"
+      ],
+      "actionQuotes": {
+        "sad": [
+          "تیغ دارم، دل هم دارم"
+        ],
+        "wave": [
+          "از دور سلام!‏"
+        ]
+      },
+      "onPetAction": "love",
+      "onFeedAction": "bouquet"
+    },
+    {
+      "id": "mush-gholi",
+      "name": "قارچ‌قلی",
+      "species": "mushling",
+      "title": "نگهبان جنگل نقطه‌نقطه",
+      "bio": "زیر کلاه خال‌خالی‌اش برای مورچه‌ها چترخانه باز کرده. باران که می‌بارد مهمان دارد.",
+      "traits": [
+        "مهمان‌نواز",
+        "آرام",
+        "خیال‌باف"
+      ],
+      "stats": {
+        "energy": 48,
+        "focus": 50,
+        "chaos": 18,
+        "charm": 95
+      },
+      "palette": {
+        "body": "#FFE9CF",
+        "belly": "#FFFFFF",
+        "accent": "#EF5B5B",
+        "cheek": "#FF9A9A"
+      },
+      "accessory": "none",
+      "personalityId": "sweetheart",
+      "quotes": [
+        "بارون؟ بیا زیر کلاهم",
+        "خال‌هامو شمردی؟‏",
+        "بوی جنگل میاد"
+      ],
+      "petQuotes": [
+        "کلاهم کج شد!‏",
+        "هه‌هه، نرم بود"
+      ],
+      "feedQuotes": [
+        "برگ خیس! به‌به",
+        "مورچه‌ها هم بخورن"
+      ],
+      "actionQuotes": {
+        "think": [
+          "خال هشتمم کجاست؟‏"
+        ],
+        "idle": [
+          "هیس... جنگل خوابه"
+        ]
+      },
+      "onPetAction": "happy",
+      "onFeedAction": "eat"
+    },
+    {
+      "id": "jelly-noora",
+      "name": "نورا",
+      "species": "jellune",
+      "title": "فانوس ته دریا",
+      "bio": "عروس دریایی‌ای که مهتاب جمع می‌کند و شب‌ها به ماهی‌های گم‌شده راه خانه را نشان می‌دهد.",
+      "traits": [
+        "رؤیایی",
+        "لطیف",
+        "درخشان"
+      ],
+      "stats": {
+        "energy": 40,
+        "focus": 58,
+        "chaos": 12,
+        "charm": 96
+      },
+      "palette": {
+        "body": "#B9A7F5",
+        "belly": "#F2ECFF",
+        "accent": "#FF9BD2",
+        "cheek": "#FF8FC0"
+      },
+      "accessory": "none",
+      "personalityId": "shy",
+      "quotes": [
+        "شناورم... شناور...‏",
+        "مهتاب خوشمزه‌ست",
+        "موج آروم، دل آروم"
+      ],
+      "petQuotes": [
+        "یه جرقه زدم!‏",
+        "نیشم خوابه، نترس"
+      ],
+      "feedQuotes": [
+        "پلانکتون ستاره‌ای!‏",
+        "مزه‌ی مهتاب داد"
+      ],
+      "actionQuotes": {
+        "sleep": [
+          "جزر... مد... خُر"
+        ],
+        "love": [
+          "قلبم روشن شد"
+        ]
+      },
+      "onPetAction": "twinkle",
+      "onFeedAction": "happy"
+    },
+    {
+      "id": "dumpli-gerdoo",
+      "name": "گردالو",
+      "species": "dumpli",
+      "title": "بخارپز ابدی",
+      "bio": "از سبد بخارپز بیرون پرید چون فکر می‌کرد دنیا سس بهتری دارد. هنوز گرم است.",
+      "traits": [
+        "گرم",
+        "نرم",
+        "شکمو"
+      ],
+      "stats": {
+        "energy": 28,
+        "focus": 30,
+        "chaos": 20,
+        "charm": 93
+      },
+      "palette": {
+        "body": "#FBEBD3",
+        "belly": "#FFFFFF",
+        "accent": "#F2A65A",
+        "cheek": "#FFAA9B"
+      },
+      "accessory": "none",
+      "personalityId": "sleepy",
+      "quotes": [
+        "هنوز داغم، فوت کن",
+        "سس من کجاست؟‏",
+        "چین‌هام دست‌دوزه"
+      ],
+      "petQuotes": [
+        "له نکن! نرم بکن",
+        "بخارم در اومد"
+      ],
+      "feedQuotes": [
+        "سویا! سویا!‏",
+        "من غذام یا غذا منه؟‏"
+      ],
+      "actionQuotes": {
+        "sleep": [
+          "توی سبد گرمم...‏"
+        ],
+        "run": [
+          "قِل می‌خورم!‏"
+        ]
+      },
+      "onPetAction": "sleep",
+      "onFeedAction": "eat"
+    },
+    {
+      "id": "star-sooso",
+      "name": "سوسو",
+      "species": "starlet",
+      "title": "ستاره‌ی نیمه‌وقت",
+      "bio": "شیفت شبش در آسمان است و روزها آرزوها را بایگانی می‌کند. به آرزوهای کوچک اولویت می‌دهد.",
+      "traits": [
+        "امیدوار",
+        "درخشان",
+        "پرانرژی"
+      ],
+      "stats": {
+        "energy": 88,
+        "focus": 52,
+        "chaos": 40,
+        "charm": 98
+      },
+      "palette": {
+        "body": "#FFD95E",
+        "belly": "#FFF8D6",
+        "accent": "#FF9F43",
+        "cheek": "#FF9B7A"
+      },
+      "accessory": "none",
+      "personalityId": "sweetheart",
+      "quotes": [
+        "آرزو کن! زود باش",
+        "چشمک! چشمک!‏",
+        "نوبتت شد، بگو"
+      ],
+      "petQuotes": [
+        "یه آرزو ثبت شد",
+        "برق زدم؟ برق زدم!‏"
+      ],
+      "feedQuotes": [
+        "غبار ستاره! نوش",
+        "نورم بیشتر شد"
+      ],
+      "actionQuotes": {
+        "happy": [
+          "آرزوت برآورده شد!‏"
+        ],
+        "sleep": [
+          "صبح شد، شب بخیر"
+        ]
+      },
+      "onPetAction": "twinkle",
+      "onFeedAction": "happy"
+    },
+    {
+      "id": "moon-mahtab",
+      "name": "مهتابی",
+      "species": "moonbun",
+      "title": "رئیس اداره‌ی خواب",
+      "bio": "ماه کوچکی با کلاه خواب که لالایی‌ها را مهر می‌زند. خودش همیشه اول از همه خوابش می‌برد.",
+      "traits": [
+        "خواب‌آلو",
+        "مهربان",
+        "رسمی"
+      ],
+      "stats": {
+        "energy": 15,
+        "focus": 35,
+        "chaos": 8,
+        "charm": 91
+      },
+      "palette": {
+        "body": "#F6E7B8",
+        "belly": "#FFFDF0",
+        "accent": "#6C7BD9",
+        "cheek": "#FFB09E"
+      },
+      "accessory": "none",
+      "personalityId": "sleepy",
+      "quotes": [
+        "خمیازه... قبول شد",
+        "نصف شبه؟ عالیه",
+        "ماه کاملم، نه نصفه"
+      ],
+      "petQuotes": [
+        "پنج دقیقه‌ی دیگه",
+        "هوم... گرمه...‏"
+      ],
+      "feedQuotes": [
+        "شیر گرم ماه!‏",
+        "خوردم، خوابیدم"
+      ],
+      "actionQuotes": {
+        "sleep": [
+          "مُهر خواب خورد"
+        ],
+        "run": [
+          "کی منو بیدار کرد؟‏"
+        ]
+      },
+      "onPetAction": "sleep",
+      "onFeedAction": "sleep"
+    },
+    {
+      "id": "drago-jeragheh",
+      "name": "جرقه",
+      "species": "dragonette",
+      "title": "اژدهای فندکی",
+      "bio": "به جای آتش، حباب گرم فوت می‌کند. خودش اصرار دارد که خیلی ترسناک است.",
+      "traits": [
+        "شجاع",
+        "پرسروصدا",
+        "دل‌نازک"
+      ],
+      "stats": {
+        "energy": 92,
+        "focus": 28,
+        "chaos": 88,
+        "charm": 90
+      },
+      "palette": {
+        "body": "#8E9BFF",
+        "belly": "#FFF1C9",
+        "accent": "#FF7A59",
+        "cheek": "#FF9CB5"
+      },
+      "accessory": "none",
+      "personalityId": "chaotic",
+      "quotes": [
+        "غررر! ترسیدی؟‏",
+        "من خیلی خطرناکم",
+        "گنجم سه تا دکمه‌ست"
+      ],
+      "petQuotes": [
+        "غر... خُر خُر خُر",
+        "به کسی نگو نرمم"
+      ],
+      "feedQuotes": [
+        "مارشمالو کبابی!‏",
+        "خودم داغش می‌کنم"
+      ],
+      "actionQuotes": {
+        "run": [
+          "اژدها در حال پرواز!‏"
+        ],
+        "grumpy": [
+          "دود شدم! دود!‏"
+        ]
+      },
+      "onPetAction": "happy",
+      "onFeedAction": "sneeze"
+    },
+    {
+      "id": "axo-labkhand",
+      "name": "لبخندون",
+      "species": "axolu",
+      "title": "سفیر لبخند آب‌های صورتی",
+      "bio": "هر وقت کسی اخم کند، یک شاخک تازه درمی‌آورد. دریاچه‌اش پر از شوخی‌های بی‌مزه است.",
+      "traits": [
+        "خوش‌خنده",
+        "کنجکاو",
+        "لطیف"
+      ],
+      "stats": {
+        "energy": 66,
+        "focus": 42,
+        "chaos": 35,
+        "charm": 99
+      },
+      "palette": {
+        "body": "#FFC2D6",
+        "belly": "#FFF3F7",
+        "accent": "#FF5F96",
+        "cheek": "#FF7FA8"
+      },
+      "accessory": "none",
+      "personalityId": "sweetheart",
+      "quotes": [
+        "لبخند بزن، مسریه",
+        "قطره‌قطره شادی",
+        "شاخکم موج برداشت"
+      ],
+      "petQuotes": [
+        "خنده‌ام گرفت!‏",
+        "دوباره! دوباره!‏"
+      ],
+      "feedQuotes": [
+        "کرم ژله‌ای! هورا",
+        "نم‌نم بخورم"
+      ],
+      "actionQuotes": {
+        "wave": [
+          "سلام از زیر آب!‏"
+        ],
+        "sad": [
+          "یه حباب غمگین...‏"
+        ]
+      },
+      "onPetAction": "love",
+      "onFeedAction": "happy"
+    },
+    {
+      "id": "snail-kahkeshan",
+      "name": "کهکشان",
+      "species": "snailo",
+      "title": "مسافر آهسته‌ی فضا",
+      "bio": "توی صدفش یک کهکشان کوچک دارد. می‌گوید عجله نکن، ستاره‌ها هم میلیون‌ها سال صبر کردند.",
+      "traits": [
+        "صبور",
+        "فیلسوف",
+        "آهسته"
+      ],
+      "stats": {
+        "energy": 14,
+        "focus": 85,
+        "chaos": 5,
+        "charm": 88
+      },
+      "palette": {
+        "body": "#C9E08A",
+        "belly": "#FBFFE3",
+        "accent": "#7D6BD6",
+        "cheek": "#FFA48F"
+      },
+      "accessory": "none",
+      "personalityId": "shy",
+      "quotes": [
+        "آروم... می‌رسیم",
+        "صدفم بی‌نهایته",
+        "امروز سه سانت رفتم"
+      ],
+      "petQuotes": [
+        "رفتم توی صدف!‏",
+        "باشه، اومدم بیرون"
+      ],
+      "feedQuotes": [
+        "برگ کهکشانی",
+        "تا شب می‌جوم"
+      ],
+      "actionQuotes": {
+        "run": [
+          "این تندترین حالتمه"
+        ],
+        "think": [
+          "فضا چقدر جا داره؟‏"
+        ]
+      },
+      "onPetAction": "peekaboo",
+      "onFeedAction": "eat"
+    },
+    {
+      "id": "octo-hashti",
+      "name": "هشتی",
+      "species": "octopom",
+      "title": "استاد هم‌زمان‌کاری",
+      "bio": "هشت بازو، هشت کار نیمه‌تمام و یک دل بزرگ. همیشه دنبال جوراب هشتم می‌گردد.",
+      "traits": [
+        "پرکار",
+        "گیج",
+        "بامزه"
+      ],
+      "stats": {
+        "energy": 74,
+        "focus": 90,
+        "chaos": 55,
+        "charm": 85
+      },
+      "palette": {
+        "body": "#FF9E8A",
+        "belly": "#FFF0E6",
+        "accent": "#FFD36E",
+        "cheek": "#FF6F7F"
+      },
+      "accessory": "glasses",
+      "personalityId": "workaholic",
+      "quotes": [
+        "دستم بنده. هر هشتا!‏",
+        "جوراب هشتمم گم شده",
+        "یکی‌یکی؟ نه، باهم"
+      ],
+      "petQuotes": [
+        "با کدوم دست بغل؟‏",
+        "هشت برابر مرسی"
+      ],
+      "feedQuotes": [
+        "هشت لقمه، لطفاً",
+        "دست‌پختم حرف نداره"
+      ],
+      "actionQuotes": {
+        "typing": [
+          "هشت تا کیبورد دارم"
+        ],
+        "dance": [
+          "پاهام گره خورد!‏"
+        ]
+      },
+      "onPetAction": "wave",
+      "onFeedAction": "working"
+    },
+    {
+      "id": "ufo-zizigool",
+      "name": "زیگول",
+      "species": "ufoni",
+      "title": "گردشگر سیاره‌ی پشمک",
+      "bio": "با بشقاب کرایه‌ای آمده زمین را ببیند و فقط از دستگیره‌ی درها عکس گرفته است.",
+      "traits": [
+        "کنجکاو",
+        "مؤدب",
+        "عجیب"
+      ],
+      "stats": {
+        "energy": 80,
+        "focus": 45,
+        "chaos": 82,
+        "charm": 87
+      },
+      "palette": {
+        "body": "#A6E86F",
+        "belly": "#F6FFE0",
+        "accent": "#C18CFF",
+        "cheek": "#FF9CCB"
+      },
+      "accessory": "none",
+      "personalityId": "chaotic",
+      "quotes": [
+        "زیپ زوپ! یعنی سلام",
+        "این سیاره بغل داره؟‏",
+        "دستگیره! چه زیبا!‏"
+      ],
+      "petQuotes": [
+        "تماس نوع سوم!‏",
+        "گزارش: بغل خوب است"
+      ],
+      "feedQuotes": [
+        "نمونه‌ی خوراکی ثبت شد",
+        "سوخت بشقابم شد"
+      ],
+      "actionQuotes": {
+        "wave": [
+          "به سیاره‌ام بیا"
+        ],
+        "think": [
+          "چرا زمین تخته؟‏"
+        ]
+      },
+      "onPetAction": "twinkle",
+      "onFeedAction": "dance"
+    },
+    {
+      "id": "pudi-larzan",
+      "name": "لرزان",
+      "species": "puddi",
+      "title": "دسر دل‌لرزه",
+      "bio": "با هر سلام سی ثانیه می‌لرزد. کاراملش را فقط برای دوستان نزدیک شل می‌کند.",
+      "traits": [
+        "لرزان",
+        "شیرین",
+        "خجالتی"
+      ],
+      "stats": {
+        "energy": 50,
+        "focus": 30,
+        "chaos": 30,
+        "charm": 97
+      },
+      "palette": {
+        "body": "#FFE08A",
+        "belly": "#FFF9DF",
+        "accent": "#A65E2E",
+        "cheek": "#FF9A86"
+      },
+      "accessory": "none",
+      "personalityId": "shy",
+      "quotes": [
+        "ویب ویب ویب",
+        "تکون نده... تکون بده",
+        "گیلاسم سر جاشه؟‏"
+      ],
+      "petQuotes": [
+        "لرزیدم از ذوق!‏",
+        "وای، قاشق نداری که؟‏"
+      ],
+      "feedQuotes": [
+        "کارامل بیشتر!‏",
+        "شیرین شدم، شیرین‌تر"
+      ],
+      "actionQuotes": {
+        "dance": [
+          "بی‌هوا می‌رقصم"
+        ],
+        "sad": [
+          "وا رفتم...‏"
+        ]
+      },
+      "onPetAction": "boing",
+      "onFeedAction": "boing"
+    },
+    {
+      "id": "avo-hasteh",
+      "name": "هسته",
+      "species": "avocuddle",
+      "title": "نیمه‌ی گمشده‌ی خودش",
+      "bio": "نصف آووکادویی که نیمه‌ی دیگرش را پیدا کرد: یک نان تست مهربان. هسته‌اش قلقلکی است.",
+      "traits": [
+        "آرام",
+        "سالم",
+        "بغلی"
+      ],
+      "stats": {
+        "energy": 42,
+        "focus": 55,
+        "chaos": 14,
+        "charm": 93
+      },
+      "palette": {
+        "body": "#6FA84F",
+        "belly": "#EAF5A6",
+        "accent": "#4E7A38",
+        "cheek": "#FF9F8A"
+      },
+      "accessory": "none",
+      "personalityId": "sweetheart",
+      "quotes": [
+        "رسیده‌ام! الان، نه، الان",
+        "هسته‌ام قلقلکیه",
+        "کره‌ایِ مهربونم"
+      ],
+      "petQuotes": [
+        "دل به دل هسته داره",
+        "نرمم، مگه نه؟‏"
+      ],
+      "feedQuotes": [
+        "لیمو و نمک، به‌به",
+        "یه ذره فلفل؟‏"
+      ],
+      "actionQuotes": {
+        "idle": [
+          "پنج دقیقه تا رسیدن"
+        ],
+        "love": [
+          "نیمه‌ی منی"
+        ]
+      },
+      "onPetAction": "love",
+      "onFeedAction": "happy"
+    },
+    {
+      "id": "lantern-shabtab",
+      "name": "شب‌تاب",
+      "species": "lanternix",
+      "title": "حامل آرزوهای کاغذی",
+      "bio": "فانوسی که از جشنواره جا ماند و حالا هر شب برای یک نفر روشن می‌ماند.",
+      "traits": [
+        "گرم",
+        "وفادار",
+        "شاعر"
+      ],
+      "stats": {
+        "energy": 45,
+        "focus": 66,
+        "chaos": 10,
+        "charm": 95
+      },
+      "palette": {
+        "body": "#FFB25E",
+        "belly": "#FFF3C4",
+        "accent": "#D9534F",
+        "cheek": "#FF7D6B"
+      },
+      "accessory": "none",
+      "personalityId": "shy",
+      "quotes": [
+        "تاریکه؟ من هستم",
+        "آرزوت رو توی من بذار",
+        "آروم بالا می‌رم"
+      ],
+      "petQuotes": [
+        "نورم گرم‌تر شد",
+        "فیتیله‌ام لرزید"
+      ],
+      "feedQuotes": [
+        "یه قطره روغن گل",
+        "روشن تا صبح!‏"
+      ],
+      "actionQuotes": {
+        "sleep": [
+          "کم‌نور... کم‌نور...‏"
+        ],
+        "sad": [
+          "باد، فوتم نکن"
+        ]
+      },
+      "onPetAction": "twinkle",
+      "onFeedAction": "happy"
+    },
+    {
+      "id": "acorn-baloot",
+      "name": "بلوط‌جان",
+      "species": "acornut",
+      "title": "درخت آینده",
+      "bio": "برنامه‌ی پنجاه‌ساله دارد: اول چرت، بعد جوانه، بعد سایه برای همه.",
+      "traits": [
+        "آینده‌نگر",
+        "بامزه",
+        "صبور"
+      ],
+      "stats": {
+        "energy": 52,
+        "focus": 88,
+        "chaos": 12,
+        "charm": 86
+      },
+      "palette": {
+        "body": "#E3B27A",
+        "belly": "#FFF1DA",
+        "accent": "#94613A",
+        "cheek": "#FF9C84"
+      },
+      "accessory": "none",
+      "personalityId": "workaholic",
+      "quotes": [
+        "یه روز درخت می‌شم",
+        "سنجاب دیدی؟ من نبودم",
+        "کلاهم بافتنیه"
+      ],
+      "petQuotes": [
+        "تق تق! کیه؟‏",
+        "ریشه‌ام خندید"
+      ],
+      "feedQuotes": [
+        "آب و خاک، همین",
+        "یه میلی‌متر بلند شدم!‏"
+      ],
+      "actionQuotes": {
+        "think": [
+          "سال ۴۹ چی کار کنم؟‏"
+        ],
+        "run": [
+          "سنجاب! فرار!‏"
+        ]
+      },
+      "onPetAction": "peekaboo",
+      "onFeedAction": "working"
+    },
+    {
+      "id": "hedge-pofi",
+      "name": "پفی",
+      "species": "hedgepuff",
+      "title": "بالش سوزنی",
+      "bio": "تیغ‌هایش از پشمک فشرده است. وقتی هیجان‌زده می‌شود مثل پاپ‌کورن پف می‌کند.",
+      "traits": [
+        "پفکی",
+        "پرهیجان",
+        "مهربان"
+      ],
+      "stats": {
+        "energy": 90,
+        "focus": 25,
+        "chaos": 80,
+        "charm": 94
+      },
+      "palette": {
+        "body": "#FFE0BF",
+        "belly": "#FFFFFF",
+        "accent": "#B07BD8",
+        "cheek": "#FF93A8"
+      },
+      "accessory": "none",
+      "personalityId": "chaotic",
+      "quotes": [
+        "پف! ببخشید، ذوق بود",
+        "تیغ نیست، پشمکه",
+        "گلوله شدم!‏"
+      ],
+      "petQuotes": [
+        "پف پف پف!‏",
+        "از این ور بناز"
+      ],
+      "feedQuotes": [
+        "توت! تو تیغم گیر کرد",
+        "یکی هم برای بعد"
+      ],
+      "actionQuotes": {
+        "run": [
+          "قل بخورم؟ خوردم!‏"
+        ],
+        "happy": [
+          "پففف!‏"
+        ]
+      },
+      "onPetAction": "boing",
+      "onFeedAction": "run"
+    },
+    {
+      "id": "owl-hoohoo",
+      "name": "هوهو",
+      "species": "owlet",
+      "title": "کتابدار نیمه‌شب",
+      "bio": "کتاب‌هایی را امانت می‌دهد که هنوز نوشته نشده‌اند. جریمه‌ی دیرکرد: یک قصه.",
+      "traits": [
+        "دانا",
+        "شب‌زنده‌دار",
+        "کنجکاو"
+      ],
+      "stats": {
+        "energy": 38,
+        "focus": 97,
+        "chaos": 10,
+        "charm": 84
+      },
+      "palette": {
+        "body": "#9A7BC8",
+        "belly": "#FFF4DC",
+        "accent": "#F4B860",
+        "cheek": "#FF9BB0"
+      },
+      "accessory": "glasses",
+      "personalityId": "workaholic",
+      "quotes": [
+        "هیس! قصه می‌خونم",
+        "هو؟ هو هو!‏",
+        "برگشت کتاب: فردا"
+      ],
+      "petQuotes": [
+        "سرم کامل چرخید!‏",
+        "پر به پرت خوردم"
+      ],
+      "feedQuotes": [
+        "بیسکویت کتابی",
+        "چای با فصل سوم"
+      ],
+      "actionQuotes": {
+        "think": [
+          "فصل بعد چی می‌شه؟‏"
+        ],
+        "sleep": [
+          "روزه، من خوابم"
+        ]
+      },
+      "onPetAction": "cozybook",
+      "onFeedAction": "cozybook"
+    },
+    {
+      "id": "uni-poolaki",
+      "name": "پولکی",
+      "species": "unipuff",
+      "title": "اسب تک‌شاخ آبنباتی",
+      "bio": "شاخش بوی وانیل می‌دهد و ردپایش اکلیل دارد. از پله می‌ترسد ولی از ابر نه.",
+      "traits": [
+        "فانتزی",
+        "ناز",
+        "پرزرق‌وبرق"
+      ],
+      "stats": {
+        "energy": 76,
+        "focus": 38,
+        "chaos": 60,
+        "charm": 99
+      },
+      "palette": {
+        "body": "#FFF0F6",
+        "belly": "#FFFFFF",
+        "accent": "#FF8AC2",
+        "cheek": "#FF9CC8"
+      },
+      "accessory": "none",
+      "personalityId": "sassy",
+      "quotes": [
+        "اکلیل؟ همیشه!‏",
+        "یال‌هامو شونه کن",
+        "رنگین‌کمون مال منه"
+      ],
+      "petQuotes": [
+        "شاخم برق زد",
+        "بله، ناز کن، ادامه بده"
+      ],
+      "feedQuotes": [
+        "آبنبات ابری!‏",
+        "فقط با اکلیل لطفاً"
+      ],
+      "actionQuotes": {
+        "walk": [
+          "کنار برید، ستاره اومد"
+        ],
+        "grumpy": [
+          "یالم به هم ریخت!‏"
+        ]
+      },
+      "onPetAction": "twinkle",
+      "onFeedAction": "dance"
+    },
+    {
+      "id": "volca-ghelghel",
+      "name": "آتیشک",
+      "species": "volcanito",
+      "title": "کوه کم‌حوصله‌ی مهربان",
+      "bio": "فوران‌هایش فقط سس گوجه‌ی گرم است. بعد از هر عصبانیت عذرخواهی کتبی می‌نویسد.",
+      "traits": [
+        "داغ",
+        "صادق",
+        "زودجوش"
+      ],
+      "stats": {
+        "energy": 70,
+        "focus": 30,
+        "chaos": 95,
+        "charm": 83
+      },
+      "palette": {
+        "body": "#A98B8F",
+        "belly": "#FFD9B8",
+        "accent": "#FF6B3D",
+        "cheek": "#FF8E7A"
+      },
+      "accessory": "none",
+      "personalityId": "chaotic",
+      "quotes": [
+        "قُل... قُل... نه، خوبم",
+        "ده تا بشمر... سه، بوم",
+        "دلم گرمه، خیلی گرم"
+      ],
+      "petQuotes": [
+        "یه کم فوران کردم",
+        "گدازه‌ام آب شد"
+      ],
+      "feedQuotes": [
+        "فلفل! بیشتر!‏",
+        "بوم! خوشمزه بود"
+      ],
+      "actionQuotes": {
+        "grumpy": [
+          "فوران در سه، دو...‏"
+        ],
+        "sad": [
+          "خاکستر شدم...‏"
+        ]
+      },
+      "onPetAction": "sneeze",
+      "onFeedAction": "sneeze"
+    },
+    {
+      "id": "pine-khoshmoo",
+      "name": "خوش‌مو",
+      "species": "pineapplet",
+      "title": "آرایشگر گرمسیری",
+      "bio": "هر صبح دو ساعت صرف موهای برگی‌اش می‌کند و باز هم باد برنده می‌شود.",
+      "traits": [
+        "خوش‌تیپ",
+        "آفتابی",
+        "مغرور"
+      ],
+      "stats": {
+        "energy": 78,
+        "focus": 42,
+        "chaos": 50,
+        "charm": 91
+      },
+      "palette": {
+        "body": "#FFCB45",
+        "belly": "#FFF3B8",
+        "accent": "#E08A2B",
+        "cheek": "#FF8A6B"
+      },
+      "accessory": "none",
+      "personalityId": "sassy",
+      "quotes": [
+        "مدل موم چطوره؟‏",
+        "باد نیاد لطفاً",
+        "ترش و شیرین، مثل زندگی"
+      ],
+      "petQuotes": [
+        "موهام! باشه، بناز",
+        "لوسم کردی"
+      ],
+      "feedQuotes": [
+        "آب نارگیل، با چتر",
+        "گرمسیری شدم"
+      ],
+      "actionQuotes": {
+        "dance": [
+          "هاوایی خیالی!‏"
+        ],
+        "wave": [
+          "امضا می‌خوای؟‏"
+        ]
+      },
+      "onPetAction": "wave",
+      "onFeedAction": "dance"
+    },
+    {
+      "id": "sprout-javooneh",
+      "name": "جوونه",
+      "species": "sproutling",
+      "title": "باغبان خودش",
+      "bio": "روی سر خودش باغچه دارد و هر روز صبح به برگ‌هایش صبح‌بخیر می‌گوید.",
+      "traits": [
+        "امیدوار",
+        "سبز",
+        "آرام"
+      ],
+      "stats": {
+        "energy": 55,
+        "focus": 60,
+        "chaos": 10,
+        "charm": 95
+      },
+      "palette": {
+        "body": "#C9A27E",
+        "belly": "#FFF0DC",
+        "accent": "#FF8FB1",
+        "cheek": "#FF9E8C"
+      },
+      "accessory": "none",
+      "personalityId": "sweetheart",
+      "quotes": [
+        "یه برگ تازه درآوردم!‏",
+        "آفتاب، این طرف لطفاً",
+        "من و برگم رفیقیم"
+      ],
+      "petQuotes": [
+        "برگم تکون خورد!‏",
+        "رشد کردم، دیدی؟‏"
+      ],
+      "feedQuotes": [
+        "آب با طعم بارون",
+        "کود نه، بوس"
+      ],
+      "actionQuotes": {
+        "happy": [
+          "جوونه زدم!‏"
+        ],
+        "sad": [
+          "یه کم پژمرده‌ام"
+        ]
+      },
+      "onPetAction": "bouquet",
+      "onFeedAction": "happy"
+    },
+    {
+      "id": "toast-berishte",
+      "name": "برشته",
+      "species": "toastie",
+      "title": "پرنده‌ی توستر",
+      "bio": "هر صبح با یک «تق» از توستر بیرون می‌پرد و فرودش همیشه از طرف کره است.",
+      "traits": [
+        "گرم",
+        "صبحگاهی",
+        "بدشانس"
+      ],
+      "stats": {
+        "energy": 86,
+        "focus": 35,
+        "chaos": 72,
+        "charm": 90
+      },
+      "palette": {
+        "body": "#FFE2AE",
+        "belly": "#FFF6DE",
+        "accent": "#C27B3F",
+        "cheek": "#FF9C7D"
+      },
+      "accessory": "none",
+      "personalityId": "chaotic",
+      "quotes": [
+        "تق! صبح بخیر!‏",
+        "از طرف کره افتادم",
+        "ترد بیرون، نرم درون"
+      ],
+      "petQuotes": [
+        "خرده‌هام ریخت!‏",
+        "کره‌ام آب شد"
+      ],
+      "feedQuotes": [
+        "مربا روی من؟ آره!‏",
+        "خودمو گاز نگیرم"
+      ],
+      "actionQuotes": {
+        "run": [
+          "دیرم شد، سوختم!‏"
+        ],
+        "sleep": [
+          "روی حالت خنک...‏"
+        ]
+      },
+      "onPetAction": "boing",
+      "onFeedAction": "run"
+    },
+    {
+      "id": "tea-damnoosh",
+      "name": "دم‌نوش",
+      "species": "teapotty",
+      "title": "میزبان عصرانه",
+      "bio": "تا مهمان نیاید سوت نمی‌زند. باور دارد هر غصه‌ای با چای دوم حل می‌شود.",
+      "traits": [
+        "مهمان‌نواز",
+        "خوش‌صحبت",
+        "گرم"
+      ],
+      "stats": {
+        "energy": 50,
+        "focus": 55,
+        "chaos": 20,
+        "charm": 96
+      },
+      "palette": {
+        "body": "#8FC7E8",
+        "belly": "#FFFDF5",
+        "accent": "#F27D8B",
+        "cheek": "#FF9FAE"
+      },
+      "accessory": "none",
+      "personalityId": "sweetheart",
+      "quotes": [
+        "چای تازه‌دم!‏",
+        "قند یا نبات؟‏",
+        "سوووت! حاضره"
+      ],
+      "petQuotes": [
+        "درپوشم لق زد!‏",
+        "دستم گرمه، بگیر"
+      ],
+      "feedQuotes": [
+        "برگ بهارنارنج",
+        "یه استکان دیگه"
+      ],
+      "actionQuotes": {
+        "wave": [
+          "بفرما تو!‏"
+        ],
+        "love": [
+          "با تو خوش‌عطر شدم"
+        ]
+      },
+      "onPetAction": "teatime",
+      "onFeedAction": "teatime"
+    },
+    {
+      "id": "moth-makhmal",
+      "name": "مخمل",
+      "species": "mothling",
+      "title": "عاشق چراغ مطالعه",
+      "bio": "بال‌هایش از پرده‌ی یک تئاتر قدیمی دوخته شده. هر لامپی را ستاره‌ی سینما می‌داند.",
+      "traits": [
+        "مخملی",
+        "رمانتیک",
+        "شب‌گرد"
+      ],
+      "stats": {
+        "energy": 46,
+        "focus": 48,
+        "chaos": 22,
+        "charm": 93
+      },
+      "palette": {
+        "body": "#F0DCC2",
+        "belly": "#FFFFFF",
+        "accent": "#C77DA0",
+        "cheek": "#FF9FA8"
+      },
+      "accessory": "none",
+      "personalityId": "shy",
+      "quotes": [
+        "چراغ! اوه، چراغ!‏",
+        "آروم، بال‌هام مخمله",
+        "پرده کنار بره...‏"
+      ],
+      "petQuotes": [
+        "گرد بالم ریخت",
+        "نور منی"
+      ],
+      "feedQuotes": [
+        "یه نخ پشمی، لطفاً",
+        "طعم ژاکت قدیمی"
+      ],
+      "actionQuotes": {
+        "love": [
+          "تو از لامپ هم روشن‌تری"
+        ],
+        "run": [
+          "کی چراغو خاموش کرد؟‏"
+        ]
+      },
+      "onPetAction": "twinkle",
+      "onFeedAction": "eat"
+    },
+    {
+      "id": "fox-akhgar",
+      "name": "اخگر",
+      "species": "foxette",
+      "title": "دزد مؤدب کلوچه‌ها",
+      "bio": "کلوچه را برمی‌دارد، یادداشت تشکر می‌گذارد و فردا با کلوچه‌ی بهتری برمی‌گردد.",
+      "traits": [
+        "زیرک",
+        "مؤدب",
+        "شکمو"
+      ],
+      "stats": {
+        "energy": 84,
+        "focus": 50,
+        "chaos": 76,
+        "charm": 92
+      },
+      "palette": {
+        "body": "#FF9A56",
+        "belly": "#FFF7EC",
+        "accent": "#5B3A4A",
+        "cheek": "#FF7F7F"
+      },
+      "accessory": "none",
+      "personalityId": "sassy",
+      "quotes": [
+        "کلوچه؟ من ندیدمش",
+        "یادداشت گذاشتم که!‏",
+        "دُمم مدرک جرمه"
+      ],
+      "petQuotes": [
+        "باشه، لو رفتم",
+        "دُمم خودش تکون خورد"
+      ],
+      "feedQuotes": [
+        "این یکی مال خودمه؟‏",
+        "شریک جرم شدی"
+      ],
+      "actionQuotes": {
+        "run": [
+          "فرار با وقار!‏"
+        ],
+        "think": [
+          "نقشه‌ی کلوچه‌ای...‏"
+        ]
+      },
+      "onPetAction": "peekaboo",
+      "onFeedAction": "run"
+    },
+    {
+      "id": "fawn-shokoofeh",
+      "name": "شکوفه",
+      "species": "deerling",
+      "title": "پیک بهار",
+      "bio": "هر جا پا بگذارد یک شکوفه درمی‌آید؛ برای همین فرش‌های خانه‌اش باغ شده‌اند.",
+      "traits": [
+        "لطیف",
+        "خجالتی",
+        "بهاری"
+      ],
+      "stats": {
+        "energy": 58,
+        "focus": 44,
+        "chaos": 12,
+        "charm": 97
+      },
+      "palette": {
+        "body": "#D9A273",
+        "belly": "#FFF6E6",
+        "accent": "#FFA6C9",
+        "cheek": "#FF9A9A"
+      },
+      "accessory": "none",
+      "personalityId": "shy",
+      "quotes": [
+        "بهار نزدیکه...‏",
+        "شاخم شکوفه داد",
+        "هیس، پروانه نشسته"
+      ],
+      "petQuotes": [
+        "خال‌هام خندیدن",
+        "یه شکوفه مال تو"
+      ],
+      "feedQuotes": [
+        "شبدر چهارپر!‏",
+        "علف با شبنم"
+      ],
+      "actionQuotes": {
+        "walk": [
+          "تپ تپ، شکوفه"
+        ],
+        "wave": [
+          "س... سلام"
+        ]
+      },
+      "onPetAction": "bouquet",
+      "onFeedAction": "happy"
+    },
+    {
+      "id": "straw-tootak",
+      "name": "توتک",
+      "species": "strawbit",
+      "title": "قرمز از خجالت",
+      "bio": "در واقع سفید بود، تا اینکه یک نفر گفت بامزه‌ای. از آن روز قرمز مانده است.",
+      "traits": [
+        "خجالتی",
+        "شیرین",
+        "آبدار"
+      ],
+      "stats": {
+        "energy": 54,
+        "focus": 36,
+        "chaos": 18,
+        "charm": 98
+      },
+      "palette": {
+        "body": "#FF6B78",
+        "belly": "#FFE9EC",
+        "accent": "#FFD36E",
+        "cheek": "#FFB3BD"
+      },
+      "accessory": "none",
+      "personalityId": "shy",
+      "quotes": [
+        "بامزه؟ من؟ وای",
+        "دونه‌هام بیرونه!‏",
+        "بوی تابستون می‌دم"
+      ],
+      "petQuotes": [
+        "قرمزتر شدم!‏",
+        "وای... مرسی"
+      ],
+      "feedQuotes": [
+        "خامه! خامه‌ی من!‏",
+        "شکلات هم باشه؟‏"
+      ],
+      "actionQuotes": {
+        "love": [
+          "قرمز بودم، حالا سرخم"
+        ],
+        "sad": [
+          "له شدم از غصه"
+        ]
+      },
+      "onPetAction": "love",
+      "onFeedAction": "love"
+    },
+    {
+      "id": "dew-shabnam",
+      "name": "شبنم",
+      "species": "dropling",
+      "title": "اولین قطره‌ی صبح",
+      "bio": "هر روز فقط برای بیدار کردن یک گل کار می‌کند. بقیه‌ی روز را برق می‌زند.",
+      "traits": [
+        "زلال",
+        "سحرخیز",
+        "ظریف"
+      ],
+      "stats": {
+        "energy": 64,
+        "focus": 46,
+        "chaos": 16,
+        "charm": 94
+      },
+      "palette": {
+        "body": "#79CFF5",
+        "belly": "#E6F9FF",
+        "accent": "#4A90E2",
+        "cheek": "#FF9EBB"
+      },
+      "accessory": "none",
+      "personalityId": "sweetheart",
+      "quotes": [
+        "چیک!‏",
+        "گل خانوم، بیدار شو",
+        "توی من رنگین‌کمونه"
+      ],
+      "petQuotes": [
+        "موج برداشتم!‏",
+        "نترکی‌ها! آهان"
+      ],
+      "feedQuotes": [
+        "یه جرعه مه صبح",
+        "پرِ پر شدم"
+      ],
+      "actionQuotes": {
+        "happy": [
+          "چیک چیک چیک!‏"
+        ],
+        "sad": [
+          "من که کلاً اشکم"
+        ]
+      },
+      "onPetAction": "boing",
+      "onFeedAction": "happy"
+    },
+    {
+      "id": "cup-khamei",
+      "name": "خامه‌خان",
+      "species": "cupcakey",
+      "title": "پادشاه قنادی",
+      "bio": "سرزمینش یک جعبه‌ی شیرینی است و تنها قانونش این است که انگشت توی خامه ممنوع.",
+      "traits": [
+        "شاهانه",
+        "شیرین",
+        "لوس"
+      ],
+      "stats": {
+        "energy": 60,
+        "focus": 40,
+        "chaos": 48,
+        "charm": 93
+      },
+      "palette": {
+        "body": "#FFD6A5",
+        "belly": "#FFF9EE",
+        "accent": "#FF9ECF",
+        "cheek": "#FF8FA0"
+      },
+      "accessory": "none",
+      "personalityId": "sassy",
+      "quotes": [
+        "انگشت به خامه نزن!‏",
+        "تعظیم، ولی شیرین",
+        "شمع من کجاست؟‏"
+      ],
+      "petQuotes": [
+        "اجازه‌ی ناز صادر شد",
+        "خامه‌ام! آه، بخشیدم"
+      ],
+      "feedQuotes": [
+        "ترافل سلطنتی!‏",
+        "قناد مخصوص منی"
+      ],
+      "actionQuotes": {
+        "dance": [
+          "رقص رسمی دربار"
+        ],
+        "grumpy": [
+          "کی ناخنک زد؟‏"
+        ]
+      },
+      "onPetAction": "wave",
+      "onFeedAction": "dance"
+    },
+    {
+      "id": "tv-barfaki",
+      "name": "برفکی",
+      "species": "tvbit",
+      "title": "مجری شبکه‌ی صفر",
+      "bio": "تنها برنامه‌اش پخش زنده‌ی لبخند است. با یک ضربه‌ی آرام کنار سرش واضح می‌شود.",
+      "traits": [
+        "نوستالژیک",
+        "پرحرف",
+        "گیج"
+      ],
+      "stats": {
+        "energy": 68,
+        "focus": 58,
+        "chaos": 70,
+        "charm": 86
+      },
+      "palette": {
+        "body": "#BFE3D6",
+        "belly": "#F5FFF9",
+        "accent": "#E88E5A",
+        "cheek": "#FF9A9A"
+      },
+      "accessory": "none",
+      "personalityId": "chaotic",
+      "quotes": [
+        "بینندگان عزیز، سلام!‏",
+        "خِشش... برفک شد",
+        "کنترل دست کیه؟‏"
+      ],
+      "petQuotes": [
+        "تصویر صاف شد!‏",
+        "دوربین مخفی بود؟‏"
+      ],
+      "feedQuotes": [
+        "برق ۲۲۰ گوارا",
+        "پیام بازرگانی: به‌به"
+      ],
+      "actionQuotes": {
+        "sleep": [
+          "پایان برنامه‌ها"
+        ],
+        "think": [
+          "شبکه رو گم کردم"
+        ]
+      },
+      "onPetAction": "wave",
+      "onFeedAction": "dance"
+    },
+    {
+      "id": "whale-cheleb",
+      "name": "چِلِپ",
+      "species": "whalet",
+      "title": "نهنگ چاله‌ی آب",
+      "bio": "اقیانوسش یک چاله‌ی آب بعد از باران است و همان برایش از سرش هم زیاد است.",
+      "traits": [
+        "قانع",
+        "شاد",
+        "آب‌پاش"
+      ],
+      "stats": {
+        "energy": 62,
+        "focus": 34,
+        "chaos": 38,
+        "charm": 95
+      },
+      "palette": {
+        "body": "#6FA8DC",
+        "belly": "#F2FAFF",
+        "accent": "#4A78B0",
+        "cheek": "#FF9FB0"
+      },
+      "accessory": "none",
+      "personalityId": "sweetheart",
+      "quotes": [
+        "چلپ! خیس شدی؟‏",
+        "این چاله مال منه",
+        "فواره حاضر!‏"
+      ],
+      "petQuotes": [
+        "فواره از ذوق!‏",
+        "باله‌ام رو گرفتی"
+      ],
+      "feedQuotes": [
+        "میگوی ابری!‏",
+        "قُلُپ قُلُپ"
+      ],
+      "actionQuotes": {
+        "dance": [
+          "اووووو"
+        ],
+        "happy": [
+          "فوووواره!‏"
+        ]
+      },
+      "onPetAction": "boing",
+      "onFeedAction": "happy"
+    },
+    {
+      "id": "pen-shalgardan",
+      "name": "شالگردن",
+      "species": "penguish",
+      "title": "سرمایی قطب",
+      "bio": "تنها پنگوئن خیالی که از سرما بدش می‌آید. شالش را مادربزرگِ یک کوه یخ بافته.",
+      "traits": [
+        "سرمایی",
+        "مرتب",
+        "بامزه"
+      ],
+      "stats": {
+        "energy": 56,
+        "focus": 82,
+        "chaos": 18,
+        "charm": 92
+      },
+      "palette": {
+        "body": "#5C6FA8",
+        "belly": "#FFFFFF",
+        "accent": "#FF6B6B",
+        "cheek": "#FFA9A0"
+      },
+      "accessory": "none",
+      "personalityId": "workaholic",
+      "quotes": [
+        "سردمه، بغل لطفاً",
+        "شال نو مبارکم!‏",
+        "سُر خوردن هم ورزشه"
+      ],
+      "petQuotes": [
+        "آخیش، گرم شدم",
+        "شالم رو نکش!‏"
+      ],
+      "feedQuotes": [
+        "سوپ داغ! نجات!‏",
+        "ماهی با پتو"
+      ],
+      "actionQuotes": {
+        "walk": [
+          "تلو تلو تلو"
+        ],
+        "sleep": [
+          "توی شالم گم شدم"
+        ]
+      },
+      "onPetAction": "love",
+      "onFeedAction": "teatime"
+    },
+    {
+      "id": "sheep-pashmak",
+      "name": "پشمک",
+      "species": "sheepuff",
+      "title": "شمارنده‌ی گوسفندها",
+      "bio": "برای خوابیدن خودش را می‌شمارد: یک. و خوابش می‌برد.",
+      "traits": [
+        "ابری",
+        "خواب‌آلو",
+        "نرم"
+      ],
+      "stats": {
+        "energy": 18,
+        "focus": 22,
+        "chaos": 8,
+        "charm": 98
+      },
+      "palette": {
+        "body": "#C6A9B8",
+        "belly": "#FFFDF9",
+        "accent": "#FF9FBE",
+        "cheek": "#FFB0B8"
+      },
+      "accessory": "none",
+      "personalityId": "sleepy",
+      "quotes": [
+        "یک... خُرررر",
+        "ابرم یا پشمم؟‏",
+        "بالش اضافه دارم"
+      ],
+      "petQuotes": [
+        "فرو رفتی توم!‏",
+        "بععع... نرم"
+      ],
+      "feedQuotes": [
+        "علف پشمکی",
+        "بجوم، بخوابم"
+      ],
+      "actionQuotes": {
+        "sleep": [
+          "یک گوسفند... من"
+        ],
+        "run": [
+          "باد منو برد!‏"
+        ]
+      },
+      "onPetAction": "sleep",
+      "onFeedAction": "sleep"
+    },
+    {
+      "id": "dino-dokmeh",
+      "name": "دکمه",
+      "species": "dinoko",
+      "title": "ترسناک‌ترین دکمه‌ی جهان",
+      "bio": "دایناسوری که منقرض نشد چون آن روز زیر مبل دنبال دکمه‌اش می‌گشت.",
+      "traits": [
+        "جسور",
+        "بازیگوش",
+        "دست‌کوتاه"
+      ],
+      "stats": {
+        "energy": 94,
+        "focus": 26,
+        "chaos": 86,
+        "charm": 91
+      },
+      "palette": {
+        "body": "#93D977",
+        "belly": "#FBFFD8",
+        "accent": "#FF9548",
+        "cheek": "#FF98A0"
+      },
+      "accessory": "none",
+      "personalityId": "chaotic",
+      "quotes": [
+        "رووار! ببخشید، بلند بود",
+        "دستم نمی‌رسه!‏",
+        "شهاب‌سنگ؟ کجا؟‏"
+      ],
+      "petQuotes": [
+        "رووار یعنی مرسی",
+        "پشتم رو بخارون"
+      ],
+      "feedQuotes": [
+        "برگ غول‌آسا!‏",
+        "رووار... ملچ"
+      ],
+      "actionQuotes": {
+        "play": [
+          "توپ! دستم کوتاهه!‏"
+        ],
+        "love": [
+          "تا انقراض دوستت دارم"
+        ]
+      },
+      "onPetAction": "happy",
+      "onFeedAction": "boing"
+    },
+    {
+      "id": "crab-gheychi",
+      "name": "قیچی",
+      "species": "crabbit",
+      "title": "خیاط کنار ساحل",
+      "bio": "با چنگک‌هایش برای صدف‌ها لباس می‌دوزد. فقط کج راه می‌رود ولی صاف می‌دوزد.",
+      "traits": [
+        "دقیق",
+        "کج‌رو",
+        "هنرمند"
+      ],
+      "stats": {
+        "energy": 70,
+        "focus": 93,
+        "chaos": 34,
+        "charm": 84
+      },
+      "palette": {
+        "body": "#FF8266",
+        "belly": "#FFF0DE",
+        "accent": "#FF5B5B",
+        "cheek": "#FFC0A8"
+      },
+      "accessory": "none",
+      "personalityId": "workaholic",
+      "quotes": [
+        "قیچ قیچ! اندازه شد",
+        "راست نمی‌رم، کج می‌رم",
+        "یقه‌ات کجه"
+      ],
+      "petQuotes": [
+        "نیشگون نبود، بغل بود",
+        "درز دلم وا شد"
+      ],
+      "feedQuotes": [
+        "جلبک راه‌راه",
+        "نمکش اندازه‌ست"
+      ],
+      "actionQuotes": {
+        "walk": [
+          "از این پهلو...‏"
+        ],
+        "working": [
+          "کوک آخر!‏"
+        ]
+      },
+      "onPetAction": "wave",
+      "onFeedAction": "working"
+    },
+    {
+      "id": "cone-ghifi",
+      "name": "قیفی",
+      "species": "conelet",
+      "title": "مخالف سرسخت تابستان",
+      "bio": "هر مرداد نامه‌ی اعتراض به خورشید می‌نویسد و خورشید هم با یک بوس گرم جواب می‌دهد.",
+      "traits": [
+        "خنک",
+        "نمایشی",
+        "شیرین"
+      ],
+      "stats": {
+        "energy": 58,
+        "focus": 33,
+        "chaos": 52,
+        "charm": 96
+      },
+      "palette": {
+        "body": "#FFC7DD",
+        "belly": "#FFF7FB",
+        "accent": "#FF5470",
+        "cheek": "#FF7FA6"
+      },
+      "accessory": "none",
+      "personalityId": "sassy",
+      "quotes": [
+        "آب شدم! یعنی واقعاً",
+        "سایه لطفاً، فوری",
+        "یه اسکوپ کمه"
+      ],
+      "petQuotes": [
+        "دستت گرمه! خطر!‏",
+        "چکیدم از ذوق"
+      ],
+      "feedQuotes": [
+        "یخ در بهشت!‏",
+        "سفت شدم، آخیش"
+      ],
+      "actionQuotes": {
+        "sad": [
+          "دارم آب می‌رم...‏"
+        ],
+        "happy": [
+          "دو اسکوپ شادی!‏"
+        ]
+      },
+      "onPetAction": "boing",
+      "onFeedAction": "happy"
+    },
+    {
+      "id": "gift-roobani",
+      "name": "روبان",
+      "species": "giftling",
+      "title": "راز بسته‌بندی‌شده",
+      "bio": "هیچ‌کس نمی‌داند داخلش چیست. خودش هم نه، و از این بابت بسیار هیجان‌زده است.",
+      "traits": [
+        "مرموز",
+        "هیجانی",
+        "سخاوتمند"
+      ],
+      "stats": {
+        "energy": 82,
+        "focus": 30,
+        "chaos": 64,
+        "charm": 97
+      },
+      "palette": {
+        "body": "#8EDCD0",
+        "belly": "#FFF6D8",
+        "accent": "#FF6F91",
+        "cheek": "#FF9CA8"
+      },
+      "accessory": "none",
+      "personalityId": "sweetheart",
+      "quotes": [
+        "حدس بزن چی توشه!‏",
+        "تکونم نده، تق می‌کنه",
+        "امروز تولد کیه؟‏"
+      ],
+      "petQuotes": [
+        "روبانم باز می‌شه!‏",
+        "یه سورپرایز شنیدم"
+      ],
+      "feedQuotes": [
+        "کیک تولد کی بود؟‏",
+        "شمع‌ها رو نخوردم"
+      ],
+      "actionQuotes": {
+        "happy": [
+          "سورپراااایز!‏"
+        ],
+        "think": [
+          "واقعاً چی توی منه؟‏"
+        ]
+      },
+      "onPetAction": "peekaboo",
+      "onFeedAction": "happy"
+    },
+    {
+      "id": "bee-vezvez",
+      "name": "وزوزک",
+      "species": "beebop",
+      "title": "نوازنده‌ی دشت عسل",
+      "bio": "وزوزش همیشه نیم‌پرده بالاست. گل‌ها برای شنیدن کنسرتش زودتر باز می‌شوند.",
+      "traits": [
+        "موسیقایی",
+        "پرکار",
+        "شیرین"
+      ],
+      "stats": {
+        "energy": 96,
+        "focus": 84,
+        "chaos": 48,
+        "charm": 90
+      },
+      "palette": {
+        "body": "#FFD23F",
+        "belly": "#FFFBE8",
+        "accent": "#FF9F1C",
+        "cheek": "#FF8F70"
+      },
+      "accessory": "none",
+      "personalityId": "workaholic",
+      "quotes": [
+        "وز وز، دو ر می!‏",
+        "عسل کنسرت بعدی کیه؟‏",
+        "نیشم ساز منه"
+      ],
+      "petQuotes": [
+        "ویززز! خوشم اومد",
+        "بال‌هام کوک شد"
+      ],
+      "feedQuotes": [
+        "شهد گل خیالی!‏",
+        "یه قاشق عسل طلب من"
+      ],
+      "actionQuotes": {
+        "dance": [
+          "وز وزِ سه‌ضربی"
+        ],
+        "sleep": [
+          "وز... وز... خُر"
+        ]
+      },
+      "onPetAction": "happy",
+      "onFeedAction": "dance"
+    },
+    {
+      "id": "koala-abrak",
+      "name": "ابرک",
+      "species": "koalume",
+      "title": "بغل‌دان حرفه‌ای",
+      "bio": "بیست‌ودو ساعت بغل می‌کند و دو ساعت باقی را به فکر بغل بعدی است.",
+      "traits": [
+        "بغلی",
+        "تنبل",
+        "وفادار"
+      ],
+      "stats": {
+        "energy": 16,
+        "focus": 24,
+        "chaos": 6,
+        "charm": 99
+      },
+      "palette": {
+        "body": "#B4BEDB",
+        "belly": "#FFFFFF",
+        "accent": "#FFB2CC",
+        "cheek": "#FF9DB4"
+      },
+      "accessory": "none",
+      "personalityId": "sleepy",
+      "quotes": [
+        "درختم می‌شی؟‏",
+        "ولت نمی‌کنم",
+        "بغلِ شماره‌ی نهصد"
+      ],
+      "petQuotes": [
+        "چسبیدم! تموم شد",
+        "گوشم رو بناز"
+      ],
+      "feedQuotes": [
+        "برگ اکالیپتوس گرم",
+        "جویدن خسته‌ام کرد"
+      ],
+      "actionQuotes": {
+        "sleep": [
+          "تو خواب هم بغلتم"
+        ],
+        "love": [
+          "ولت نمی‌کنم، هیچ‌وقت"
+        ]
+      },
+      "onPetAction": "love",
+      "onFeedAction": "sleep"
+    },
+    {
+      "id": "mochi-noghli",
+      "name": "نقلی",
+      "species": "mochi",
+      "title": "خرگوش جیبی",
+      "bio": "توی جیب پالتوی زمستان زندگی می‌کند و هر سال با یک سکه‌ی فراموش‌شده سورپرایزت می‌کند.",
+      "traits": [
+        "کوچولو",
+        "ملایم",
+        "سورپرایزی"
+      ],
+      "stats": {
+        "energy": 60,
+        "focus": 40,
+        "chaos": 22,
+        "charm": 96
+      },
+      "palette": {
+        "body": "#CDEBB0",
+        "belly": "#FFFFF2",
+        "accent": "#FF9BB5",
+        "cheek": "#FF9BB5"
+      },
+      "accessory": "bow",
+      "personalityId": "sweetheart",
+      "quotes": [
+        "از جیبت سلام!‏",
+        "یه سکه پیدا کردم",
+        "زیپ رو نبند!‏"
+      ],
+      "petQuotes": [
+        "جام گرم شد",
+        "دوباره بذارم توی جیب"
+      ],
+      "feedQuotes": [
+        "هویج جیبی!‏",
+        "خرده‌نون پالتو"
+      ],
+      "actionQuotes": {
+        "peekaboo": [
+          "منو دیدی؟‏"
+        ],
+        "sleep": [
+          "جیبِ گرم... خُر"
+        ]
+      },
+      "onPetAction": "peekaboo",
+      "onFeedAction": "happy",
+      "pixelEdits": {
+        "11,10": "F",
+        "12,10": "F",
+        "10,9": "F",
+        "13,9": "F",
+        "9,18": "D",
+        "10,18": "D",
+        "11,18": "D",
+        "12,18": "D",
+        "13,18": "D",
+        "14,18": "D",
+        "9,17": "D",
+        "14,17": "D"
+      }
+    },
+    {
+      "id": "neko-neon",
+      "name": "نئون",
+      "species": "neko",
+      "title": "گربه‌ی چراغ‌های شهر",
+      "bio": "از تابلوی یک مغازه‌ی نیمه‌شب پایین پرید. هنوز وقتی خُرخُر می‌کند کمی چشمک می‌زند.",
+      "traits": [
+        "شبگرد",
+        "باحال",
+        "برقی"
+      ],
+      "stats": {
+        "energy": 93,
+        "focus": 34,
+        "chaos": 90,
+        "charm": 88
+      },
+      "palette": {
+        "body": "#6A5BD0",
+        "belly": "#D9F7FF",
+        "accent": "#36E0D0",
+        "cheek": "#FF7AC6"
+      },
+      "accessory": "none",
+      "personalityId": "chaotic",
+      "quotes": [
+        "بززز... میو",
+        "باز هستیم تا صبح",
+        "سایه‌ام صورتیه"
+      ],
+      "petQuotes": [
+        "خُر خُر ۶۰ هرتز",
+        "اتصالی کردم!‏"
+      ],
+      "feedQuotes": [
+        "ماهی نئونی!‏",
+        "باتری نو، ممنون"
+      ],
+      "actionQuotes": {
+        "run": [
+          "با سرعت نور!‏"
+        ],
+        "sleep": [
+          "تابلو: تعطیل است"
+        ]
+      },
+      "onPetAction": "happy",
+      "onFeedAction": "run",
+      "pixelEdits": {
+        "12,8": "#36E0D0",
+        "11,9": "#36E0D0",
+        "12,9": "#36E0D0",
+        "13,9": "#36E0D0",
+        "12,10": "#FF7AC6",
+        "11,11": "#FF7AC6"
+      }
+    },
+    {
+      "id": "chick-zarde",
+      "name": "زرده",
+      "species": "chick",
+      "title": "جوجه‌ی نیم‌بند",
+      "bio": "از تخم بیرون آمد، هوا سرد بود، نصفه برگشت. هنوز تکه‌ی پوسته را کلاه خودش می‌داند.",
+      "traits": [
+        "سرمایی",
+        "ساده‌دل",
+        "گرسنه"
+      ],
+      "stats": {
+        "energy": 32,
+        "focus": 20,
+        "chaos": 24,
+        "charm": 97
+      },
+      "palette": {
+        "body": "#FFF3C2",
+        "belly": "#FFFFFF",
+        "accent": "#FFA02E",
+        "cheek": "#FFB38A"
+      },
+      "accessory": "none",
+      "personalityId": "sleepy",
+      "quotes": [
+        "جیک؟‏",
+        "پوسته‌ام مد روزه",
+        "برگردم توی تخم؟‏"
+      ],
+      "petQuotes": [
+        "جیک جیک نرم",
+        "گرمم کردی"
+      ],
+      "feedQuotes": [
+        "دونه! یه دونه‌ی دیگه",
+        "نوکم پر شد"
+      ],
+      "actionQuotes": {
+        "think": [
+          "اول من یا مرغ؟‏"
+        ],
+        "sad": [
+          "جیکم درنمیاد"
+        ]
+      },
+      "onPetAction": "happy",
+      "onFeedAction": "eat",
+      "pixelEdits": {
+        "6,9": "W",
+        "17,9": "W",
+        "7,9": "W",
+        "16,9": "W",
+        "8,9": "W",
+        "15,9": "W",
+        "9,9": "W",
+        "14,9": "W",
+        "10,9": "W",
+        "13,9": "W",
+        "11,9": "W",
+        "12,9": "W",
+        "7,10": "W",
+        "16,10": "W",
+        "11,10": "W",
+        "12,10": "W"
+      }
+    },
+    {
+      "id": "bloop-mehi",
+      "name": "مهی",
+      "species": "bloop",
+      "title": "روح مهربان ایستگاه قطار",
+      "bio": "توی مه صبح منتظر قطاری است که به رؤیاها می‌رود. بلیتش همیشه مهمان خودش است.",
+      "traits": [
+        "مه‌آلود",
+        "مهربان",
+        "منتظر"
+      ],
+      "stats": {
+        "energy": 30,
+        "focus": 56,
+        "chaos": 9,
+        "charm": 94
+      },
+      "palette": {
+        "body": "#D7DDF2",
+        "belly": "#FFFFFF",
+        "accent": "#F2A7C3",
+        "cheek": "#FFA6BE"
+      },
+      "accessory": "none",
+      "personalityId": "shy",
+      "quotes": [
+        "بوو... ببخشید",
+        "قطار رؤیا کی میاد؟‏",
+        "از دیوار رد شدم، سلام"
+      ],
+      "petQuotes": [
+        "دستت ازم رد نشد!‏",
+        "بووو از خوشحالی"
+      ],
+      "feedQuotes": [
+        "بخار چای، ممنون",
+        "از توم رد شد!‏"
+      ],
+      "actionQuotes": {
+        "sad": [
+          "مه شدم...‏"
+        ],
+        "wave": [
+          "سوار شو، جا هست"
+        ]
+      },
+      "onPetAction": "love",
+      "onFeedAction": "happy",
+      "pixelEdits": {
+        "11,10": "H",
+        "12,10": "H",
+        "10,10": "H",
+        "13,10": "H",
+        "16,10": "W",
+        "17,10": "W",
+        "16,9": "W"
+      }
+    },
+    {
+      "id": "mecha-pichi",
+      "name": "پیچی",
+      "species": "mecha",
+      "title": "تعمیرکار دل‌ها",
+      "bio": "ربات کوچکی که پیچ شل ندارد ولی احساس شل زیاد دارد. دل شکسته را با چسب ستاره‌ای درست می‌کند.",
+      "traits": [
+        "دقیق",
+        "احساساتی",
+        "کمک‌رسان"
+      ],
+      "stats": {
+        "energy": 64,
+        "focus": 96,
+        "chaos": 20,
+        "charm": 89
+      },
+      "palette": {
+        "body": "#FFB59E",
+        "belly": "#A8FFE0",
+        "accent": "#FFD447",
+        "cheek": "#FF8FA3"
+      },
+      "accessory": "halo",
+      "personalityId": "workaholic",
+      "quotes": [
+        "بیپ! دلت سالمه؟‏",
+        "یه پیچ اضافه اومد",
+        "به‌روزرسانی: بغل ۲"
+      ],
+      "petQuotes": [
+        "سنسور ناز: فعال",
+        "خطا: خوشحالی زیاد"
+      ],
+      "feedQuotes": [
+        "روغن زیتون بکر",
+        "شارژ شد: صد درصد"
+      ],
+      "actionQuotes": {
+        "working": [
+          "سفتش کنم؟‏"
+        ],
+        "grumpy": [
+          "خطای ۴۰۴: صبر"
+        ]
+      },
+      "onPetAction": "wave",
+      "onFeedAction": "working",
+      "pixelEdits": {
+        "5,9": "Y",
+        "6,9": "Y",
+        "5,10": "Y",
+        "17,18": "R",
+        "6,18": "T",
+        "18,9": "g"
+      }
+    },
+    {
+      "id": "tabby-darchin",
+      "name": "دارچین",
+      "species": "tabby",
+      "title": "نانوای نیمه‌ی شب",
+      "bio": "با پنجه خمیر ورز می‌دهد و اسمش را گذاشته ماساژ نان. رول‌هایش همیشه شکل گربه‌اند.",
+      "traits": [
+        "خوش‌عطر",
+        "خونسرد",
+        "نانوا"
+      ],
+      "stats": {
+        "energy": 44,
+        "focus": 72,
+        "chaos": 30,
+        "charm": 93
+      },
+      "palette": {
+        "body": "#C98352",
+        "belly": "#FFE9CF",
+        "accent": "#F3B9A0",
+        "cheek": "#FF9C8C"
+      },
+      "accessory": "none",
+      "personalityId": "sassy",
+      "quotes": [
+        "ورز، ورز، ورز",
+        "توی نون مو نیست... شاید",
+        "فر داغه، من داغ‌ترم"
+      ],
+      "petQuotes": [
+        "این هم یه جور ورزه",
+        "خُر خُر دارچینی"
+      ],
+      "feedQuotes": [
+        "رول تازه! مال خودم",
+        "شکرش کمه"
+      ],
+      "actionQuotes": {
+        "working": [
+          "نون توی فره"
+        ],
+        "sleep": [
+          "کنار فر... گرم"
+        ]
+      },
+      "onPetAction": "love",
+      "onFeedAction": "teatime",
+      "pixelEdits": {
+        "11,17": "N",
+        "12,17": "N",
+        "10,18": "N",
+        "12,18": "N",
+        "13,18": "N",
+        "11,19": "N",
+        "12,19": "N"
+      }
+    },
+    {
+      "id": "kitty-nabat",
+      "name": "نبات",
+      "species": "kitty",
+      "title": "گربه‌ی شیشه‌ی آبنبات",
+      "bio": "توی شیشه‌ی آبنبات به دنیا آمد و هر بار که می‌خندد صدای زنگوله‌ی شکری می‌دهد.",
+      "traits": [
+        "شیرین",
+        "بلوری",
+        "بازیگوش"
+      ],
+      "stats": {
+        "energy": 78,
+        "focus": 32,
+        "chaos": 44,
+        "charm": 98
+      },
+      "palette": {
+        "body": "#BFEFF0",
+        "belly": "#FFFFFF",
+        "accent": "#FF9FD0",
+        "cheek": "#FF94B4"
+      },
+      "accessory": "bow",
+      "personalityId": "sweetheart",
+      "quotes": [
+        "جیرینگ! میو",
+        "در شیشه رو باز بذار",
+        "لیسم نزن، چسبیدم"
+      ],
+      "petQuotes": [
+        "جیرینگ جیرینگ!‏",
+        "شکرم آب شد"
+      ],
+      "feedQuotes": [
+        "آبنبات چوبی!‏",
+        "یکی توی لپم موند"
+      ],
+      "actionQuotes": {
+        "play": [
+          "توپ شکری!‏"
+        ],
+        "happy": [
+          "جیرینگ میو!‏"
+        ]
+      },
+      "onPetAction": "twinkle",
+      "onFeedAction": "happy",
+      "pixelEdits": {
+        "15,9": "W",
+        "16,9": "W",
+        "16,10": "W",
+        "7,9": "#FF9FD0",
+        "7,10": "W",
+        "8,9": "W",
+        "8,10": "#FF9FD0"
+      }
+    },
+    {
+      "id": "pup-ghasedak",
+      "name": "قاصدک",
+      "species": "pup",
+      "title": "پستچی خبرهای خوب",
+      "bio": "فقط خبر خوب می‌رساند. اگر خبری بد باشد، آن‌قدر دم تکان می‌دهد تا خوب شود.",
+      "traits": [
+        "وفادار",
+        "خوش‌خبر",
+        "تندپا"
+      ],
+      "stats": {
+        "energy": 98,
+        "focus": 46,
+        "chaos": 66,
+        "charm": 99
+      },
+      "palette": {
+        "body": "#F7F1E6",
+        "belly": "#FFFFFF",
+        "accent": "#8FB8DE",
+        "cheek": "#FFA7A0"
+      },
+      "accessory": "none",
+      "personalityId": "chaotic",
+      "quotes": [
+        "نامه داری! هاپ!‏",
+        "خبر خوب: تو هستی",
+        "دُمم زودتر رسید"
+      ],
+      "petQuotes": [
+        "تمبر بوس خورد!‏",
+        "هاپ هاپ هاپ!‏"
+      ],
+      "feedQuotes": [
+        "استخون پستی!‏",
+        "با پیک رسید؟‏"
+      ],
+      "actionQuotes": {
+        "run": [
+          "پست پیشتاز!‏"
+        ],
+        "wave": [
+          "بسته‌ی بغل آوردم"
+        ]
+      },
+      "onPetAction": "happy",
+      "onFeedAction": "run",
+      "pixelEdits": {
+        "9,17": "W",
+        "14,17": "W",
+        "10,17": "W",
+        "13,17": "W",
+        "11,17": "W",
+        "12,17": "W",
+        "9,18": "W",
+        "14,18": "W",
+        "9,19": "W",
+        "14,19": "W",
+        "10,19": "W",
+        "13,19": "W",
+        "11,19": "W",
+        "12,19": "W",
+        "10,18": "G",
+        "13,18": "G",
+        "11,18": "R",
+        "12,18": "R",
+        "8,17": "#8FB8DE",
+        "15,17": "#8FB8DE",
+        "8,18": "#8FB8DE",
+        "15,18": "#8FB8DE",
+        "8,19": "#8FB8DE",
+        "15,19": "#8FB8DE"
+      }
+    },
+    {
+      "id": "lop-laleh",
+      "name": "لاله",
+      "species": "lop",
+      "title": "رقاص دشت مهتاب",
+      "bio": "گوش‌هایش با موسیقی باد کوک می‌شود. شب‌ها برای شب‌تاب‌ها کلاس رقص رایگان دارد.",
+      "traits": [
+        "ظریف",
+        "موزون",
+        "رؤیایی"
+      ],
+      "stats": {
+        "energy": 74,
+        "focus": 52,
+        "chaos": 20,
+        "charm": 95
+      },
+      "palette": {
+        "body": "#C9B6F2",
+        "belly": "#FDF9FF",
+        "accent": "#FF9AA8",
+        "cheek": "#FF9FC0"
+      },
+      "accessory": "flower",
+      "personalityId": "shy",
+      "quotes": [
+        "یک، دو، سه، چرخش",
+        "باد امشب خوش‌ریتمه",
+        "گوشم آهنگ شنید"
+      ],
+      "petQuotes": [
+        "چرخیدم از ذوق",
+        "گوشم رو نوازش کن"
+      ],
+      "feedQuotes": [
+        "شبدر موزون",
+        "ترد و سه‌ضربی"
+      ],
+      "actionQuotes": {
+        "dance": [
+          "با من برقص...‏"
+        ],
+        "think": [
+          "گام بعدی چیه؟‏"
+        ]
+      },
+      "onPetAction": "dance",
+      "onFeedAction": "happy",
+      "pixelEdits": {
+        "12,8": "Y",
+        "11,9": "Y",
+        "11,10": "Y",
+        "12,11": "Y"
+      }
+    },
+    {
+      "id": "panda-shekari",
+      "name": "شکری",
+      "species": "panda",
+      "title": "نگهبان جنگل پشمک",
+      "bio": "بامبوهایش پشمکی‌اند؛ برای همین هیچ‌وقت لاغر نشده و هیچ‌وقت هم غمگین.",
+      "traits": [
+        "تپل",
+        "شاد",
+        "بی‌خیال"
+      ],
+      "stats": {
+        "energy": 26,
+        "focus": 28,
+        "chaos": 16,
+        "charm": 97
+      },
+      "palette": {
+        "body": "#FFF4F0",
+        "belly": "#FFFFFF",
+        "accent": "#6B3F63",
+        "cheek": "#FF9EB8"
+      },
+      "accessory": "none",
+      "personalityId": "sleepy",
+      "quotes": [
+        "بامبوی صورتی دیدی؟‏",
+        "غلت بزنم؟ زدم",
+        "زندگی شیرینه، جداً"
+      ],
+      "petQuotes": [
+        "شکمم رو بناز",
+        "غلت از خوشحالی"
+      ],
+      "feedQuotes": [
+        "پشمک سه‌قلو!‏",
+        "یکی برای تو... نه"
+      ],
+      "actionQuotes": {
+        "dance": [
+          "غلت، غلت، غلت"
+        ],
+        "sleep": [
+          "روی ابر پشمکی"
+        ]
+      },
+      "onPetAction": "boing",
+      "onFeedAction": "eat",
+      "pixelEdits": {
+        "10,8": "#FF9EB8",
+        "13,8": "#FF9EB8",
+        "10,9": "#FF9EB8",
+        "11,9": "#FF9EB8",
+        "12,9": "#FF9EB8",
+        "13,9": "#FF9EB8",
+        "11,10": "#FF9EB8",
+        "12,10": "#FF9EB8"
+      }
+    }
+  ],
+  "customActions": [
+    {
+      "id": "boing",
+      "name": "بوینگ!",
+      "icon": "zap",
+      "description": "پرش‌های ژله‌ای با فرود نرم.",
+      "fps": 7,
+      "loop": true,
+      "moveSpeed": 6,
+      "frames": [
+        {
+          "id": "boing-1",
+          "dy": 1,
+          "leg": "sit",
+          "armL": "out",
+          "armR": "out",
+          "eye": "closed",
+          "mouth": "flat"
+        },
+        {
+          "id": "boing-2",
+          "dy": -2,
+          "leg": "tuck",
+          "armL": "up",
+          "armR": "up",
+          "earMood": "up",
+          "eye": "wide",
+          "mouth": "open"
+        },
+        {
+          "id": "boing-3",
+          "dy": -5,
+          "leg": "tuck",
+          "armL": "up",
+          "armR": "up",
+          "earMood": "up",
+          "eye": "happy",
+          "mouth": "open"
+        },
+        {
+          "id": "boing-4",
+          "dy": -2,
+          "leg": "tuck",
+          "armL": "out",
+          "armR": "out",
+          "eye": "happy",
+          "mouth": "open"
+        },
+        {
+          "id": "boing-5",
+          "dy": 1,
+          "leg": "sit",
+          "earMood": "droop",
+          "eye": "happy",
+          "mouth": "cat"
+        }
+      ]
+    },
+    {
+      "id": "twinkle",
+      "name": "چشمک ستاره‌ای",
+      "icon": "star",
+      "description": "چشمک می‌زند و دورش ستاره می‌ریزد.",
+      "fps": 4,
+      "loop": true,
+      "moveSpeed": 0,
+      "frames": [
+        {
+          "id": "twinkle-1",
+          "eye": "happy",
+          "emote": "sparkle",
+          "armL": "hold",
+          "armR": "hold"
+        },
+        {
+          "id": "twinkle-2",
+          "dy": -1,
+          "eye": "wink",
+          "mouth": "cat",
+          "armL": "wave",
+          "earMood": "up",
+          "emote": "sparkle",
+          "overrides": {
+            "1,14": "P",
+            "22,12": "P"
+          }
+        },
+        {
+          "id": "twinkle-3",
+          "dy": -2,
+          "eye": "happy",
+          "mouth": "open",
+          "armL": "up",
+          "armR": "up",
+          "earMood": "up",
+          "emote": "sparkle",
+          "overrides": {
+            "2,12": "T",
+            "21,15": "T"
+          }
+        },
+        {
+          "id": "twinkle-4",
+          "dy": -1,
+          "eye": "wink",
+          "mouth": "smile",
+          "armR": "wave",
+          "emote": "sparkle"
+        }
+      ]
+    },
+    {
+      "id": "teatime",
+      "name": "عصرانه",
+      "icon": "cookie",
+      "description": "یک استکان گرم و یک نفس عمیق.",
+      "fps": 3,
+      "loop": true,
+      "moveSpeed": 0,
+      "frames": [
+        {
+          "id": "teatime-1",
+          "prop": "coffee",
+          "armL": "hold",
+          "armR": "hold"
+        },
+        {
+          "id": "teatime-2",
+          "prop": "coffee",
+          "armL": "hold",
+          "armR": "hold",
+          "eye": "closed",
+          "mouth": "o"
+        },
+        {
+          "id": "teatime-3",
+          "dy": -1,
+          "prop": "coffee",
+          "armL": "hold",
+          "armR": "hold",
+          "eye": "happy",
+          "mouth": "smile",
+          "earMood": "up"
+        }
+      ]
+    },
+    {
+      "id": "bouquet",
+      "name": "گل برای تو",
+      "icon": "heart",
+      "description": "با خجالت یک دسته‌گل تعارف می‌کند.",
+      "fps": 3,
+      "loop": true,
+      "moveSpeed": 0,
+      "frames": [
+        {
+          "id": "bouquet-1",
+          "dx": -1,
+          "prop": "flower",
+          "eye": "happy",
+          "armL": "hold",
+          "armR": "hold"
+        },
+        {
+          "id": "bouquet-2",
+          "prop": "flower",
+          "eye": "heart",
+          "mouth": "cat",
+          "emote": "hearts",
+          "armL": "hold",
+          "armR": "hold",
+          "earMood": "up"
+        },
+        {
+          "id": "bouquet-3",
+          "dx": 1,
+          "dy": -1,
+          "prop": "flower",
+          "eye": "wink",
+          "emote": "hearts",
+          "armL": "hold",
+          "armR": "hold"
+        }
+      ]
+    },
+    {
+      "id": "peekaboo",
+      "name": "دالی!",
+      "icon": "hand",
+      "description": "قایم می‌شود و ناگهان دالی می‌کند.",
+      "fps": 4,
+      "loop": true,
+      "moveSpeed": 0,
+      "frames": [
+        {
+          "id": "peekaboo-1",
+          "dy": 3,
+          "leg": "sit",
+          "earMood": "droop",
+          "eye": "closed",
+          "mouth": "flat",
+          "armL": "hold",
+          "armR": "hold"
+        },
+        {
+          "id": "peekaboo-2",
+          "dy": 3,
+          "dx": -1,
+          "leg": "sit",
+          "earMood": "droop",
+          "eye": "closed",
+          "mouth": "smile",
+          "armL": "hold",
+          "armR": "hold"
+        },
+        {
+          "id": "peekaboo-3",
+          "dy": 1,
+          "leg": "sit",
+          "eye": "wide",
+          "mouth": "o"
+        },
+        {
+          "id": "peekaboo-4",
+          "dy": -3,
+          "leg": "tuck",
+          "earMood": "up",
+          "armL": "up",
+          "armR": "up",
+          "eye": "wide",
+          "mouth": "open",
+          "emote": "sparkle"
+        },
+        {
+          "id": "peekaboo-5",
+          "eye": "happy",
+          "mouth": "cat",
+          "armL": "wave"
+        }
+      ]
+    },
+    {
+      "id": "sneeze",
+      "name": "هاپچه",
+      "icon": "cloudRain",
+      "description": "آ... آ... هاپچه!",
+      "fps": 5,
+      "loop": true,
+      "moveSpeed": 0,
+      "frames": [
+        {
+          "id": "sneeze-1",
+          "eye": "normal",
+          "mouth": "o"
+        },
+        {
+          "id": "sneeze-2",
+          "dy": -1,
+          "eye": "closed",
+          "mouth": "o",
+          "earMood": "up"
+        },
+        {
+          "id": "sneeze-3",
+          "dy": -2,
+          "eye": "closed",
+          "mouth": "open",
+          "earMood": "up"
+        },
+        {
+          "id": "sneeze-4",
+          "dy": 1,
+          "dx": 2,
+          "leg": "sit",
+          "eye": "closed",
+          "mouth": "open",
+          "earMood": "droop",
+          "armL": "out",
+          "armR": "out",
+          "emote": "steam"
+        },
+        {
+          "id": "sneeze-5",
+          "eye": "wide",
+          "mouth": "flat"
+        },
+        {
+          "id": "sneeze-6",
+          "eye": "happy",
+          "mouth": "smile"
+        }
+      ]
+    },
+    {
+      "id": "moonwalk",
+      "name": "مهتاب‌گردی",
+      "icon": "moon",
+      "description": "راه رفتن نرم با نُت‌های مهتابی.",
+      "fps": 6,
+      "loop": true,
+      "moveSpeed": 9,
+      "frames": [
+        {
+          "id": "moonwalk-1",
+          "leg": "left",
+          "dx": -1,
+          "eye": "closed",
+          "mouth": "cat",
+          "armL": "out",
+          "emote": "note"
+        },
+        {
+          "id": "moonwalk-2",
+          "dy": -1,
+          "leg": "stand",
+          "eye": "closed",
+          "mouth": "cat",
+          "emote": "note"
+        },
+        {
+          "id": "moonwalk-3",
+          "leg": "right",
+          "dx": 1,
+          "eye": "wink",
+          "mouth": "cat",
+          "armR": "out",
+          "emote": "note"
+        },
+        {
+          "id": "moonwalk-4",
+          "dy": -1,
+          "leg": "stand",
+          "eye": "happy",
+          "mouth": "open",
+          "emote": "note"
+        }
+      ]
+    },
+    {
+      "id": "cozybook",
+      "name": "قصه‌خوانی",
+      "icon": "sparkles",
+      "description": "غرق یک قصه‌ی کوچک می‌شود.",
+      "fps": 2,
+      "loop": true,
+      "moveSpeed": 0,
+      "frames": [
+        {
+          "id": "cozybook-1",
+          "leg": "sit",
+          "prop": "book",
+          "eye": "focus"
+        },
+        {
+          "id": "cozybook-2",
+          "leg": "sit",
+          "prop": "book",
+          "eye": "normal",
+          "mouth": "o",
+          "emote": "question"
+        },
+        {
+          "id": "cozybook-3",
+          "leg": "sit",
+          "dy": -1,
+          "prop": "book",
+          "eye": "happy",
+          "mouth": "open",
+          "earMood": "up",
+          "emote": "sparkle"
+        }
+      ]
+    }
+  ]
+}
