@@ -14,10 +14,12 @@ import { RoomPicker } from './components/RoomPicker';
 import { PetDragDemo } from './components/PetDragDemo';
 import {
   CATALOG_PETS,
+  CATALOG_SPECIES,
   createCatalogPets,
   createCatalogActions,
   registerCatalogSpecies,
 } from './pets/catalog';
+import { CATALOG_REVISION, migrateCatalogSave } from './pets/catalogMigration';
 import { DemoShell, type DemoView } from './components/DemoShell';
 import { playSfx, setSoundMuted } from './utils/sound';
 import { useReducedMotion } from './hooks/useReducedMotion';
@@ -63,7 +65,7 @@ function sanitizeCustomAction(raw: unknown): ActionDef | null {
     fps: typeof r.fps === 'number' ? Math.max(1, Math.min(16, r.fps)) : 6,
     loop: typeof r.loop === 'boolean' ? r.loop : true,
     moveSpeed: typeof r.moveSpeed === 'number' ? Math.max(0, Math.min(36, r.moveSpeed)) : 0,
-    frames: (r.frames as unknown[]).slice(0, 12).map((f) => {
+    frames: (r.frames as unknown[]).slice(0, 64).map((f) => {
       const obj = (f && typeof f === 'object' ? f : {}) as Record<string, unknown>;
       return makeFrame({
         ...(obj as object),
@@ -153,13 +155,14 @@ function loadInitial() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const data = JSON.parse(raw);
-      registerSpeciesList(data.species);
+      const upgraded = migrateCatalogSave(data, basePets, CATALOG_SPECIES);
+      registerSpeciesList(upgraded.species);
       const savedActions = (Array.isArray(data.customActions) ? data.customActions : [])
         .map(sanitizeCustomAction)
         .filter(Boolean) as ActionDef[];
       const savedActionIds = new Set(savedActions.map((a) => a.id));
       return {
-        pets: mergePets(data.pets, basePets),
+        pets: mergePets(upgraded.pets, basePets),
         customActions: [...createCatalogActions().filter((a) => !savedActionIds.has(a.id)), ...savedActions],
         scene: (['lab', 'night', 'meadow', 'arcade'].includes(data.scene) ? data.scene : 'lab') as SceneId,
         bond: data.bond && typeof data.bond === 'object' ? data.bond : {},
@@ -227,7 +230,7 @@ export default function App() {
     try {
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ species: getCustomSpecies(), pets, customActions, scene, bond }),
+        JSON.stringify({ catalogRevision: CATALOG_REVISION, species: getCustomSpecies(), pets, customActions, scene, bond }),
       );
     } catch {
       // ignore storage quota

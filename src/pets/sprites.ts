@@ -397,21 +397,63 @@ export function validateSpecies(def: Partial<CustomSpeciesDef>): string[] {
   return errs;
 }
 
-/** Use a species' authored frames and timing for this action, when available.
- * Other actions (including user-created moves) keep their normal poses and timing.
- * Explicit sprite frames are already resolved, so editing or exporting them is lossless. */
+/** Semantic body fallbacks. Effects/props remain those of the selected action. */
+const BODY_FALLBACKS: Record<string, string[]> = {
+  run: ['walk'], love: ['happy'], wave: ['happy'], dance: ['happy'],
+  jump: ['happy'], sad: ['sleep'], grumpy: ['idle'],
+  working: ['idle'], typing: ['idle'], think: ['idle'],
+  eat: ['idle'], play: ['happy'],
+};
+
+export function getSpeciesAnimationIds(species: PetSpecies): string[] {
+  return Object.keys(CUSTOM_SPECIES.get(species)?.pixelArt?.animations ?? {});
+}
+
+/** Pick real authored art rather than an unsupported personality pose in roster previews. */
+export function getSpeciesPreviewAction(species: PetSpecies, preferred = 'idle'): string {
+  const ids = getSpeciesAnimationIds(species);
+  if (!ids.length || ids.includes(preferred)) return preferred;
+  return BODY_FALLBACKS[preferred]?.find((id) => ids.includes(id)) ?? 'idle';
+}
+
+export function getSpeciesActionInfo(species: PetSpecies, action: ActionDef): {
+  kind: 'authored' | 'adapted' | 'procedural' | 'custom'; actionId: string;
+} {
+  if (action.animationSource) return action.animationSource;
+  // Explicit frame art belongs to the action, not to the preview model's species.
+  if (action.frames.some((frame) => frame.sprite)) return { kind: 'custom', actionId: action.id };
+  const ids = getSpeciesAnimationIds(species);
+  if (!ids.length) return { kind: action.category === 'custom' ? 'custom' : 'procedural', actionId: action.id };
+  return { kind: ids.includes(action.id) ? 'authored' : 'adapted', actionId: getSpeciesPreviewAction(species, action.id) };
+}
+
+/** Keep authored bodies alive during generic moves too. Native actions use their exact
+ * frames/timing; adapted actions combine a semantic body cycle with original effects,
+ * props, paint and movement. Explicit sprite remixes are never replaced. */
 export function resolveSpeciesAction(species: PetSpecies, action: ActionDef): ActionDef {
   if (action.frames.some((frame) => frame.sprite)) return action;
   const art = CUSTOM_SPECIES.get(species)?.pixelArt;
-  const animation = art?.animations[action.id];
-  if (!art || !animation) return action;
+  if (!art) return action;
+  const info = getSpeciesActionInfo(species, action);
+  const animation = art.animations[info.actionId];
+  if (!animation) return action;
+  const native = info.kind === 'authored';
+  const effects = action.frames.length ? action.frames : [{ id: 'fallback' }];
+  // A common-multiple cycle preserves every authored and effect frame (bounded to 64).
+  const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : a;
+  const count = native ? animation.frames.length : Math.min(64,
+    animation.frames.length * effects.length / gcd(animation.frames.length, effects.length));
   return {
     ...action,
-    fps: animation.fps,
-    loop: animation.loop,
-    frames: animation.frames.map((rows, index) => ({
+    animationSource: { kind: native ? 'authored' : 'adapted', actionId: info.actionId },
+    fps: native ? animation.fps : action.id === 'run'
+      ? Math.min(16, animation.fps * 1.5)
+      : Math.min(8, Math.max(animation.fps, Math.min(action.fps, 6))),
+    loop: native ? animation.loop : action.loop,
+    frames: Array.from({ length: count }, (_, index) => ({
+      ...(native ? {} : effects[index % effects.length]),
       id: `${action.id}-${index + 1}`,
-      sprite: { rows, palette: art.palette, paletteSlots: art.paletteSlots },
+      sprite: { rows: animation.frames[index % animation.frames.length], palette: art.palette, paletteSlots: art.paletteSlots },
     })),
   };
 }

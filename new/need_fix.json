@@ -7080,9 +7080,55 @@
                 "......XHHHHHHHHHHX......",
                 ".....XHHBEBXXBEBHHX.....",
                 ".....XHHBWBXXBWBHHX.....",
+                "...XUXUUBCBXXBCBUUX.....",
+                "..XUUUUUWWWWWWWWUUUX....",
+                "...XXXWWWWWWWWWWWWX.....",
+                "....XWWWWWWWWWWWWWWX....",
+                ".....XSSSSSSSSSSSSX.....",
+                "......XXXXXXXXXXXX......",
+                "........................",
+                "........................",
+                "........................",
+                "........................"
+              ],
+              [
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                ".........XXXXXX.........",
+                ".......XXHHHHHHXX.......",
+                "......XHHHHHHHHHHX......",
+                ".....XHHBEBXXBEBHHX.....",
+                ".....XHHBWBXXBWBHHX.....",
                 ".....XUUBCBXXBCBUUX.....",
                 "....XUUUWWWWWWWWUUUX....",
                 ".....XWWWWWWWWWWWWX.....",
+                "....XWWWWWWWWWWWWWWX....",
+                ".....XSSSSSSSSSSSSX.....",
+                "......XXXXXXXXXXXX......",
+                "........................",
+                "........................",
+                "........................",
+                "........................"
+              ],
+              [
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                ".........XXXXXX.........",
+                ".......XXHHHHHHXX.......",
+                "......XHHHHHHHHHHX......",
+                ".....XHHBEBXXBEBHHX.....",
+                ".....XHHBWBXXBWBHHX.....",
+                ".....XUUBCBXXBCBUUXUX...",
+                "....XUUUWWWWWWWWUUUUUX..",
+                ".....XWWWWWWWWWWWWXXX...",
                 "....XWWWWWWWWWWWWWWX....",
                 ".....XSSSSSSSSSSSSX.....",
                 "......XXXXXXXXXXXX......",
@@ -7280,8 +7326,54 @@
                 "........................",
                 "........................",
                 "........................",
+                "...........FF...........",
+                "..........XFFX..........",
+                "..........XBBX..........",
+                ".........XXBBXX.........",
+                "......XX.XBBBBX.XX......",
+                ".....XBX.XBBBBX.XBX.....",
+                ".....XBXXXBBBXBXXBX.....",
+                ".....XBXBXBEEXBXBBX.....",
+                "......XXXBBBBBBXXX......",
+                "........XBBBBBBX........",
+                ".......XXXXXXXXXX.......",
+                "......XPPPPPPPPPPX......",
+                "......XPPPPPPPPPPX......",
+                "......XQQQQQQQQQQX......",
+                ".......XXXXXXXXXX.......",
+                "........................"
+              ],
+              [
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "........................",
                 "........................",
                 "...........FF...........",
+                "..........XFFX..........",
+                ".........XXBBXX.........",
+                "......XX.XBBBBX.XX......",
+                ".....XBX.XBBBBX.XBX.....",
+                ".....XBXXXBEEXBXXBX.....",
+                ".....XBXBXBEEXBXBBX.....",
+                "......XXXBBBBBBXXX......",
+                "........XBBBBBBX........",
+                ".......XXXXXXXXXX.......",
+                "......XPPPPPPPPPPX......",
+                "......XPPPPPPPPPPX......",
+                "......XQQQQQQQQQQX......",
+                ".......XXXXXXXXXX.......",
+                "........................"
+              ],
+              [
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "..........FF............",
                 "..........XFFX..........",
                 ".........XXBBXX.........",
                 "......XX.XBBBBX.XX......",
@@ -7335,6 +7427,29 @@
                 "........................",
                 "...........FF...........",
                 "..........XFFX..........",
+                "......XX.XXBBXX.........",
+                ".....XBX.XBBBBX.........",
+                ".....XBX.XBBBBX.XX......",
+                ".....XBXXXBEEXBXXBX.....",
+                ".....XBBBXBEEXBBBBX.....",
+                "......XXXBBBBBBXXX......",
+                "........XBBBBBBX........",
+                ".......XXXXXXXXXX.......",
+                "......XPPPPPPPPPPX......",
+                "......XQQQQQQQQQQX......",
+                ".........XXXXXXXX.......",
+                "...............XX.......",
+                "........................"
+              ],
+              [
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "...........FF...........",
+                "..........XFFX..........",
                 ".........XXBBXX.........",
                 "......XX.XBBBBX.XX......",
                 ".....XBX.XBBBBX.XBX.....",
@@ -7347,6 +7462,29 @@
                 "......XQQQQQQQQQQX......",
                 ".......XXXXXXXXXX.......",
                 "........................",
+                "........................"
+              ],
+              [
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "...........FF...........",
+                "..........XFFX..........",
+                ".........XXBBXX.XX......",
+                ".........XBBBBX.XBX.....",
+                "......XX.XBBBBX.XBX.....",
+                ".....XBXXXBEEXBXXBX.....",
+                ".....XBBBXBEEXBBBBX.....",
+                "......XXXBBBBBBXXX......",
+                "........XBBBBBBX........",
+                ".......XXXXXXXXXX.......",
+                "......XPPPPPPPPPPX......",
+                "......XQQQQQQQQQQX......",
+                ".......XXXXXXXX.........",
+                ".......XX...............",
                 "........................"
               ]
             ]
@@ -22463,10 +22601,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 77,
+        "focus": 21,
+        "chaos": 72,
+        "charm": 69
       },
       "palette": {
         "body": "#ff8da1",
@@ -22475,7 +22613,7 @@
         "cheek": "#ff3366"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "chaotic",
       "quotes": [
         "Let’s play with my sparkly sea pebble!",
         "A little adventure?"
@@ -22508,10 +22646,10 @@
         "Juicy apples."
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 80,
+        "focus": 25,
+        "chaos": 77,
+        "charm": 75
       },
       "palette": {
         "body": "#d94e28",
@@ -22520,7 +22658,7 @@
         "cheek": "#ff7a5c"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "chaotic",
       "quotes": [
         "Let’s play with my rope swing!",
         "A little adventure?"
@@ -22553,10 +22691,10 @@
         "A bouncy heart"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 83,
+        "focus": 29,
+        "chaos": 82,
+        "charm": 81
       },
       "palette": {
         "body": "#e89d46",
@@ -22565,7 +22703,7 @@
         "cheek": "#ffaebb"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "chaotic",
       "quotes": [
         "Let’s play with my squeaky tennis ball!",
         "A little adventure?"
@@ -22598,10 +22736,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
+        "energy": 73,
         "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "chaos": 69,
+        "charm": 98
       },
       "palette": {
         "body": "#242b3d",
@@ -22610,7 +22748,7 @@
         "cheek": "#ff85a2"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "sassy",
       "quotes": [
         "Let’s play with my snow globe!",
         "A little adventure?"
@@ -22643,10 +22781,10 @@
         "Leaves a sparkly trail wherever it hops and loves warm"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 66,
+        "focus": 53,
+        "chaos": 34,
+        "charm": 84
       },
       "palette": {
         "body": "#6ee334",
@@ -22688,10 +22826,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 92,
+        "focus": 41,
+        "chaos": 74,
+        "charm": 76
       },
       "palette": {
         "body": "#f26b1d",
@@ -22700,7 +22838,7 @@
         "cheek": "#ffaebb"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "chaotic",
       "quotes": [
         "Let’s play with my pinecone!",
         "A little adventure?"
@@ -22733,10 +22871,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 95,
+        "focus": 22,
+        "chaos": 79,
+        "charm": 82
       },
       "palette": {
         "body": "#fed831",
@@ -22745,7 +22883,7 @@
         "cheek": "#ff9c6b"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "chaotic",
       "quotes": [
         "Let’s play with my yellow rain hat!",
         "A little adventure?"
@@ -22778,10 +22916,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 48,
+        "focus": 59,
+        "chaos": 23,
+        "charm": 98
       },
       "palette": {
         "body": "#d92b3a",
@@ -22790,7 +22928,7 @@
         "cheek": "#ff8594"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "shy",
       "quotes": [
         "Let’s play with my moss pillow!",
         "A little adventure?"
@@ -22823,10 +22961,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 15,
+        "focus": 45,
+        "chaos": 23,
+        "charm": 74
       },
       "palette": {
         "body": "#f5f5f5",
@@ -22835,7 +22973,7 @@
         "cheek": "#ffaebb"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "sleepy",
       "quotes": [
         "Let’s play with my feather wand!",
         "A little adventure?"
@@ -22868,10 +23006,10 @@
         "But always stands out with a warm and loving heart."
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 31,
+        "focus": 67,
+        "chaos": 33,
+        "charm": 87
       },
       "palette": {
         "body": "#2ec98b",
@@ -22880,7 +23018,7 @@
         "cheek": "#ff8fa3"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "shy",
       "quotes": [
         "Let’s play with my kaleidoscope!",
         "A little adventure?"
@@ -22913,10 +23051,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 51,
+        "focus": 96,
+        "chaos": 23,
+        "charm": 79
       },
       "palette": {
         "body": "#8b572a",
@@ -22925,7 +23063,7 @@
         "cheek": "#ffaebb"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "workaholic",
       "quotes": [
         "Let’s play with my old pocket watch!",
         "A little adventure?"
@@ -22958,9 +23096,9 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
+        "energy": 54,
+        "focus": 100,
+        "chaos": 28,
         "charm": 85
       },
       "palette": {
@@ -22970,7 +23108,7 @@
         "cheek": "#ff7aa8"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "workaholic",
       "quotes": [
         "Let’s play with my rainbow seashell!",
         "A little adventure?"
@@ -23003,10 +23141,10 @@
         "Colorful party confetti."
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 90,
+        "focus": 23,
+        "chaos": 86,
+        "charm": 72
       },
       "palette": {
         "body": "#2bb86b",
@@ -23015,7 +23153,7 @@
         "cheek": "#ffaebb"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "chaotic",
       "quotes": [
         "Let’s play with my glowing crystal!",
         "A little adventure?"
@@ -23048,10 +23186,10 @@
         "Thumps its back foot gently whenever it spots freshly picked sweet clover."
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 70,
+        "focus": 43,
+        "chaos": 33,
+        "charm": 92
       },
       "palette": {
         "body": "#fefefe",
@@ -23093,10 +23231,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 63,
+        "focus": 89,
+        "chaos": 20,
+        "charm": 80
       },
       "palette": {
         "body": "#fabc1e",
@@ -23105,7 +23243,7 @@
         "cheek": "#ffffff"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "workaholic",
       "quotes": [
         "Let’s play with my velvet sunflower!",
         "A little adventure?"
@@ -23138,10 +23276,10 @@
         "Most reassuring bear hugs in the entire forest."
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 76,
+        "focus": 51,
+        "chaos": 20,
+        "charm": 100
       },
       "palette": {
         "body": "#824e2c",
@@ -23183,10 +23321,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
+        "energy": 56,
         "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "chaos": 25,
+        "charm": 87
       },
       "palette": {
         "body": "#d4f3f7",
@@ -23228,10 +23366,10 @@
         "Carries sweet red apples on its back for friends."
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 59,
+        "focus": 59,
+        "chaos": 30,
+        "charm": 93
       },
       "palette": {
         "body": "#613d23",
@@ -23273,10 +23411,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 22,
+        "focus": 39,
+        "chaos": 27,
+        "charm": 88
       },
       "palette": {
         "body": "#9ca6ad",
@@ -23285,7 +23423,7 @@
         "cheek": "#fca4b4"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "sleepy",
       "quotes": [
         "Let’s play with my tree branch cushion!",
         "A little adventure?"
@@ -23319,9 +23457,9 @@
       ],
       "stats": {
         "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "focus": 44,
+        "chaos": 17,
+        "charm": 100
       },
       "palette": {
         "body": "#45b1c7",
@@ -23363,10 +23501,10 @@
         "Thriving botanical moss garden upon her shell."
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 28,
+        "focus": 47,
+        "chaos": 14,
+        "charm": 77
       },
       "palette": {
         "body": "#4b8a36",
@@ -23375,7 +23513,7 @@
         "cheek": "#ffaebb"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "sleepy",
       "quotes": [
         "Let’s play with my smooth river stone!",
         "A little adventure?"
@@ -23408,10 +23546,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 81,
+        "focus": 58,
+        "chaos": 67,
+        "charm": 91
       },
       "palette": {
         "body": "#48356b",
@@ -23420,7 +23558,7 @@
         "cheek": "#ffaebb"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "sassy",
       "quotes": [
         "Let’s play with my little silver bell!",
         "A little adventure?"
@@ -23453,10 +23591,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 47,
+        "focus": 73,
+        "chaos": 29,
+        "charm": 96
       },
       "palette": {
         "body": "#b8743b",
@@ -23465,7 +23603,7 @@
         "cheek": "#fca490"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "shy",
       "quotes": [
         "Let’s play with my flower garland!",
         "A little adventure?"
@@ -23498,10 +23636,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 77,
+        "focus": 21,
+        "chaos": 72,
+        "charm": 69
       },
       "palette": {
         "body": "#fff066",
@@ -23510,7 +23648,7 @@
         "cheek": "#ff9e8a"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "chaotic",
       "quotes": [
         "Let’s play with my straw nest!",
         "A little adventure?"
@@ -23543,10 +23681,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 47,
+        "focus": 83,
+        "chaos": 24,
+        "charm": 71
       },
       "palette": {
         "body": "#2fa8a1",
@@ -23555,7 +23693,7 @@
         "cheek": "#ffaebb"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "workaholic",
       "quotes": [
         "Let’s play with my brown fedora!",
         "A little adventure?"
@@ -23588,10 +23726,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 83,
+        "focus": 29,
+        "chaos": 82,
+        "charm": 81
       },
       "palette": {
         "body": "#8e979e",
@@ -23600,7 +23738,7 @@
         "cheek": "#f2a0b0"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "chaotic",
       "quotes": [
         "Let’s play with my vintage key!",
         "A little adventure?"
@@ -23633,10 +23771,10 @@
         "Peaceful dreams."
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 36,
+        "focus": 66,
+        "chaos": 26,
+        "charm": 97
       },
       "palette": {
         "body": "#ffffff",
@@ -23645,7 +23783,7 @@
         "cheek": "#ffa6d5"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "shy",
       "quotes": [
         "Let’s play with my prism pendant!",
         "A little adventure?"
@@ -23678,10 +23816,10 @@
         "Then floats gracefully with an apologetic grin."
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 39,
+        "focus": 70,
+        "chaos": 31,
+        "charm": 80
       },
       "palette": {
         "body": "#fed836",
@@ -23690,7 +23828,7 @@
         "cheek": "#ff8a80"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "shy",
       "quotes": [
         "Let’s play with my coral ring!",
         "A little adventure?"
@@ -23723,10 +23861,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 29,
+        "focus": 56,
+        "chaos": 8,
+        "charm": 79
       },
       "palette": {
         "body": "#3da649",
@@ -23735,7 +23873,7 @@
         "cheek": "#ffaebb"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "sleepy",
       "quotes": [
         "Let’s play with my clay saucer!",
         "A little adventure?"
@@ -23768,10 +23906,10 @@
         "Friendly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 95,
+        "focus": 22,
+        "chaos": 79,
+        "charm": 82
       },
       "palette": {
         "body": "#e6a147",
@@ -23780,7 +23918,7 @@
         "cheek": "#ffaebb"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "chaotic",
       "quotes": [
         "Let’s play with my spinning wheel!",
         "A little adventure?"
@@ -23813,10 +23951,10 @@
         "Affectionate"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 75,
+        "focus": 42,
+        "chaos": 26,
+        "charm": 100
       },
       "palette": {
         "body": "#8c5d42",
@@ -23862,9 +24000,9 @@
       ],
       "stats": {
         "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "focus": 52,
+        "chaos": 71,
+        "charm": 82
       },
       "palette": {
         "body": "#e68a2e",
@@ -23873,7 +24011,7 @@
         "cheek": "#ff8c9e"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "sassy",
       "quotes": [
         "Let’s play with my squeaky toast!",
         "A little adventure?"
@@ -23909,10 +24047,10 @@
         "Unbothered"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 18,
+        "focus": 49,
+        "chaos": 28,
+        "charm": 80
       },
       "palette": {
         "body": "#9c6947",
@@ -23921,7 +24059,7 @@
         "cheek": "#f59393"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "sleepy",
       "quotes": [
         "Let’s play with my warm wooden tub!",
         "A little adventure?"
@@ -23957,10 +24095,10 @@
         "Gentle"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 34,
+        "focus": 71,
+        "chaos": 15,
+        "charm": 93
       },
       "palette": {
         "body": "#5c9be6",
@@ -23969,7 +24107,7 @@
         "cheek": "#ff99b8"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "shy",
       "quotes": [
         "Let’s play with my starlight ring!",
         "A little adventure?"
@@ -24005,10 +24143,10 @@
         "Cozy"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 74,
+        "focus": 64,
+        "chaos": 63,
+        "charm": 100
       },
       "palette": {
         "body": "#fff5f8",
@@ -24017,7 +24155,7 @@
         "cheek": "#ff8cb6"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "sassy",
       "quotes": [
         "Let’s play with my rainbow pom-pom!",
         "A little adventure?"
@@ -24053,10 +24191,10 @@
         "Cheerful"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 90,
+        "focus": 23,
+        "chaos": 86,
+        "charm": 72
       },
       "palette": {
         "body": "#e8f0f5",
@@ -24065,7 +24203,7 @@
         "cheek": "#ffa6b8"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "chaotic",
       "quotes": [
         "Let’s play with my striped beach ball!",
         "A little adventure?"
@@ -24101,10 +24239,10 @@
         "Curious"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 93,
+        "focus": 27,
+        "chaos": 91,
+        "charm": 78
       },
       "palette": {
         "body": "#f5cf9d",
@@ -24113,7 +24251,7 @@
         "cheek": "#ff8c99"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "chaotic",
       "quotes": [
         "Let’s play with my feather wand!",
         "A little adventure?"
@@ -24149,10 +24287,10 @@
         "Rhythmic"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 83,
+        "focus": 53,
+        "chaos": 55,
+        "charm": 95
       },
       "palette": {
         "body": "#f24949",
@@ -24161,7 +24299,7 @@
         "cheek": "#ff9eb5"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "sassy",
       "quotes": [
         "Let’s play with my mini conch shell!",
         "A little adventure?"
@@ -24197,10 +24335,10 @@
         "Luminous"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 49,
+        "focus": 68,
+        "chaos": 17,
+        "charm": 100
       },
       "palette": {
         "body": "#d485ff",
@@ -24209,7 +24347,7 @@
         "cheek": "#ff8fd1"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "shy",
       "quotes": [
         "Let’s play with my bubble wand!",
         "A little adventure?"
@@ -24245,10 +24383,10 @@
         "Energetic"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 79,
+        "focus": 39,
+        "chaos": 83,
+        "charm": 73
       },
       "palette": {
         "body": "#e82e3d",
@@ -24257,7 +24395,7 @@
         "cheek": "#ff99a8"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "chaotic",
       "quotes": [
         "Let’s play with my daisy petal boat!",
         "A little adventure?"
@@ -24293,10 +24431,10 @@
         "Artistic"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 49,
+        "focus": 100,
+        "chaos": 35,
+        "charm": 75
       },
       "palette": {
         "body": "#b8e386",
@@ -24305,7 +24443,7 @@
         "cheek": "#ff9eb0"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "workaholic",
       "quotes": [
         "Let’s play with my painted marble!",
         "A little adventure?"
@@ -24341,10 +24479,10 @@
         "Round"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 35,
+        "focus": 57,
+        "chaos": 32,
+        "charm": 95
       },
       "palette": {
         "body": "#915e38",
@@ -24353,7 +24491,7 @@
         "cheek": "#ff9494"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "shy",
       "quotes": [
         "Let’s play with my mossy twig!",
         "A little adventure?"
@@ -24389,10 +24527,10 @@
         "Musical"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 75,
+        "focus": 50,
+        "chaos": 57,
+        "charm": 100
       },
       "palette": {
         "body": "#4790e8",
@@ -24401,7 +24539,7 @@
         "cheek": "#ff9cc2"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "sassy",
       "quotes": [
         "Let’s play with my floating rubber duck!",
         "A little adventure?"
@@ -24437,10 +24575,10 @@
         "Acrobatic"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 91,
+        "focus": 32,
+        "chaos": 80,
+        "charm": 74
       },
       "palette": {
         "body": "#8c4d23",
@@ -24449,7 +24587,7 @@
         "cheek": "#ff8f99"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "chaotic",
       "quotes": [
         "Let’s play with my juggling rings!",
         "A little adventure?"
@@ -24485,10 +24623,10 @@
         "Cuddly"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 31,
+        "focus": 51,
+        "chaos": 19,
+        "charm": 83
       },
       "palette": {
         "body": "#8D6E63",
@@ -24497,7 +24635,7 @@
         "cheek": "#EFEBE9"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "sleepy",
       "quotes": [
         "Let’s play with my plush vine!",
         "A little adventure?"
@@ -24533,10 +24671,10 @@
         "Poised"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 84,
+        "focus": 62,
+        "chaos": 72,
+        "charm": 97
       },
       "palette": {
         "body": "#FF6B9D",
@@ -24545,7 +24683,7 @@
         "cheek": "#4DD0E1"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "sassy",
       "quotes": [
         "Let’s play with my ribbon streamer!",
         "A little adventure?"
@@ -24581,10 +24719,10 @@
         "Sweet"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 54,
+        "focus": 37,
+        "chaos": 14,
+        "charm": 83
       },
       "palette": {
         "body": "#FFFFFF",
@@ -24629,10 +24767,10 @@
         "Vibrant"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 67,
+        "focus": 47,
+        "chaos": 59,
+        "charm": 86
       },
       "palette": {
         "body": "#FFF8E1",
@@ -24641,7 +24779,7 @@
         "cheek": "#E53935"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "sassy",
       "quotes": [
         "Let’s play with my wooden perch swing!",
         "A little adventure?"
@@ -24677,10 +24815,10 @@
         "Organized"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 83,
+        "focus": 29,
+        "chaos": 82,
+        "charm": 81
       },
       "palette": {
         "body": "#D86C27",
@@ -24689,7 +24827,7 @@
         "cheek": "#FFF3E0"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "chaotic",
       "quotes": [
         "Let’s play with my tiny pine cone!",
         "A little adventure?"
@@ -24725,10 +24863,10 @@
         "Whimsical"
       ],
       "stats": {
-        "energy": 65,
-        "focus": 55,
-        "chaos": 45,
-        "charm": 85
+        "energy": 36,
+        "focus": 66,
+        "chaos": 26,
+        "charm": 97
       },
       "palette": {
         "body": "#26C6DA",
@@ -24737,7 +24875,7 @@
         "cheek": "#FF8A80"
       },
       "accessory": "none",
-      "personalityId": "sweetheart",
+      "personalityId": "shy",
       "quotes": [
         "Let’s play with my coral hoop!",
         "A little adventure?"

@@ -1,5 +1,5 @@
 import type { ActionDef, PetPack, PetSpec } from '../pets/types';
-import { getCustomSpecies, resolveSpeciesAction, renderPetBuffer } from '../pets/sprites';
+import { getCustomSpecies, getSpeciesAnimationIds, resolveSpeciesAction, renderPetBuffer } from '../pets/sprites';
 import { buildTokenMap, resolveColor } from '../pets/color';
 
 export function downloadBlob(blob: Blob, filename: string) {
@@ -85,7 +85,7 @@ export function downloadJSON(data: unknown, filename: string) {
 
 /** A portable, self-contained pack with just this pet and its referenced custom moves. */
 export function petPackFor(pet: PetSpec, actions: ActionDef[]): PetPack {
-  const used = new Set([pet.onPetAction, pet.onFeedAction, ...Object.keys(pet.actionQuotes ?? {})]);
+  const used = new Set([pet.onPetAction, pet.onFeedAction, ...Object.keys(pet.actionQuotes ?? {}), ...getSpeciesAnimationIds(pet.species)]);
   return {
     app: 'bitbuddy',
     version: 2,

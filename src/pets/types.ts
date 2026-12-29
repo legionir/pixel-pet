@@ -107,6 +107,12 @@ export type ActionIcon =
   | 'hand'
   | 'star';
 
+export interface AnimationSource {
+  kind: 'authored' | 'adapted';
+  /** The body animation being used; the selected action ID remains unchanged. */
+  actionId: string;
+}
+
 export interface ActionDef {
   id: string;
   name: string;
@@ -119,6 +125,8 @@ export interface ActionDef {
   moveSpeed: number;
   frames: FrameSpec[];
   createdAt?: number;
+  /** Playback-only metadata supplied by resolveSpeciesAction. Not required in packs. */
+  animationSource?: AnimationSource;
 }
 
 export interface PetStats {
@@ -171,7 +179,7 @@ export interface CustomSpeciesDef {
    *  O outline, W white, S screen, G/g grey, Y/y yellow, R/r red, T blue, P purple, F green, N brown, '.' empty. */
   art: string[];
   /** Optional authored animations. Rows use this palette, not the engine colour tokens.
-   * The first idle frame is the body for actions without an authored animation. */
+   * Idle provides the resting body and animated fallback for other actions. */
   pixelArt?: {
     palette: Record<string, string>;
     paletteSlots?: Record<string, keyof PetPalette>;

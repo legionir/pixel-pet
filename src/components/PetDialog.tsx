@@ -17,7 +17,7 @@ import { PetSprite } from './PetSprite';
 import { ActionIconGlyph, PixelHeart, StatMeter } from './uiBits';
 import { downloadJSON, exportPortraitPNG, exportSpriteSheetPNG, petPackFor } from '../utils/export';
 import { downloadCodexPetPack } from '../utils/codexExport';
-import { getCustomSpecies, resolveSpeciesAction } from '../pets/sprites';
+import { getCustomSpecies, getSpeciesAnimationIds, getSpeciesActionInfo, getSpeciesPreviewAction, getPetLocalBaseMatrix, resolveSpeciesAction } from '../pets/sprites';
 import { buildTokenMap, resolveColor } from '../pets/color';
 import { playSfx } from '../utils/sound';
 
@@ -44,8 +44,13 @@ function quoteForAction(pet: PetSpec, actionId: string): string | undefined {
   return pick(specific && specific.length ? specific : pet.quotes);
 }
 
-/** The pet's signature action: its custom boop action, else its first referenced custom action. */
+/** Feature genuine body art when available; retain existing signatures for procedural pets. */
 function signatureFor(pet: PetSpec, actions: ActionDef[]): string {
+  const nativeIds = getSpeciesAnimationIds(pet.species);
+  const assigned = actions.find((action) => action.id === pet.onPetAction);
+  if (assigned?.category === 'custom' && !nativeIds.includes(assigned.id)) return assigned.id;
+  if (nativeIds.length) return nativeIds.includes(pet.onPetAction)
+    ? pet.onPetAction : getSpeciesPreviewAction(pet.species, pet.onPetAction);
   const custom = actions.filter(
     (a) =>
       a.category === 'custom' &&
@@ -78,16 +83,20 @@ export function PetDialog({
   const timer = useRef(0);
   const panelRef = useRef<HTMLDivElement>(null);
 
+  const nativeIds = new Set(getSpeciesAnimationIds(pet.species));
+  const characterActions = allActions.filter((action) => nativeIds.has(action.id));
   const customActions = allActions.filter(
     (a) =>
-      a.category === 'custom' &&
+      a.category === 'custom' && !nativeIds.has(a.id) &&
       (a.id === pet.onPetAction ||
         a.id === pet.onFeedAction ||
         (pet.actionQuotes && a.id in pet.actionQuotes)),
   );
-  const builtinActions = allActions.filter((a) => a.category !== 'custom');
+  const builtinActions = allActions.filter((a) => a.category !== 'custom' && !nativeIds.has(a.id));
   const current = resolveSpeciesAction(pet.species, allActions.find((a) => a.id === actionId) ?? allActions[0]);
   const signatureId = signatureFor(pet, allActions);
+  const actionInfo = getSpeciesActionInfo(pet.species, current);
+  const sourceName = allActions.find((action) => action.id === actionInfo.actionId)?.name ?? actionInfo.actionId;
 
   const showQuote = useCallback((text: string | undefined) => {
     setQuote(text);
@@ -185,19 +194,18 @@ export function PetDialog({
             ? 'border-ink bg-[#FFF0D4] text-ink hover:bg-butter'
             : 'border-ink/50 bg-white text-ink/80 hover:border-ink'
       }`}
-      title={a.description}
+      title={`${a.description} · ${getSpeciesActionInfo(pet.species, a).kind}${a.id === signatureId ? ' · Featured move' : ''}`}
+      data-animation-kind={getSpeciesActionInfo(pet.species, a).kind}
     >
       <ActionIconGlyph icon={a.icon} size={12} />
-      {isCustom && a.id === signatureId && <Zap size={11} strokeWidth={3} />}
+      {a.id === signatureId && <Zap size={11} strokeWidth={3} />}
       {a.name}
     </button>
   );
 
   const speciesDef = getCustomSpecies().find((s) => s.id === pet.species);
   const tokenMap = buildTokenMap(pet.palette);
-  const speciesRows = speciesDef?.pixelArt?.animations.idle.frames[0] ?? speciesDef?.art;
-  const eyeC0 = speciesDef?.eyeC0 ?? 8;
-  const eyeY = speciesDef?.eyeY ?? 11;
+  const speciesMatrix = getPetLocalBaseMatrix(pet.species, 'none', undefined, true);
 
   const setupRows: [string, string][] = [
     ['id', pet.id],
@@ -289,12 +297,18 @@ export function PetDialog({
               )}
             </div>
             <PetSprite pet={pet} action={current} size={200} />
-            <div className="rounded-md border-2 border-ink bg-white px-2.5 py-1 text-center text-[11px] font-bold">
+            <div data-animation-kind={actionInfo.kind} className="rounded-md border-2 border-ink bg-white px-2.5 py-1 text-center text-[11px] font-bold">
               {current.name}
               <span className="ml-2 text-ink-soft">
                 {current.fps}fps · {current.frames.length}f · move {current.moveSpeed}
               </span>
             </div>
+            <p className="max-w-64 text-center text-[11px] leading-relaxed text-ink-soft" role="status">
+              {actionInfo.kind === 'authored' ? 'Hand-drawn animation for this character.'
+                : actionInfo.kind === 'adapted' ? `Adapted from ${sourceName}: animated body with this action’s effects and movement.`
+                  : actionInfo.kind === 'procedural' ? 'Engine-generated movement and effects; pose and face support depend on this body.'
+                    : 'Extra move: custom keyframes or complete frame art.'}
+            </p>
             <div className="flex flex-wrap justify-center gap-2">
               <button
                 type="button"
@@ -493,54 +507,27 @@ export function PetDialog({
               </dl>
             </section>
 
-            {speciesDef && (
-              <section>
-                <h4 className="mb-2 text-[11px] font-black uppercase tracking-wider text-ink-soft">
-                  Species art — the raw 24×24 grid
-                </h4>
-                <div className="rounded-xl border-2 border-ink bg-white p-2.5">
-                  <div
-                    className="grid gap-[1px]"
-                    style={{ gridTemplateColumns: 'repeat(24, minmax(0, 1fr))' }}
-                  >
-                    {speciesRows?.flatMap((row, y) =>
-                      Array.from({ length: 24 }, (_, x) => {
-                        const c = row[x] ?? '.';
-                        const slot = speciesDef.pixelArt?.paletteSlots?.[c];
-                        const color = slot ? pet.palette[slot] : speciesDef.pixelArt?.palette[c] ?? resolveColor(c, tokenMap);
-                        const isEye =
-                          speciesDef.face !== false && y >= eyeY &&
-                          y <= eyeY + 2 &&
-                          (x === eyeC0 || x === eyeC0 + 1 || x === 23 - eyeC0 || x === 22 - eyeC0);
-                        const isMouth = speciesDef.face !== false && y >= 14 && y <= 15 && x >= 9 && x <= 14;
-                        return (
-                          <div
-                            key={`${x}-${y}`}
-                            title={`${x},${y} · ${c}`}
-                            className="aspect-square rounded-[2px]"
-                            style={{
-                              backgroundColor:
-                                c !== '.' && c !== ' ' ? (color ?? c) : 'transparent',
-                              boxShadow: isEye
-                                ? 'inset 0 0 0 2px #E04543'
-                                : isMouth
-                                  ? 'inset 0 0 0 2px #2A2433'
-                                  : 'inset 0 0 0 1px rgba(42,36,51,0.08)',
-                            }}
-                          />
-                        );
-                      }),
-                    )}
-                  </div>
-                  <p className="mt-2 text-[11px] font-semibold leading-relaxed text-ink-soft">
-                    {speciesDef.pixelArt ? 'Hand-drawn body with its own colour palette and animated frames.' : <>
-                      Tokens coloured by this pet&apos;s palette.{' '}
-                      <span className="font-bold text-[#E04543]">Red ring</span> = automatic eyes · dark ring = mouth.
-                    </>} Paint your own creature in the Studio tab.
-                  </p>
+            <section aria-label="Character art">
+              <h4 className="mb-2 text-[11px] font-black uppercase tracking-wider text-ink-soft">
+                Character art — 24×24 grid
+              </h4>
+              <div className="rounded-xl border-2 border-ink bg-white p-2.5">
+                <div className="grid gap-[1px]" style={{ gridTemplateColumns: 'repeat(24, minmax(0, 1fr))' }}>
+                  {speciesMatrix.flatMap((row, y) => row.map((token, x) => (
+                    <div key={`${x}-${y}`} title={`${x},${y} · ${token ?? '.'}`}
+                      className="aspect-square rounded-[2px]"
+                      style={{ backgroundColor: resolveColor(token, tokenMap) ?? 'transparent',
+                        boxShadow: 'inset 0 0 0 1px rgba(42,36,51,0.08)' }} />
+                  )))}
                 </div>
-              </section>
-            )}
+                <p className="mt-2 text-[11px] font-semibold leading-relaxed text-ink-soft">
+                  {speciesDef?.pixelArt ? 'Hand-drawn body; the first Idle frame is shown in its editable palette.'
+                    : speciesDef ? 'Custom token-art body in this pet’s editable palette.'
+                      : 'Procedural body drawn by the engine; this is its rendered resting pose.'}
+                  {' '}Accessories and permanent paint are omitted here. Paint your own creature in Studio.
+                </p>
+              </div>
+            </section>
 
             <section>
               <h4 className="mb-2 text-[11px] font-black uppercase tracking-wider text-ink-soft">
@@ -564,24 +551,31 @@ export function PetDialog({
 
         {/* Actions + frame strip */}
         <div className="space-y-4 border-t-2 border-ink bg-white p-5">
-          <section>
+          {characterActions.length > 0 && (
+            <section aria-label="Character animations">
+              <h4 className="mb-2 text-[11px] font-black uppercase tracking-wider text-ink-soft">
+                Character animations <span className="normal-case font-bold text-ink/40">— hand-drawn for this body (⚡ = featured)</span>
+              </h4>
+              <div className="flex flex-wrap gap-1.5">{characterActions.map((action) => chip(action, false))}</div>
+            </section>
+          )}
+          <section aria-label={nativeIds.size ? 'Adapted actions' : 'Standard actions'}>
             <h4 className="mb-2 text-[11px] font-black uppercase tracking-wider text-ink-soft">
-              Custom actions{' '}
-              <span className="normal-case font-bold text-ink/40">— this pet’s moves (⚡ = signature)</span>
+              {nativeIds.size ? 'Adapted actions' : 'Standard actions'}
             </h4>
-            {customActions.length ? (
-              <div className="flex flex-wrap gap-1.5">{customActions.map((a) => chip(a, true))}</div>
-            ) : (
-              <p className="text-xs font-semibold text-ink-soft">
-                None referenced — try the built-ins below.
-              </p>
-            )}
+            <p className="mb-2 text-xs text-ink-soft">
+              {nativeIds.size ? 'Reuse a suitable body animation with the selected action’s effects, props and movement.'
+                : 'Engine-generated movement, props and effects. Pose and face controls depend on the body.'}
+            </p>
+            <div className="flex flex-wrap gap-1.5">{builtinActions.map((action) => chip(action, false))}</div>
           </section>
-          <section>
-            <h4 className="mb-2 text-[11px] font-black uppercase tracking-wider text-ink-soft">
-              Built-in actions — every pet can do these
-            </h4>
-            <div className="flex flex-wrap gap-1.5">{builtinActions.map((a) => chip(a, false))}</div>
+          <section aria-label="Extra moves">
+            <h4 className="mb-2 text-[11px] font-black uppercase tracking-wider text-ink-soft">Extra moves</h4>
+            {customActions.length ? (
+              <div className="flex flex-wrap gap-1.5">{customActions.map((action) => chip(action, true))}</div>
+            ) : (
+              <p className="text-xs font-semibold text-ink-soft">No extra moves assigned. Use Action Lab to make one.</p>
+            )}
           </section>
           <section>
             <h4 className="mb-2 text-[11px] font-black uppercase tracking-wider text-ink-soft">

@@ -125,7 +125,11 @@ Frame options: eyes `normal wide happy closed sad heart wink focus` · mouth `sm
 
 The app, ESM/UMD library, and `<pixel-pet>` component share **237 factory pets**, **162 custom species** (plus the 10 built-in bodies), and **93 actions** (15 built-in + 78 custom actions). No manual import is required. Existing saves gain the new factory pets without losing edits, and factory reset restores the entire catalog.
 
-The catalog includes 50 hand-drawn animated characters, with 800 pixel-art frames and per-species animation timing. Custom species may provide a `pixelArt` palette and named animations; `resolveSpeciesAction(species, action)` supplies the appropriate frames, fps and loop setting. These bodies work in the app, SVG/canvas library renderers, PNG sheets and Codex exports, and travel with normal JSON exports. Existing token-art species and custom actions remain supported.
+The catalog includes 50 hand-drawn animated characters, with 806 pixel-art frames (including six secondary-motion improvements) and per-species animation timing. Custom species may provide a `pixelArt` palette and named animations; `resolveSpeciesAction(species, action)` supplies the appropriate frames, fps and loop setting. These bodies work in the app, SVG/canvas library renderers, PNG sheets and Codex exports, and travel with normal JSON exports. Existing token-art species and custom actions remain supported.
+
+Profiles show **Character art** for every body, including a rendered 24×24 resting pose for procedural species. **Character animations** lists genuine hand-drawn cycles, **Adapted actions** explains when a body cycle is reused with effects/props/movement, and **Extra moves** lists referenced custom actions separately. Procedural bodies retain their **Standard actions**. The lightning marker means featured, not necessarily a unique signature.
+
+Roster previews choose available body animations rather than unsupported personality poses. Run reuses Walk at a brisker cadence; Love/Wave/Dance use Happy, and work/thinking moves use animated Idle with their original props and effects. Explicit hand-painted action frames take precedence. The 50 hand-drawn characters have differentiated personality presets and stats based on their biographies. A one-time save migration updates former factory defaults and the three previously static cycles, preserving edited fields, palettes, imported bodies, and user-modified animation frames.
 
 Validation:
 

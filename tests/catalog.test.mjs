@@ -8,6 +8,7 @@ import * as engine from '../lib/pixel-pet.js';
 const readJSON = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const incoming = readJSON('../examples/new-pets-pack.json');
 const critters = readJSON('../new/need_fix.json');
+const legacyAnimations = readJSON('../src/pets/legacyCritterAnimations.json');
 const artFixture = readJSON('./fixtures/critter-art.json');
 const packs = ['from-zips-pack', 'frog-pack', 'ten-new-pets-pack', 'new-pets-pack'].map((name) =>
   readJSON(`../examples/${name}.json`),
@@ -189,7 +190,7 @@ test('the English pack remains independently importable and repeat loads do not 
 });
 
 
-test('50 distinct animated bodies preserve all 800 repaired frames, timing, colours and profiles', () => {
+test('50 animated bodies preserve original keyframes, palettes and profiles, with six new secondary-motion frames', () => {
   assert.equal(critters.app, 'bitbuddy');
   assert.equal(critters.pets.length, 50);
   assert.equal(critters.species.length, 50);
@@ -199,7 +200,13 @@ test('50 distinct animated bodies preserve all 800 repaired frames, timing, colo
   for (const definition of critters.species) {
     assert.match(definition.id, /^critter-/);
     const { palette, animations } = definition.pixelArt;
-    const digest = createHash('sha256').update(JSON.stringify({ palette, animations })).digest('hex');
+    const originalAnimations = structuredClone(animations);
+    for (const [id, legacy] of Object.entries(legacyAnimations[definition.id] ?? {})) {
+      assert.deepEqual(animations[id].frames[0], legacy.frames[0]);
+      assert.deepEqual(animations[id].frames[2], legacy.frames[1]);
+      originalAnimations[id].frames = [animations[id].frames[0], animations[id].frames[2]];
+    }
+    const digest = createHash('sha256').update(JSON.stringify({ palette, animations: originalAnimations })).digest('hex');
     assert.equal(digest, artFixture.art[definition.id], definition.id);
     layouts[Object.keys(animations).length] = (layouts[Object.keys(animations).length] ?? 0) + 1;
     const pet = engine.getPet(critters.pets.find((pet) => pet.species === definition.id).id);
@@ -224,7 +231,7 @@ test('50 distinct animated bodies preserve all 800 repaired frames, timing, colo
       }
     }
   }
-  assert.equal(frames, 800);
+  assert.equal(frames, 806);
   assert.deepEqual(layouts, { 4: 30, 7: 20 });
   for (const [id, expected] of Object.entries(artFixture.profiles)) {
     const pet = engine.getPet(id);
@@ -287,4 +294,88 @@ test('the corrected animated catalog is portable and repeat imports do not dupli
   assert.equal(engine.listActions().length, actions.length);
   assert.equal(engine.getCustomSpecies().length, species.length);
   assert.ok(engine.renderSVG('char_hazel', 'jump', 3).includes('<path '));
+});
+
+test('every authored body has real motion and native personality previews', () => {
+  const personalities = new Set();
+  const statSets = new Set();
+  for (const pet of critters.pets) {
+    personalities.add(pet.personalityId);
+    statSets.add(JSON.stringify(pet.stats));
+    const preview = engine.getRosterIdleAction(pet);
+    assert.ok(engine.getSpeciesAnimationIds(pet.species).includes(preview), `${pet.id}/${preview}`);
+    assert.equal(engine.getSpeciesActionInfo(pet.species, engine.getAction(preview)).kind, 'authored');
+    const spec = critters.species.find((s) => s.id === pet.species);
+    for (const [id, animation] of Object.entries(spec.pixelArt.animations)) {
+      assert.ok(new Set(animation.frames.map((rows) => rows.join('\n'))).size > 1,
+        `${pet.name}/${id} is a still image`);
+    }
+  }
+  assert.equal(personalities.size, 6);
+  assert.ok(statSets.size > 40);
+  assert.equal(engine.getRosterIdleAction(engine.getPet('mochi')), 'love', 'classic defaults stay unchanged');
+});
+
+test('adapted moves retain semantic animated bodies, effects, props, speed and action identity', () => {
+  const species = 'critter-axolotl';
+  for (const [id, source] of Object.entries({ run: 'walk', love: 'happy', wave: 'happy', dance: 'happy',
+    sad: 'sleep', typing: 'idle', working: 'idle', eat: 'idle', play: 'happy' })) {
+    const original = engine.getAction(id);
+    const before = structuredClone(original);
+    const resolved = engine.resolveSpeciesAction(species, original);
+    const animation = critters.species.find((s) => s.id === species).pixelArt.animations[source];
+    assert.equal(resolved.id, id);
+    assert.equal(resolved.name, original.name);
+    assert.equal(resolved.moveSpeed, original.moveSpeed);
+    assert.equal(resolved.loop, original.loop);
+    assert.deepEqual(resolved.animationSource, { kind: 'adapted', actionId: source });
+    for (const [i, frame] of resolved.frames.entries()) {
+      assert.deepEqual(frame.sprite.rows, animation.frames[i % animation.frames.length]);
+      for (const key of ['prop', 'emote', 'overrides', 'dx', 'dy'])
+        assert.deepEqual(frame[key], original.frames[i % original.frames.length][key]);
+    }
+    assert.deepEqual(original, before);
+    assert.equal(engine.resolveSpeciesAction(species, resolved), resolved, 'resolution is idempotent');
+  }
+  assert.equal(engine.resolveSpeciesAction(species, engine.getAction('run')).fps,
+    engine.resolveSpeciesAction(species, engine.getAction('walk')).fps * 1.5);
+  assert.notEqual(engine.renderSVG('char_bubbles', 'love', 0), engine.renderSVG('char_bubbles', 'love', 1));
+  assert.equal(engine.getSpeciesActionInfo('mochi', engine.getAction('love')).kind, 'procedural');
+});
+
+test('adapting custom moves keeps every body/effect phase and explicit frame-art remixes win', () => {
+  const custom = engine.createAction({ id: 'three-phases', fps: 5, loop: false,
+    frames: [
+      { id: 'a', prop: 'ball', overrides: { '0,0': '#123456' } },
+      { id: 'b', prop: 'flower' }, { id: 'c', emote: 'hearts' },
+    ] });
+  const resolved = engine.resolveSpeciesAction('critter-otter', custom);
+  assert.equal(resolved.frames.length, 12, 'four body frames and three effect frames need a 12-frame cycle');
+  assert.equal(resolved.loop, false);
+  for (let i = 0; i < 12; i++) {
+    assert.equal(resolved.frames[i].prop, custom.frames[i % 3].prop);
+    assert.deepEqual(resolved.frames[i].overrides, custom.frames[i % 3].overrides);
+  }
+  const remix = engine.createAction({ ...resolved, id: 'remix' });
+  assert.equal(engine.resolveSpeciesAction('critter-cactus', remix), remix);
+  assert.equal(engine.getSpeciesActionInfo('critter-cactus', remix).kind, 'custom');
+  assert.ok(engine.renderSVG('char_skipper', resolved, 0).includes('#123456'));
+});
+
+test('repaired cycles change local body parts, never replacing motion with a whole-sprite translation', () => {
+  const shape = (rows) => rows.flatMap((row, y) => [...row].flatMap((c, x) => c === '.' ? [] : [`${x},${y}:${c}`])).sort();
+  const shifted = (rows, dx, dy) => rows.flatMap((row, y) => [...row].flatMap((c, x) => c === '.' ? [] : [`${x + dx},${y + dy}:${c}`])).sort();
+  for (const [id, names] of [['critter-cactus', ['idle', 'walk']], ['critter-pufferfish', ['walk']]]) {
+    const s = critters.species.find((s) => s.id === id);
+    for (const name of names) {
+      const frames = s.pixelArt.animations[name].frames;
+      assert.equal(frames.length, 4);
+      assert.equal(new Set(frames.map((rows) => rows.join('\n'))).size, 3);
+      for (const next of [frames[1], frames[3]]) {
+        for (let dx = -3; dx <= 3; dx++) for (let dy = -3; dy <= 3; dy++)
+          assert.notDeepEqual(shape(next), shifted(frames[0], dx, dy), `${id}/${name} is only translating`);
+        assert.ok(next.slice(0, 5).every((row, y) => row === frames[0][y]), 'canvas padding stays intact');
+      }
+    }
+  }
 });

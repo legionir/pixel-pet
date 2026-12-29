@@ -1,3 +1,4 @@
+import { getSpeciesPreviewAction } from './sprites';
 import type { ActionDef, PetNeeds, PetSpec, PetStats } from './types';
 
 export const DEFAULT_PETS: PetSpec[] = [
@@ -396,11 +397,9 @@ export const ROSTER_IDLE_ACTIONS: Record<string, string> = {
 };
 
 export function getRosterIdleAction(pet: PetSpec): string {
-  if (pet.personalityId === 'chaotic') return 'run';
-  if (pet.personalityId === 'sleepy') return 'sleep';
-  if (pet.personalityId === 'workaholic') return 'typing';
-  if (pet.personalityId === 'sweetheart') return 'love';
-  return ROSTER_IDLE_ACTIONS[pet.species] ?? 'idle';
+  const preferred = ({ chaotic: 'run', sleepy: 'sleep', workaholic: 'typing', sweetheart: 'love' } as Record<string, string>)[pet.personalityId]
+    ?? ROSTER_IDLE_ACTIONS[pet.species] ?? 'idle';
+  return getSpeciesPreviewAction(pet.species, preferred);
 }
 
 /** Speech line for an action: per-action lines first, then general quotes. */

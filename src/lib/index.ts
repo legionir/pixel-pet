@@ -19,9 +19,10 @@ import type {
   PetSpec,
   PixelArtFrame,
   PixelAnimation,
+  AnimationSource,
 } from '../pets/types';
 import { BUILTIN_ACTIONS, ACTION_TEMPLATES, makeFrame } from '../pets/actions';
-import { DEFAULT_PETS, PERSONALITIES, chooseAutonomousAction, quoteFor } from '../pets/pets';
+import { DEFAULT_PETS, PERSONALITIES, chooseAutonomousAction, quoteFor, getRosterIdleAction } from '../pets/pets';
 import { NEED_EFFECTS, defaultNeeds, tickNeeds, moodLabel } from '../pets/needs';
 import {
   ACCESSORY_LIST,
@@ -35,12 +36,15 @@ import {
   removeSpecies,
   renderPetMatrix,
   resolveSpeciesAction,
+  getSpeciesAnimationIds,
+  getSpeciesPreviewAction,
+  getSpeciesActionInfo,
   validateSpecies,
 } from '../pets/sprites';
 import { buildTokenMap, resolveColor, FIXED_TOKENS, PALETTE_THEMES } from '../pets/color';
 import { CATALOG_PETS, CATALOG_ACTIONS, registerCatalogSpecies } from '../pets/catalog';
 
-export type { AccessoryId, ActionDef, CustomSpeciesDef, FrameSpec, PetPack, PetSpec, PixelArtFrame, PixelAnimation };
+export type { AccessoryId, ActionDef, CustomSpeciesDef, FrameSpec, PetPack, PetSpec, PixelArtFrame, PixelAnimation, AnimationSource };
 
 export const VERSION = '2.2.0';
 
@@ -62,10 +66,14 @@ export {
   removeSpecies,
   renderPetMatrix,
   resolveSpeciesAction,
+  getSpeciesAnimationIds,
+  getSpeciesPreviewAction,
+  getSpeciesActionInfo,
   matrixToPaths,
   buildTokenMap,
   resolveColor,
   chooseAutonomousAction,
+  getRosterIdleAction,
   quoteFor,
   defaultNeeds,
   tickNeeds,

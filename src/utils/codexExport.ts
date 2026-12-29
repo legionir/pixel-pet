@@ -1,5 +1,5 @@
 import type { ActionDef, PetSpec } from '../pets/types';
-import { renderPetBuffer, resolveSpeciesAction } from '../pets/sprites';
+import { renderPetBuffer, resolveSpeciesAction, getSpeciesActionInfo } from '../pets/sprites';
 import { buildTokenMap, resolveColor } from '../pets/color';
 import { downloadBlob } from './export';
 
@@ -45,7 +45,7 @@ function pickAction(allActions: ActionDef[], candidates: string[], species: stri
   const nativeCandidates = candidates.includes('jump') ? ['jump', ...candidates] : candidates;
   for (const id of nativeCandidates) {
     const found = allActions.find((action) => action.id === id);
-    if (found && resolveSpeciesAction(species, found).frames.some((frame) => frame.sprite)) return resolveSpeciesAction(species, found);
+    if (found && getSpeciesActionInfo(species, found).kind === 'authored') return resolveSpeciesAction(species, found);
   }
   for (const id of candidates) {
     const found = allActions.find((a) => a.id === id);

@@ -148,11 +148,15 @@ pixelArt: {
 }
 ```
 
-Each `rowsA` etc. is 1–24 strings of at most 24 characters, in local coordinates (row 0 = y 0). Dot or space means transparent; every other character must exist in `pixelArt.palette` as a six-digit hex colour. Each animation has 1–64 frames, `fps` from 1–16 and a boolean `loop`. **Idle is required**; its first frame supplies the body for actions without authored art. Keep an ordinary engine-token `art` silhouette too, and set `face: false`, `limbs: 'none'`, `autoOutline: false` for complete hand-drawn creatures.
+Each `rowsA` etc. is 1–24 strings of at most 24 characters, in local coordinates (row 0 = y 0). Dot or space means transparent; every other character must exist in `pixelArt.palette` as a six-digit hex colour. Each animation has 1–64 frames, `fps` from 1–16 and a boolean `loop`. **Idle is required**; it is the animated fallback when no semantically matching body cycle exists. Keep an ordinary engine-token `art` silhouette too, and set `face: false`, `limbs: 'none'`, `autoOutline: false` for complete hand-drawn creatures.
 
 Names in `animations` are action IDs. Use a built-in action ID or include a corresponding custom action in the pack so it can be selected. Optional `paletteSlots` makes individual source tokens respond to the pet's editable palette; initialize those pet palette slots to the same hex colours to preserve the original appearance. Other colours remain exact.
 
 The app, library players, SVG/canvas renderers and exporters select the appropriate frames and timing automatically. Low-level integrations should call `resolveSpeciesAction(speciesId, action)` before iterating frames or scheduling playback. Action Lab remixes store each complete body as `FrameSpec.sprite = { rows, palette, paletteSlots? }`; accessories, permanent paint, shifts, props and final frame overrides still work. Automatic pose/face controls only affect procedural bodies, not facial pixels already drawn into an authored frame.
+
+`getSpeciesAnimationIds(species)` lists authored action IDs. `getSpeciesPreviewAction(species, preferred)` selects a real authored preview (procedural bodies keep their original preference). `getSpeciesActionInfo(species, action)` reports `authored`, `adapted`, `procedural` or `custom`; resolved actions carry optional `animationSource: { kind, actionId }` metadata. IDs and movement speed always remain those of the selected action, not its body fallback. Native animation timing is unchanged. Adapted Run uses Walk at 1.5× fps (capped at 16); other adaptations use a gentle cadence, bounded at 8 fps. The body and effect phases cycle together, capped at 64 frames.
+
+Standard adaptations: Run → Walk; Love/Wave/Dance/Jump → Happy; Sad → Sleep; work/thinking/eating → Idle (unless that action has its own authored frames). Props, emotes, offsets and pixel overrides stay active. Explicit `FrameSpec.sprite` frames are never replaced, so remixes remain portable. Profile labels distinguish authored cycles, adaptations and extra custom moves; a 24×24 resting-body preview is available for every species.
 
 ## 5. Actions (`customActions[]`)
 
@@ -164,7 +168,7 @@ The app, library players, SVG/canvas renderers and exporters select the appropri
 | `description` | string | |
 | `fps` | 1–16 | frames per second |
 | `moveSpeed` | 0–36 | 0 = stays put; ~8 = stroll; ~30 = zoomies |
-| `frames` | Frame[] | 1–12 frames, played in a loop |
+| `frames` | Frame[] | Up to 64 frames accepted by imports/playback (the builder normally adds up to 12); `loop` defaults to true |
 
 **Frame fields** (all optional):
 

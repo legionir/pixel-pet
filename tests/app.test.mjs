@@ -238,6 +238,39 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
       });
       assert.equal(button('Pause parade').disabled, false);
     });
+    await t.test('all body types show a 24×24 art grid and honest animation groups', async () => {
+      for (const [id, search, nativeCount] of [['mochi', 'mochi', 0], ['boba-lulu', 'boba-lulu', 0],
+        ['char_bubbles', 'char_bubbles', 4], ['char_skipper', 'char_skipper', 7]]) {
+        await setSearch(search);
+        const card = container.querySelector(`[data-pet-id="${id}"] .meadow-tile`);
+        assert.ok(card);
+        await click(card);
+        const dialog = container.querySelector('[role="dialog"]');
+        const cells = [...dialog.querySelectorAll('[aria-label="Character art"] .aspect-square')];
+        assert.equal(cells.length, 576, `${id}: incomplete art grid`);
+        assert.ok(cells.some((cell) => cell.style.backgroundColor !== 'transparent'));
+        assert.doesNotMatch(dialog.textContent, /Species art — the raw|Custom actions — this pet/);
+        const native = dialog.querySelector('[aria-label="Character animations"]');
+        assert.equal(native?.querySelectorAll('button').length ?? 0, nativeCount);
+        assert.ok(dialog.querySelector('[aria-label="Extra moves"]'));
+        if (nativeCount) {
+          assert.equal(dialog.querySelector('div[data-animation-kind]').dataset.animationKind, 'authored');
+          assert.ok(dialog.querySelector('[aria-label="Adapted actions"]'));
+          assert.ok([...native.querySelectorAll('button')].every((button) => button.dataset.animationKind === 'authored'));
+        } else assert.ok(dialog.querySelector('[aria-label="Standard actions"]'));
+        if (id === 'char_bubbles') {
+          const love = [...dialog.querySelectorAll('[aria-label="Adapted actions"] button')].find((item) => item.textContent.trim() === 'Love');
+          await click(love);
+          assert.equal(dialog.querySelector('div[data-animation-kind]').dataset.animationKind, 'adapted');
+          assert.match(dialog.textContent, /Adapted from Happy/);
+        }
+        if (id === 'char_skipper') {
+          assert.equal([...dialog.querySelectorAll('button')].filter((item) => item.textContent.trim() === 'Jump').length, 1);
+          assert.ok([...native.querySelectorAll('button')].some((item) => item.textContent.trim() === 'Jump'));
+        }
+        await click(button('Close'));
+      }
+    });
     await t.test('animated profiles expose every frame, and the repaired JSON imports without duplication', async () => {
       await setSearch('char_skipper');
       await click(button('View Skipper details'));
@@ -283,6 +316,12 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
     // An old save contains a customized original pet and a user-created pet/action/body.
     const original = saved().pets.find((pet) => pet.id === 'mochi');
     const factoryLulu = saved().pets.find((pet) => pet.id === 'boba-lulu');
+    const factoryBubbles = saved().pets.find((pet) => pet.id === 'char_bubbles');
+    const factoryCactus = saved().species.find((sp) => sp.id === 'critter-cactus');
+    const legacy = JSON.parse(readFileSync(new URL('../src/pets/legacyCritterAnimations.json', import.meta.url), 'utf8'));
+    const oldCactus = structuredClone(factoryCactus);
+    oldCactus.pixelArt.animations.idle = legacy['critter-cactus'].idle;
+    oldCactus.pixelArt.animations.walk = legacy['critter-cactus'].walk;
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
@@ -294,10 +333,11 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
             palette: { ...factoryLulu.palette, body: '#654321' },
           },
           { ...original, id: 'my-friend', name: 'My Friend', species: 'my-species' },
+          { ...factoryBubbles, personalityId: 'sweetheart', stats: { energy: 65, focus: 55, chaos: 45, charm: 85 } },
         ],
-        species: [{ id: 'my-species', label: 'My Species', art: ['..........BBBB..........'] }],
+        species: [{ id: 'my-species', label: 'My Species', art: ['..........BBBB..........'] }, oldCactus],
         customActions: [
-          { id: 'my-move', name: 'My Move', fps: 5, frames: [{ id: 'my-frame', eye: 'happy' }] },
+          { id: 'my-move', name: 'My Move', fps: 5, frames: Array.from({ length: 16 }, (_, i) => ({ id: `my-frame-${i}`, eye: 'happy' })) },
         ],
         scene: 'meadow',
         bond: { mochi: 42 },
@@ -307,7 +347,11 @@ test('Pixel Meadow preserves the complete pet lab and saved data', async (t) => 
     await mount(renderApp);
     assert.deepEqual(JSON.parse(localStorage.getItem('bitbuddy-favorite-ids-v1')), ['boba-lulu']);
     assert.equal(saved().pets.length, 238);
+    assert.equal(saved().catalogRevision, 1);
+    assert.deepEqual(saved().pets.find((pet) => pet.id === 'char_bubbles'), factoryBubbles);
+    assert.deepEqual(saved().species.find((sp) => sp.id === 'critter-cactus'), factoryCactus);
     assert.equal(saved().customActions.length, 79);
+    assert.equal(saved().customActions.find((a) => a.id === 'my-move').frames.length, 16);
     assert.equal(saved().pets.find((pet) => pet.id === 'mochi').name, 'My Mochi');
     assert.equal(saved().pets.find((pet) => pet.id === 'mochi').palette.body, '#123456');
     assert.equal(saved().scene, 'meadow');
