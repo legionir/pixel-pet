@@ -10,6 +10,8 @@ const PROMPT_EN = `Using the PixelPet agent guide (https://raw.githubusercontent
 const LINKS: { label: string; href: string }[] = [
   { label: 'Agent guide (raw)', href: 'https://raw.githubusercontent.com/legionir/pixel-pet/main/docs/AGENT_GUIDE.md' },
   { label: 'Complete API reference and examples', href: '#/api' },
+  { label: 'Agent companion — local MCP pairing', href: '#/agent' },
+  { label: 'MCP setup, permissions and tools', href: 'https://legionir.github.io/pixel-pet/docs/MCP.md' },
   { label: 'Standalone environment demo', href: 'https://legionir.github.io/pixel-pet/examples/environment.html' },
   { label: 'Playground', href: 'https://legionir.github.io/pixel-pet/examples/playground.html' },
   { label: 'Bundle — <script> (global PixelPet)', href: 'https://legionir.github.io/pixel-pet/lib/pixel-pet.umd.js' },

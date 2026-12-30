@@ -158,3 +158,18 @@ example, React/DOM ownership rules, units, lifecycle, and physics limitations.
 
 The separate **API** page (`#/api`) renders the [complete public API reference](docs/API.md),
 including every public method, configuration option, event, lifecycle rule, and examples.
+
+## Agent control via MCP
+
+The **Agent** page (`#/agent`) pairs explicitly with the local stdio MCP server.
+Agents can send one small `pet_cue` call for an action plus dialogue, set expiring
+work activities, select pets and issue host-owned movement commands. Optional
+permission flags enable drafts, previews, versioned saves, rollback and pack I/O.
+Nothing connects automatically and persistent writes are disabled by default.
+
+See [MCP setup, security and every tool](docs/MCP.md),
+[the implementation plan](docs/MCP_PLAN.md), and
+[the standalone host](examples/agent.html). Start from an MCP client with
+`node /absolute/path/pixel-pet/mcp/server.mjs`; add `--allow-drafts` or
+`--allow-write` only when desired. Browser and MCP must be on the same machine
+for the loopback bridge; no public remote relay is included.

@@ -1,3 +1,6 @@
+import { createAgentRuntime } from '../agent/runtime';
+import { connectAgentSession } from '../agent/connection';
+import { createEnvironment } from '../environment/dom';
 /**
  * PixelPet — framework-free bundle of the BitBuddy pet engine.
  *
@@ -454,3 +457,91 @@ export type { MotionSample, ThrowOptions } from '../environment/velocity';
 export type { PhysicsSettings } from '../environment/physics';
 
 export type { PetNeeds, PetPalette, PetSpecies, PixelOverrides } from '../pets/types';
+
+
+export { createAgentRuntime, connectAgentSession };
+export type { AgentRuntime, AgentRuntimeOptions, AgentPresentation, AgentCue, AgentMove, Activity } from '../agent/runtime';
+export type { AgentConnectionOptions } from '../agent/connection';
+
+/** Ready-to-use local agent host; DOM/physics/player clocks stay in the browser. */
+export function mountAgentHost(container: HTMLElement, options: { pet?: string; size?: number; onConnectionStatus?: (status: string) => void } = {}) {
+  const size = options.size ?? 72;
+  if (!Number.isFinite(size) || size < 24 || size > 240) throw new Error('Agent host size must be 24–240');
+  if (options.pet && !getPet(options.pet)) throw new Error(`Unknown pet: ${options.pet}`);
+  const anchor = container.ownerDocument.createElement('div');
+  const sprite = container.ownerDocument.createElement('div');
+  const bubble = container.ownerDocument.createElement('div');
+  anchor.style.zIndex = '10';
+  Object.assign(bubble.style, { position: 'absolute', bottom: '100%', left: '50%', transform: 'translateX(-50%)',
+    width: 'min(220px, 65vw)', padding: '6px 10px', border: '2px solid #292333', borderRadius: '12px',
+    background: '#fffdf8', color: '#292333', font: 'bold 13px/1.4 system-ui', textAlign: 'center', overflowWrap: 'anywhere', pointerEvents: 'none' });
+  anchor.tabIndex=0; anchor.setAttribute('role','button'); anchor.setAttribute('aria-label','Agent pet: arrow keys walk, Space jumps');
+  anchor.append(sprite,bubble); container.append(anchor);
+  const player = mount(sprite, { pet: options.pet ?? listPets()[0].id, size });
+  if (container.ownerDocument.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches) player.pause();
+  const environment = createEnvironment(container, { collision: 'solid', wallRestitution: 0.5, restitution: 0.1, support: 'center' });
+  const body = environment.addPet(anchor, { width:size,height:size*26/24,x:Math.min(80,Math.max(0,container.clientWidth-size)),y:60,
+    onUpdate(state) {
+      const width=Math.min(220,container.clientWidth-16);
+      bubble.style.width=`${Math.max(1,width)}px`;
+      const center=Math.max(width/2+8,Math.min(container.clientWidth-width/2-8,state.x+size/2));
+      bubble.style.left=`${center-state.x}px`;
+    },
+  });
+  let previous = { petId: '', action: '', facing: 1 as 1 | -1 };
+  const runtime = createAgentRuntime({
+    getPets: listPets, getActions: listActions, defaultPetId: options.pet,
+    present(state) {
+      if (state.petId !== previous.petId) player.setPet(state.petId);
+      if (state.action !== previous.action || state.petId !== previous.petId) player.setAction(state.action);
+      if (state.facing !== previous.facing) player.setFacing(state.facing);
+      bubble.textContent = state.dialogue;
+      bubble.style.display = state.dialogue ? 'block' : 'none';
+      previous = state;
+    },
+    move(command) {
+      switch(command.kind) {
+        case 'walk': body.walk(command.speed!); break;
+        case 'jump': return body.jump(command.speed);
+        case 'stop': body.walk(0); break;
+        case 'moveTo': body.moveTo(Math.min(Math.max(0,container.clientWidth-size),command.x!),Math.min(Math.max(0,container.clientHeight-size*26/24),command.y!)); break;
+      }
+      return true;
+    },
+    getPosition: () => body.getState(),
+    getTargets() {
+      const targets: Record<string,{x:number;y:number}> = Object.create(null);
+      const stage = container.getBoundingClientRect();
+      for (const el of container.querySelectorAll<HTMLElement>('[data-pet-target]')) {
+        const name = el.dataset.petTarget;
+        if (!name || !/^[a-z0-9_-]{1,80}$/.test(name)) continue;
+        const rect=el.getBoundingClientRect();
+        targets[name] = { x:rect.left-stage.left+rect.width/2-size/2-container.clientLeft,
+          y:Math.max(0,rect.top-stage.top-size*26/24-container.clientTop-2) };
+      }
+      return targets;
+    },
+    loadPack(pack) { const result=loadPack(pack); previous={petId:'',action:'',facing:previous.facing}; return result; },
+  });
+  const keydown=(event: KeyboardEvent)=>{
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();runtime.move({kind:'walk',speed:event.key==='ArrowLeft'?-100:100});}
+    else if(event.key===' '){event.preventDefault();runtime.move({kind:'jump'});}
+  };
+  const keyup=(event: KeyboardEvent)=>{if(event.key.startsWith('Arrow'))runtime.move({kind:'stop'});};
+  const blur=()=>runtime.move({kind:'stop'});
+  anchor.addEventListener('keydown',keydown);anchor.addEventListener('keyup',keyup);anchor.addEventListener('blur',blur);
+  let connection: ReturnType<typeof connectAgentSession> | undefined;
+  let destroyed=false;
+  let connectionVersion=0;
+  return {
+    runtime,
+    connect(url: string, token: string, label = 'Agent companion') {
+      if(destroyed)throw new Error('Agent host is destroyed');
+      const version=++connectionVersion;
+      connection?.disconnect();
+      connection=connectAgentSession({url,token,label,runtime,onStatus:(status)=>{if(!destroyed && version===connectionVersion)options.onConnectionStatus?.(status);}});
+    },
+    disconnect() { ++connectionVersion; connection?.disconnect(); connection=undefined; options.onConnectionStatus?.('closed'); },
+    destroy() { if(destroyed)return; destroyed=true;++connectionVersion;connection?.disconnect(); anchor.removeEventListener('keydown',keydown);anchor.removeEventListener('keyup',keyup);anchor.removeEventListener('blur',blur);runtime.destroy(); environment.destroy(); player.destroy(); anchor.remove(); destroyed=true; },
+  };
+}
