@@ -173,3 +173,9 @@ See [MCP setup, security and every tool](docs/MCP.md),
 `node /absolute/path/pixel-pet/mcp/server.mjs`; add `--allow-drafts` or
 `--allow-write` only when desired. Browser and MCP must be on the same machine
 for the loopback bridge; no public remote relay is included.
+
+
+The Agent page embeds the complete MCP handbook, including command examples and
+error recovery. MCP clients can read `pet://guide`, `pet://authoring-guide` and
+`pet://recovery`. Failed tools return structured recovery advice (including schema
+validation failures); timeouts never trigger automatic retries or permission escalation.

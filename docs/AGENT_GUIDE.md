@@ -2,6 +2,8 @@
 
 This document is everything an agent needs to design **new pixel pets, new body shapes (species) and new animations** for the PixelPet / BitBuddy engine, and to hand them back as one JSON **pack** that the app and the JS bundle both load.
 
+> For live agent control, pairing, command examples and error recovery, read [the MCP agent handbook](MCP.md). This character guide describes pack authoring; it does not require MCP. The demo’s Agent page also includes the complete MCP handbook.
+
 ## 1. Links
 
 | What | URL |

@@ -57,3 +57,19 @@ Actual limits: draft previews are namespaced memory-only definitions until host 
 server catalog and browser/app localStorage are separate; sync is explicit and does not
 remove tombstones from a running browser registry. Stale process locks require human
 PID verification after a crash. No arbitrary JS, shell or general filesystem tools.
+
+
+## Follow-up completeness review
+
+- Unified tool error recovery now includes SDK schema/unknown-tool errors, stable codes,
+  corrective next steps, illustrative examples and a discoverable `pet://recovery` resource.
+- Recovery never retries commands, escalates permissions or ignores revision conflicts;
+  timeouts are explicitly uncertain outcomes. Invalid draft inspections include guidance.
+- The demo Agent page embeds the current MCP handbook directly, and Character Guide
+  links distinguish structured pack authoring from live MCP control.
+
+- Follow-up verification: 58 automated tests pass, TypeScript and all builds pass,
+  package dry-run includes `mcp/recovery.mjs`, and npm audit reports zero findings.
+  Real Chromium verified the embedded handbook opens without changing route,
+  documentation links resolve to served assets, and expanded content fits 320–1440px;
+  the full paired SDK/browser workflow still passes with no browser errors.

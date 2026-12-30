@@ -224,3 +224,45 @@ test('declared MCP tools and runtime exports all have documentation and packaged
     assert.ok(packageJson.files.includes('mcp'));assert.ok(packageJson.files.includes('docs/MCP.md'));
   }finally{await client.close();await server.close();await bridge.close();store.close();rmSync(directory,{recursive:true,force:true});}
 });
+
+test('MCP recovery covers SDK validation, unknown tools, revisions and uncertain outcomes without executing invalid commands',async()=>{
+  const {recoveryError,examples}=await import('../mcp/recovery.mjs');
+  const directory=temporary(),store=createCatalogStore({directory,allowWrite:true});
+  const bridge=await createSessionBridge({port:0,origins:['http://localhost:5173']});
+  const server=await createPetMcp({bridge,store,allowWrite:true});
+  const client=new Client({name:'recovery-test',version:'1'});const[a,b]=InMemoryTransport.createLinkedPair();
+  try{
+    await server.connect(b);await client.connect(a);
+    assert.ok(client.getInstructions().includes('pet://recovery'));
+    const guide=JSON.parse((await client.readResource({uri:'pet://recovery'})).contents[0].text);
+    const tools=(await client.listTools()).tools;
+    for(const tool of tools)assert.ok(guide.examples[tool.name],tool.name);
+    const check=async(name,args,code)=>{
+      const result=await client.callTool({name,arguments:args});
+      assert.equal(result.isError,true);assert.equal(result.structuredContent.error.code,code);
+      assert.deepEqual(JSON.parse(result.content[0].text),result.structuredContent);
+      assert.ok(result.structuredContent.error.nextSteps.length);assert.equal(result.structuredContent.error.guide,'pet://recovery');
+      return result;
+    };
+    const bad=await check('draft_create',{kind:'invalid-private-value',id:'bad'},'INVALID_ARGUMENTS');
+    assert.equal(bad.structuredContent.error.tool,'draft_create');
+    assert.ok(!JSON.stringify(bad).includes('invalid-private-value'),'schema recovery does not echo submitted values');
+    await check('not_a_tool',{},'TOOL_UNAVAILABLE');
+    await check('pet_get_state',{},'SESSION_UNAVAILABLE');
+    await check('session_select',{sessionId:'missing'},'SESSION_SELECTION_REQUIRED');
+    await check('draft_get',{draftId:'missing'},'DRAFT_NOT_FOUND');
+    const created=await client.callTool({name:'draft_create',arguments:examples.draft_create});
+    const draftId=created.structuredContent.draftId;
+    const before=store.exportPack();
+    await check('draft_save',{draftId,expectedRevision:999},'REVISION_CONFLICT');
+    assert.deepEqual(store.exportPack(),before,'failed writes leave persistent state unchanged');
+    await client.callTool({name:'draft_update',arguments:{draftId,patch:{palette:{body:'red'}}}});
+    const validation=await client.callTool({name:'draft_validate',arguments:{draftId}});
+    assert.equal(validation.structuredContent.valid,false);assert.equal(validation.structuredContent.recovery.guide,'pet://recovery');
+    const timeout=recoveryError('Pet command timed out','pet_cue');
+    assert.equal(timeout.structuredContent.error.code,'OUTCOME_UNKNOWN');
+    assert.match(timeout.structuredContent.error.nextSteps[0],/Do not blindly retry/);
+    const imported=store.importPack(examples.pack_import.pack,0);
+    assert.ok(imported);
+  }finally{await client.close();await server.close();await bridge.close();store.close();rmSync(directory,{recursive:true,force:true});}
+});

@@ -334,6 +334,7 @@ and can fail independently after a successful disk save; retry sync after pairin
 
 | URI | Contents |
 | --- | --- |
+| `pet://recovery` | Error codes, safe recovery steps and tool input examples |
 | `pet://guide` | Short workflow, permission tier and limits |
 | `pet://sessions` | Connected session summaries without secrets |
 | `pet://schemas` | Required fields, engine enums, personalities, accessories and authoring constraints |
@@ -424,3 +425,44 @@ Common errors:
   do not repeatedly issue jump or per-frame coordinate commands.
 - Lock exists: stop the other process; after a crash verify the recorded PID before
   removing stale lock. Do not delete catalog.json as a quick workaround.
+
+
+## 10. Agent error recovery contract
+
+Read `pet://guide` at startup and `pet://recovery` after a failed command. The demo's
+Agent page embeds this complete handbook under **MCP setup, commands and error recovery**,
+so it is usable without fetching documentation from another deployment.
+
+Tool failures return `isError: true`; `structuredContent.error` and the JSON text content
+contain the same `code`, `tool` (when known), `message`, `nextSteps`, `example`, `guide`
+and `retryPolicy`. This also covers SDK input-schema failures and unavailable tools.
+Schema failures intentionally do not echo submitted values; read `tools/list` for exact
+field requirements. Unknown transport/protocol requests are still handled by MCP itself,
+not this tool-result contract. Reading guidance is the client's responsibility.
+
+| Code | Correct next action |
+| --- | --- |
+| INVALID_ARGUMENTS | Read the tool's inputSchema in tools/list, correct required fields/enums/limits, then resubmit. |
+| TOOL_UNAVAILABLE / WRITE_PERMISSION_REQUIRED | Inspect tools/list; ask the user about permissions. Never enable writes or bypass permissions automatically. |
+| SESSION_UNAVAILABLE | Ask the user to pair a local host, list/select sessions, then inspect state. |
+| SESSION_SELECTION_REQUIRED | Use an actual session_list ID with session_select or sessionId. |
+| OUTCOME_UNKNOWN | A timeout is not proof of failure. Inspect host state before deciding whether to repeat a command. |
+| ASSET_NOT_FOUND / TARGET_NOT_FOUND | Discover catalog IDs or host targets; do not invent them. Sync saved assets explicitly if needed. |
+| DRAFT_NOT_FOUND | Create a new draft; drafts do not survive server restart. |
+| REVISION_CONFLICT | Read current revisions, recreate stale drafts and reapply intended edits. Never blindly increment a revision. |
+| REPLACE_CONFIRMATION_REQUIRED | Inspect the existing asset; obtain authorization before replace:true. |
+| CAPACITY_LIMIT | Wait, cancel intended cues or discard unused drafts; do not flood retries. |
+| CATALOG_CONSTRAINT / HOST_CAPABILITY_REQUIRED | Inspect dependencies/history or choose a compatible host. |
+| COMMAND_FAILED | Inspect the message, schemas and authoring guide; do not blindly retry. |
+
+Examples are illustrative: angle-bracket IDs must be replaced with IDs actually returned
+by tools. Example revisions are not guarantees. Mutation examples require authorization;
+pack imports require at least one valid asset. No command is retried automatically.
+For example, a minimal valid control call is `pet_cue` with
+`{"dialogue":"Ready to help","durationMs":4000}` after pairing. Sending only `{}` is invalid.
+
+`draft_validate` is a successful inspection even when `valid:false`: it returns field
+errors plus recovery guidance. Correct the draft with `draft_update`, validate again,
+and preview before saving. Errors during a multi-step preview do not guarantee that no
+preview definitions were loaded; they remain ephemeral until host reload. Never claim
+an operation succeeded merely because its request was sent.

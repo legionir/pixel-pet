@@ -8,6 +8,12 @@ import { mkdirSync, writeFileSync, unlinkSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createSessionBridge } from './bridge.mjs';
 import { createCatalogStore } from './catalog.mjs';
+import { recoveryError, recoveryGuide } from './recovery.mjs';
+
+// The SDK routes input-validation and unknown-tool errors through this hook too.
+class GuidedMcpServer extends McpServer {
+  createToolError(message) { return recoveryError(message); }
+}
 import { PERSONALITIES, ACCESSORY_LIST, BUILTIN_SPECIES, FIXED_TOKENS } from '../lib/pixel-pet.js';
 
 const id = z.string().min(1).max(100), session = { sessionId: id.optional() };
@@ -15,12 +21,12 @@ const kind = z.enum(['pet','species','action']);
 const record = z.record(z.string(),z.unknown());
 const cue = { petId:id.optional(),action:id.optional(),dialogue:z.string().max(240).optional(),durationMs:z.number().int().min(100).max(300000).optional(),interrupt:z.boolean().optional(),priority:z.number().int().min(0).max(10).optional() };
 export async function createPetMcp({ bridge, store, allowDrafts = false, allowWrite = false } = {}) {
-  const server = new McpServer({name:'pixel-pet',version:'1.0.0'},{instructions:'Use pet_cue for one atomic action + dialogue command. Activities expire automatically. Never claim a command reached a pet unless the tool succeeded. Select a session explicitly when multiple are connected. Content previews are temporary; saving requires write permission and matching revision.'});
+  const server = new GuidedMcpServer({name:'pixel-pet',version:'1.0.0'},{instructions:'Read pet://guide first and pet://recovery after errors. Use tools/list for exact schemas. Never blindly retry a timeout or write; inspect current state/revisions first. Use pet_cue for one atomic action + dialogue command. Activities expire automatically. Never claim a command reached a pet unless the tool succeeded. Select a session explicitly when multiple are connected. Content previews are temporary; saving requires write permission and matching revision.'});
   const register = (name,description,inputSchema,fn,{readOnly=false,destructive=false}={}) => server.registerTool(name,{
     description,inputSchema,annotations:{readOnlyHint:readOnly,destructiveHint:destructive,idempotentHint:readOnly,openWorldHint:false},
   },async(args)=>{
     try {const result=await fn(args);return{content:[{type:'text',text:JSON.stringify(result)}],structuredContent:result};}
-    catch(error){return{isError:true,content:[{type:'text',text:error instanceof Error?error.message:'Command failed'}]};}
+    catch(error){return recoveryError(error instanceof Error?error.message:'Command failed',name);}
   });
   const send=(method,args)=>{const {sessionId,...params}=args;return bridge.request(method,params,sessionId);};
   register('session_list','List paired browser hosts; no implicit choice if multiple are connected.',{},()=>({sessions:bridge.list()}),{readOnly:true});
@@ -43,7 +49,7 @@ export async function createPetMcp({ bridge, store, allowDrafts = false, allowWr
     register('draft_update','Deep-merge an object patch; arrays replace in full. ID immutable; no files or executable code.',{draftId:id,patch:record},({draftId,patch})=>store.update(draftId,patch));
     register('draft_get','Inspect an ephemeral draft and its base revision.',{draftId:id},({draftId})=>store.inspect(draftId),{readOnly:true});
     register('draft_discard','Discard an ephemeral draft.',{draftId:id},({draftId})=>store.discard(draftId));
-    register('draft_validate','Validate references, schema, palette, stats and animation settings without saving.',{draftId:id},({draftId})=>store.validateDraft(draftId),{readOnly:true});
+    register('draft_validate','Validate references, schema, palette, stats and animation settings without saving.',{draftId:id},({draftId})=>{const result=store.validateDraft(draftId);return result.valid?result:{...result,recovery:{nextSteps:['Use draft_update to correct the reported fields; read pet://schemas and validate again before preview/save.'],guide:'pet://recovery'}};},{readOnly:true});
     register('draft_preview','Validate and load a namespaced temporary preview into a host, then cue it. No persistent catalog changes. Preview definitions stay in browser memory until reload.',{...session,draftId:id,petId:id.optional(),durationMs:z.number().int().min(100).max(30000).default(5000)},async({draftId,petId,durationMs,sessionId})=>{
       const preview=store.preview(draftId,petId);await bridge.request('loadPack',{pack:preview.pack},sessionId);
       return bridge.request('cue',{petId:preview.petId,action:preview.action,dialogue:'Draft preview',durationMs},sessionId);
@@ -56,8 +62,10 @@ export async function createPetMcp({ bridge, store, allowDrafts = false, allowWr
     register('pack_import','Atomically validate and save a v2 pack. expectedRevision is the global revision from pack_export. replace:true required for existing IDs.',{pack:record,expectedRevision:z.number().int().min(0),replace:z.boolean().default(false)},({pack,expectedRevision,replace})=>store.importPack(pack,expectedRevision,replace),{destructive:true});
   }
   const resource=(name,uri,description,get)=>server.registerResource(name,uri,{description,mimeType:'application/json'},async()=>({contents:[{uri,mimeType:'application/json',text:JSON.stringify(await get())}]}));
+  resource('recovery','pet://recovery','Error codes, safe recovery workflow and tool examples.',()=>recoveryGuide);
   resource('quick-start','pet://guide','Minimal control examples and pairing information (no secrets).',()=>({
     workflow:['Pair the standalone agent host using the local pairing file','session_list, then session_select when multiple hosts exist','pet_cue {action:"working",dialogue:"Running tests…"}','pet_set_activity {activity:"testing",durationMs:60000}','pet_cancel after tasks or rely on TTL'],
+    recovery:'Read pet://recovery on errors; never blindly retry uncertain commands or writes.',
     permissions:{control:true,drafts:allowDrafts||allowWrite,write:allowWrite},
     limits:{cueMs:300000,dialogueChars:240,queue:16,walkMs:30000,preview:'memory only until reload'},
   }));

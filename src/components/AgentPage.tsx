@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { ApiReference } from './ApiReference';
+import mcpGuide from '../../docs/MCP.md?raw';
 import { mountAgentHost } from '../lib/index';
 
 export function AgentPage() {
@@ -31,8 +33,13 @@ export function AgentPage() {
     <div className="mt-3 flex flex-wrap gap-2">
       <button type="button" className="pixel-btn bg-white px-3 py-1 text-xs" onClick={()=>host.current?.runtime.cue({action:'happy',dialogue:'Ready to help!',durationMs:3000})}>Test action + dialogue</button>
       <button type="button" className="pixel-btn bg-white px-3 py-1 text-xs" onClick={()=>host.current?.runtime.cancel()}>Cancel commands</button>
-      <a className="px-2 py-1 text-xs font-bold underline" href="#/api">API and MCP setup</a>
+      <a className="px-2 py-1 text-xs font-bold underline" href="#/api">Runtime API</a>
+      <button type="button" className="px-2 py-1 text-xs font-bold underline" onClick={()=>{const guide=document.getElementById('agent-mcp-guide') as HTMLDetailsElement | null;if(guide){guide.open=true;guide.scrollIntoView({block:'start'});}}}>MCP setup and agent handbook</button>
     </div>
     <p className="mt-3 text-xs leading-relaxed text-ink-soft">Start the MCP server from an MCP client (stdio). Pairing details are written to its private data directory, not sent to the agent. Allow this exact browser origin in the server configuration. Local-network and secure-context browser policies may block WebSocket connections; a locally served HTTP host is the recommended baseline. No public relay is included.</p>
+    <details id="agent-mcp-guide" className="mt-5 min-w-0">
+      <summary className="cursor-pointer font-bold">MCP setup, commands and error recovery</summary>
+      <div className="mt-3"><ApiReference markdown={mcpGuide} /></div>
+    </details>
   </section>;
 }
