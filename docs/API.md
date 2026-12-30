@@ -482,3 +482,84 @@ console.log(next, Pet.quoteFor(pet, next));
 - All environment-owned RAF and pointer handlers must be cleaned up with destroy. Renderer animation lifecycle is separate. Never reuse a detached pet handle except for idempotent destroy; create a new handle on remount.
 
 For a standalone, dependency-free working host, open [HTML environment example](./examples/environment.html) from the served repository. For source-pack authoring, use the Character Guide. The Playground and this API reference are independent app pages, with direct hash links and browser back/forward navigation.
+
+## 10. MCP and agent-controlled hosts
+
+The **Agent** page (`#/agent`) is an opt-in local companion host. The complete
+[MCP setup and tool reference](./docs/MCP.md) covers stdio client configuration,
+private pairing, permissions, every tool/resource and content-authoring examples.
+There is also a [standalone host](./examples/agent.html). No connection occurs
+until the user enters a local bridge URL/token and presses Connect.
+
+### mountAgentHost(container, options?)
+
+A ready-made browser renderer/physics/runtime adapter. Options: pet (ID), size
+(24–240, default 72), onConnectionStatus. The container needs nonzero dimensions;
+mark DIVs with data-pet-surface and optionally data-pet-target names. Returns
+runtime, connect, disconnect, destroy. It appends its own anchor without taking
+over surrounding DOM. Clean up on route exit. It respects reduced-motion sprite
+preferences. Server and browser catalogs are separate until explicit sync.
+
+```js
+const host=Pet.mountAgentHost(document.querySelector('#world'),{
+  pet:'byte',size:72,onConnectionStatus:console.log,
+});
+host.connect('ws://127.0.0.1:4318', userSuppliedToken, 'My world');
+host.runtime.cue({action:'happy',dialogue:'Ready to help!',durationMs:4000});
+host.disconnect(); // cancels commands, stops walking
+host.destroy(); // idempotent; releases connection, timers, player, physics and DOM
+```
+
+### createAgentRuntime(options)
+
+Renderer-independent command runtime. Required callbacks: getPets(), getActions(),
+present({petId,action,dialogue,facing}). Optional: defaultPetId, move(command),
+getPosition(), getTargets(), loadPack(pack), onEvent(event). Rendering is atomic
+per presentation; clock/physics stay in your host. It returns to selected-pet Idle
+on command expiry, not to an external autonomous brain.
+
+| Runtime method | Example and behavior |
+| --- | --- |
+| getState() | `runtime.getState()` includes selected pet, presentation, commandId, activity, expiresAt, queue, fallback info, position and targets |
+| cue(input) | `runtime.cue({action:'working',dialogue:'Testing…',durationMs:12000})`; at least action or dialogue, max 240 text chars, duration 100–300000ms, default 4000 |
+| setActivity(input) | `runtime.setActivity({activity:'testing',durationMs:60000})`; thinking/working/testing/waiting/success/error/idle, leases expire |
+| select(petId) | `runtime.select('pip')`; cancels prior commands and walking |
+| cancel(commandId?) | `runtime.cancel()` clears all and stops movement; passing a queued ID removes only that cue |
+| move(input) | `runtime.move({kind:'walk',speed:100,durationMs:2000})`; jump/stop/moveTo/target also supported; walking stops on expiry |
+| loadPack(pack) | `runtime.loadPack(pack)` delegates to the host's registry; unsupported hosts throw |
+| dispatch(method,args) | `runtime.dispatch('cue',{dialogue:'Hello'})`; fixed whitelist state/cue/activity/select/cancel/move/loadPack, no arbitrary code |
+| destroy() | `runtime.destroy()` cancels timers, stops movement and permanently detaches runtime |
+
+Cues can queue with interrupt:false; lower priority than the active cue also queues.
+Priority is 0–10, highest first, queue capacity 16. Activities replace the current
+cue, default duration 60s. Runtime methods throw on unknown pet/action or invalid
+bounds. Dialogue is plain text; host must not interpret it as HTML. Typed exports
+include AgentRuntime, AgentRuntimeOptions, AgentPresentation, AgentCue, AgentMove,
+and Activity. Movement targets are explicit placements, not navigation/pathfinding.
+
+### connectAgentSession(options)
+
+Explicit browser WebSocket client. Options: url, token, runtime, label?, onStatus?.
+URL must be a loopback ws/wss URL without query, credentials or path. Token is sent
+in an authentication message, not a URL, and is not persisted. Commands are handled
+in order and acknowledged only after runtime dispatch. disconnect() cancels runtime
+commands and closes the socket; the runtime itself remains reusable until destroyed.
+There is no automatic reconnection. Browser security policies still apply.
+
+```js
+const runtime=Pet.createAgentRuntime({
+  getPets:Pet.listPets,getActions:Pet.listActions,
+  present:state=>renderActionAndDialogueTogether(state),
+});
+const connection=Pet.connectAgentSession({
+  url:'ws://127.0.0.1:4318',token:userSuppliedToken,runtime,
+  label:'Custom renderer',onStatus:console.log,
+});
+connection.disconnect();runtime.destroy();
+```
+
+AgentConnectionOptions is the typed connection contract. For local MCP startup,
+use `node mcp/server.mjs` in an MCP client. Default permissions allow control only;
+--allow-drafts enables ephemeral authoring and --allow-write enables versioned disk
+writes. The bridge binds only to 127.0.0.1 and requires an exact allowed browser
+origin plus a fresh pairing token. See the separate MCP guide before enabling writes.

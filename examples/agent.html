@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelPet agent companion</title>
+<style>*{box-sizing:border-box}body{font:15px/1.5 system-ui;margin:0;padding:20px;background:#f4f8ee;color:#292333}main{max-width:850px;margin:auto}#world{position:relative;height:420px;border:2px solid;border-radius:14px;overflow:hidden;background:#fff6e5}[data-pet-surface]{position:absolute;padding:14px;border:2px solid;border-radius:10px;background:white;text-align:center}form{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}label{flex:1;min-width:180px}input{display:block;width:100%;padding:8px}button{padding:8px 12px;cursor:pointer}#status{overflow-wrap:anywhere}</style></head>
+<body><main><h1>Agent companion</h1><p>Connect to a local PixelPet MCP bridge. Copy pairing details from the private pairing.json file created by the MCP server. Secrets are never stored in this page or URLs.</p>
+<form id="connect"><label>Local bridge URL<input id="url" value="ws://127.0.0.1:4318" required></label><label>Pairing token<input id="token" type="password" autocomplete="off" required></label><button>Connect</button><button id="disconnect" type="button">Disconnect</button></form>
+<p id="status" role="status">Not connected</p><div id="world"><div data-pet-surface data-pet-target="desk" style="top:210px;left:8%;width:40%;height:65px">Desk</div><div data-pet-surface data-pet-target="snack" style="top:300px;right:6%;width:35%;height:65px">Snack</div></div>
+<p><button id="test">Test action + dialogue</button> <button id="cancel">Cancel commands</button></p><p><a href="../#/api">API reference</a> · <a href="../docs/MCP.md">MCP setup</a></p>
+<script type="module">
+import { mountAgentHost } from '../lib/pixel-pet.js';
+const status=document.querySelector('#status');
+const host=mountAgentHost(document.querySelector('#world'),{pet:'byte',onConnectionStatus:s=>status.textContent=s});
+document.querySelector('#connect').onsubmit=e=>{e.preventDefault();try{host.connect(document.querySelector('#url').value,document.querySelector('#token').value,'Standalone pet world');document.querySelector('#token').value='';}catch(error){status.textContent=error.message;}};
+document.querySelector('#disconnect').onclick=()=>host.disconnect();
+document.querySelector('#test').onclick=()=>host.runtime.cue({action:'happy',dialogue:'Ready to help!',durationMs:3000});
+document.querySelector('#cancel').onclick=()=>host.runtime.cancel();
+addEventListener('pagehide',()=>host.disconnect());
+</script></main></body></html>

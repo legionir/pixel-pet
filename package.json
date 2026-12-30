@@ -11,22 +11,27 @@
     "build:lib": "vite build --config vite.lib.config.ts",
     "build:all": "vite build && vite build --config vite.lib.config.ts && node scripts/copy-lib.mjs",
     "build:types": "tsc -p tsconfig.lib.json",
-    "prepublishOnly": "npm run build:lib && npm run build:types"
+    "prepublishOnly": "npm run build:lib && npm run build:types",
+    "mcp": "node mcp/server.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "6.0.1",
     "@fontsource-variable/pixelify-sans": "6.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "clsx": "2.1.1",
     "lucide-react": "^1.96.0",
     "react": "19.2.6",
     "react-dom": "19.2.6",
-    "tailwind-merge": "3.4.0"
+    "tailwind-merge": "3.4.0",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.1.17",
     "@types/node": "22.19.17",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "@types/ws": "^8.18.2",
     "@vitejs/plugin-react": "5.1.1",
     "jsdom": "28.1.0",
     "tailwindcss": "4.1.17",
@@ -38,7 +43,9 @@
   "module": "lib/pixel-pet.js",
   "files": [
     "lib",
-    "types"
+    "types",
+    "mcp",
+    "docs/MCP.md"
   ],
   "description": "Animated pixel-pet engine and companions for web apps and Codex desktop \u2014 framework-free ESM/UMD bundles, a <pixel-pet> web component, sprite-sheet/atlas exports and a shareable pack JSON format.",
   "license": "MIT",
@@ -72,5 +79,8 @@
     "./pixel-pet.js": "./lib/pixel-pet.js",
     "./pixel-pet.umd.js": "./lib/pixel-pet.umd.js",
     "./package.json": "./package.json"
+  },
+  "bin": {
+    "pixel-pet-mcp": "mcp/server.mjs"
   }
 }

@@ -26,7 +26,7 @@ import { PetSprite } from './PetSprite';
 import { downloadJSON } from '../utils/export';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-export type DemoView = 'habitat' | 'gallery' | 'customize' | 'actions' | 'guide' | 'studio' | 'playground' | 'api';
+export type DemoView = 'habitat' | 'gallery' | 'customize' | 'actions' | 'guide' | 'studio' | 'playground' | 'api' | 'agent';
 
 interface DemoShellProps {
   children: ReactNode;
@@ -63,6 +63,7 @@ const NAV = [
   { id: 'actions', label: 'Action Lab', Icon: Wand2 },
   { id: 'guide', label: 'Guide', Icon: BookOpen },
   { id: 'api', label: 'API', Icon: FileCode2 },
+  { id: 'agent', label: 'Agent', Icon: Code2 },
 ] as const;
 
 export function DemoShell({

@@ -5,7 +5,7 @@ function inline(text: string): ReactNode[] {
   return text.split(/(`[^`]+`|\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
     if (part.startsWith('`')) return <code key={index} className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">{part.slice(1, -1)}</code>;
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
-    if (link) return <a key={index} href={link[2]} className="underline">{link[1]}</a>;
+    if (link) return <a key={index} href={/^[A-Z_]+\.md$/.test(link[2]) ? `./docs/${link[2]}` : link[2]} className="underline">{link[1]}</a>;
     return part;
   });
 }
@@ -21,8 +21,8 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
   </div>;
 }
 /** Safe, deliberately small Markdown renderer: text and React elements, never raw HTML. */
-export function ApiReference() {
-  const lines = reference.split('\n');
+export function ApiReference({ markdown = reference }: { markdown?: string } = {}) {
+  const lines = markdown.split('\n');
   const content: ReactNode[] = [];
   const toc: { title: string; id: string }[] = [];
   for (let i = 0; i < lines.length; i++) {

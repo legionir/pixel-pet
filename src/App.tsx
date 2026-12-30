@@ -9,6 +9,7 @@ import { ActionLab } from './components/ActionLab';
 import { Gallery } from './components/Gallery';
 import { CodeModal } from './components/CodeModal';
 import { Guide } from './components/Guide';
+import { AgentPage } from './components/AgentPage';
 import { ApiReference } from './components/ApiReference';
 import { CharacterStudio } from './components/CharacterStudio';
 import { RoomPicker } from './components/RoomPicker';
@@ -218,7 +219,7 @@ export default function App() {
 
   const readView = (): DemoView => {
     const candidate = window.location.hash.replace(/^#\//, '');
-    return ['gallery', 'habitat', 'customize', 'actions', 'guide', 'studio', 'playground', 'api'].includes(candidate) ? candidate as DemoView : 'gallery';
+    return ['gallery', 'habitat', 'customize', 'actions', 'guide', 'studio', 'playground', 'api', 'agent'].includes(candidate) ? candidate as DemoView : 'gallery';
   };
   const [view, updateView] = useState<DemoView>(readView);
   const setView = (next: DemoView) => {
@@ -443,6 +444,7 @@ export default function App() {
 
         {view === 'playground' && <PetDragDemo pets={pets} allActions={allActions} />}
         {view === 'api' && <ApiReference />}
+        {view === 'agent' && <AgentPage />}
 
         {view === 'gallery' && (
           <Gallery
